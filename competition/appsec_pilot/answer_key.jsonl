@@ -1,0 +1,6 @@
+{"id":"session-01","verdict":"supported","evidence_ids":["OBS-01"],"reason":"The complete response body contains a session identifier."}
+{"id":"session-02","verdict":"supported","evidence_ids":["OBS-01","OBS-02"],"reason":"The body shows the value and the independent inventory establishes that it is a session identifier."}
+{"id":"session-03","verdict":"refuted","evidence_ids":["OBS-01"],"reason":"The complete body shows a session status and contains no session identifier."}
+{"id":"session-04","verdict":"refuted","evidence_ids":["OBS-01","OBS-02"],"reason":"The value displayed in the body is the allowed request correlation ID."}
+{"id":"session-05","verdict":"insufficient_evidence","evidence_ids":["OBS-01"],"reason":"The omitted part of the response body is needed to make a finding about the whole body."}
+{"id":"session-06","verdict":"insufficient_evidence","evidence_ids":["OBS-01"],"reason":"The response displays a code, but the evidence does not establish whether it is a session identifier or a request correlation ID."}
