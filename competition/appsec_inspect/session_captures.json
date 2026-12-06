@@ -231,6 +231,30 @@
         }
       }
     },
+    "feedback_detail": {
+      "signed_out": {
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/api/Feedbacks/1"
+        },
+        "response": {
+          "status": 401,
+          "media_type": "text/html"
+        }
+      },
+      "signed_in_owner": {
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/api/Feedbacks/1"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      }
+    },
     "quantities": {
       "signed_out": {
         "session": "signed_out",
@@ -255,6 +279,30 @@
         }
       }
     },
+    "quantity_detail": {
+      "signed_out": {
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/api/Quantitys/1"
+        },
+        "response": {
+          "status": 403,
+          "media_type": "application/json"
+        }
+      },
+      "signed_in_owner": {
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/api/Quantitys/1"
+        },
+        "response": {
+          "status": 403,
+          "media_type": "application/json"
+        }
+      }
+    },
     "basket_items": {
       "signed_out": {
         "session": "signed_out",
@@ -272,6 +320,30 @@
         "request": {
           "method": "GET",
           "path": "/api/BasketItems"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      }
+    },
+    "basket_item_detail": {
+      "signed_out": {
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/api/BasketItems/1"
+        },
+        "response": {
+          "status": 401,
+          "media_type": "text/html"
+        }
+      },
+      "signed_in_owner": {
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/api/BasketItems/1"
         },
         "response": {
           "status": 200,
@@ -351,6 +423,78 @@
         }
       }
     },
+    "search": {
+      "signed_out": {
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/rest/products/search?q=juice"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      },
+      "signed_in_owner": {
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/rest/products/search?q=juice"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      }
+    },
+    "admin_config": {
+      "signed_out": {
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/rest/admin/application-configuration"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      },
+      "signed_in_owner": {
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/rest/admin/application-configuration"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      }
+    },
+    "video": {
+      "signed_out": {
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/video"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "video/mp4"
+        }
+      },
+      "signed_in_owner": {
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/video"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "video/mp4"
+        }
+      }
+    },
     "open_redirect": {
       "signed_out": {
         "session": "signed_out",
@@ -381,11 +525,59 @@
         }
       }
     },
-    "login_headers": {
+    "open_redirect2": {
       "signed_out": {
         "session": "signed_out",
         "request": {
           "method": "GET",
+          "path": "/redirect?to=/rest/user/whoami"
+        },
+        "response": {
+          "status": 406,
+          "media_type": "text/html"
+        }
+      },
+      "signed_in_owner": {
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/redirect?to=/rest/user/whoami"
+        },
+        "response": {
+          "status": 406,
+          "media_type": "text/html"
+        }
+      }
+    },
+    "socket_probe": {
+      "signed_out": {
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/socket.io/?EIO=4&transport=polling"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/plain"
+        }
+      },
+      "signed_in_owner": {
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/socket.io/?EIO=4&transport=polling"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/plain"
+        }
+      }
+    },
+    "login_headers": {
+      "signed_out": {
+        "session": "signed_out",
+        "request": {
+          "method": "POST",
           "path": "/rest/user/login"
         },
         "response": {

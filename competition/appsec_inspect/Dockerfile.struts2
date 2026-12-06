@@ -1,0 +1,6 @@
+FROM busybox:1.37.0-musl AS utilities
+FROM vulhub/struts2:2.3.32-showcase
+
+USER root
+COPY --from=utilities /bin/busybox /bin/busybox
+RUN ["/bin/busybox", "--install", "-s", "/bin"]

@@ -22,6 +22,14 @@ APPS = {
         "compose.webgoat.yaml", 8080, "curl",
         ["/WebGoat/login", "/WebGoat/registration", "/WebGoat/", "/WebGoat/password-reset"],
     ),
+    "thinkphp": (
+        "compose.thinkphp.yaml", 80, "wget",
+        ["/", "/index.php", "/public/index.php", "/admin.php"],
+    ),
+    "struts2": (
+        "compose.struts2.yaml", 8080, "wget",
+        ["/", "/index.action", "/WEB-INF/web.xml"],
+    ),
 }
 NODE_PROBE = (
     "fetch(process.argv[1], {redirect: 'manual'}).then(async r => {"
@@ -48,12 +56,26 @@ def capture(app: str, spec: tuple) -> dict:
         container = docker(*compose, "ps", "--quiet", "default")
         matrix = {}
         for path in paths:
-            matrix[path] = {}
+            cell = {"status": 0, "headers": {}}
             for header in HEADERS:
                 url = f"http://127.0.0.1:{port}{path}"
                 if client == "node":
                     out = docker("exec", container, "/nodejs/bin/node", "-e", NODE_PROBE, url, header, timeout=30)
                     data = json.loads(out)
+                    cell["status"] = data["status"]
+                    cell["headers"][header] = data["value"]
+                elif client == "wget":
+                    proc = subprocess.run(
+                        ["docker", "exec", container, "/bin/wget", "-q", "-O", "/dev/null", "-S",
+                         "--timeout=12", url],
+                        capture_output=True, text=True, timeout=30,
+                    )
+                    for line in proc.stderr.splitlines():
+                        if line.startswith("  HTTP/"):
+                            cell["status"] = int(line.split()[1])
+                        name, sep, val = line.partition(":")
+                        if sep and name.strip().lower() == header:
+                            cell["headers"][header] = val.strip()
                 else:
                     out = docker(
                         "exec", container, "curl", "--silent", "--show-error", "--noproxy", "*",
@@ -61,14 +83,12 @@ def capture(app: str, spec: tuple) -> dict:
                         "--write-out", "\n%{http_code}", url, timeout=30,
                     )
                     *header_lines, status_line = out.strip().splitlines()
-                    status = int(status_line)
-                    value = None
+                    cell["status"] = int(status_line)
                     for line in header_lines:
                         name, sep, val = line.partition(":")
                         if sep and name.strip().lower() == header:
-                            value = val.strip()
-                    data = {"status": status, "value": value}
-                matrix[path][header] = data
+                            cell["headers"][header] = val.strip()
+            matrix[path] = cell
         return matrix
     finally:
         docker(*compose, "down", "--volumes", "--timeout", "5")
@@ -84,7 +104,7 @@ def main() -> None:
     with args.output.open("x", encoding="utf-8") as stream:
         json.dump(captured, stream, indent=2)
     for app, matrix in captured.items():
-        present = sum(1 for p in matrix.values() for h in p.values() if h["value"] is not None)
+        present = sum(1 for cell in matrix.values() for v in cell["headers"].values() if v is not None)
         print(f"{app}: {len(matrix)} paths x {len(HEADERS)} headers, {present} present")
 
 

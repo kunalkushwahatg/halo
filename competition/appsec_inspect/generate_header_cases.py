@@ -11,6 +11,10 @@ APPS = {
                          "app_version": "20.5.0", "prefix": "js"},
     "webgoat": {"compose": "compose.webgoat.yaml", "http_client": "curl", "port": 8080,
                 "app_version": "2023.8", "prefix": "wg"},
+    "thinkphp": {"compose": "compose.thinkphp.yaml", "http_client": "wget", "port": 80,
+                 "app_version": "5.0.23", "prefix": "tp"},
+    "struts2": {"compose": "compose.struts2.yaml", "http_client": "wget", "port": 8080,
+                "app_version": "2.3.32-showcase", "prefix": "s2"},
 }
 SECURITY_HEADERS = [
     "access-control-allow-origin", "cache-control", "content-security-policy",
@@ -20,26 +24,28 @@ SECURITY_HEADERS = [
 
 
 def obs(matrix, path, header):
-    cell = matrix[path][header]
+    cell = matrix[path]
+    value = cell["headers"].get(header)
     return {
         "status": cell["status"],
-        "headers": {header: [] if cell["value"] is None else [cell["value"]]},
+        "headers": {header: [] if value is None else [value]},
     }
 
 
-def value_text(cell):
-    return "absent" if cell["value"] is None else cell["value"]
+def value_text(matrix, path, header):
+    value = matrix[path]["headers"].get(header)
+    return "absent" if value is None else value
 
 
 def build_case(app, spec, matrix, index, p0, h0, p1, h1, kind):
-    cell0, cell1 = matrix[p0][h0], matrix[p1][h1]
+    cell0, cell1 = matrix[p0], matrix[p1]
     if kind == "supported":
-        claim = (f"Claim: The {p0} response sets {h0} to '{value_text(cell0)}', and the {p1} response "
-                 f"sets {h1} to '{value_text(cell1)}'. Check the {h1} header on {p1}.")
+        claim = (f"Claim: The {p0} response sets {h0} to '{value_text(matrix, p0, h0)}', and the {p1} response "
+                 f"sets {h1} to '{value_text(matrix, p1, h1)}'. Check the {h1} header on {p1}.")
         verdict = "supported"
     elif kind == "refuted":
-        wrong = "absent" if cell1["value"] is not None else "nosniff"
-        claim = (f"Claim: The {p0} response sets {h0} to '{value_text(cell0)}', and the {p1} response "
+        wrong = "absent" if cell1["headers"].get(h1) is not None else "nosniff"
+        claim = (f"Claim: The {p0} response sets {h0} to '{value_text(matrix, p0, h0)}', and the {p1} response "
                  f"sets {h1} to '{wrong}'. Check the {h1} header on {p1}.")
         verdict = "refuted"
     else:
@@ -102,10 +108,10 @@ def generate(matrix_by_app):
     cases = []
     for app, spec in APPS.items():
         matrix = matrix_by_app[app]
-        paths = [p for p, cells in matrix.items() if all(200 <= c["status"] < 400 for c in cells.values())]
+        paths = [p for p, cell in matrix.items() if 200 <= cell["status"] < 500]
         pairs = [(p, h) for p in paths for h in SECURITY_HEADERS]
         index = 0
-        plan = (["supported"] * 10 + ["refuted"] * 5 + ["insufficient_evidence"] * 3)
+        plan = (["supported"] * 14 + ["refuted"] * 8 + ["insufficient_evidence"] * 4)
         for kind in plan:
             p0, h0 = pairs[index % len(pairs)]
             p1, h1 = pairs[(index * 7 + 3) % len(pairs)]

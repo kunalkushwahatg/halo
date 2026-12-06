@@ -1,462 +1,178 @@
 {
   "owasp-juice-shop": {
     "/": {
-      "access-control-allow-origin": {
-        "status": 200,
-        "value": "*"
-      },
-      "cache-control": {
-        "status": 200,
-        "value": "public, max-age=0"
-      },
-      "content-security-policy": {
-        "status": 200,
-        "value": null
-      },
-      "content-type": {
-        "status": 200,
-        "value": "text/html; charset=UTF-8"
-      },
-      "permissions-policy": {
-        "status": 200,
-        "value": "payment=(self)"
-      },
-      "referrer-policy": {
-        "status": 200,
-        "value": null
-      },
-      "strict-transport-security": {
-        "status": 200,
-        "value": null
-      },
-      "x-content-type-options": {
-        "status": 200,
-        "value": "nosniff"
-      },
-      "x-frame-options": {
-        "status": 200,
-        "value": "SAMEORIGIN"
+      "status": 200,
+      "headers": {
+        "access-control-allow-origin": "*",
+        "cache-control": "public, max-age=0",
+        "content-security-policy": null,
+        "content-type": "text/html; charset=UTF-8",
+        "permissions-policy": "payment=(self)",
+        "referrer-policy": null,
+        "strict-transport-security": null,
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN"
       }
     },
     "/about": {
-      "access-control-allow-origin": {
-        "status": 200,
-        "value": "*"
-      },
-      "cache-control": {
-        "status": 200,
-        "value": "public, max-age=0"
-      },
-      "content-security-policy": {
-        "status": 200,
-        "value": null
-      },
-      "content-type": {
-        "status": 200,
-        "value": "text/html; charset=UTF-8"
-      },
-      "permissions-policy": {
-        "status": 200,
-        "value": "payment=(self)"
-      },
-      "referrer-policy": {
-        "status": 200,
-        "value": null
-      },
-      "strict-transport-security": {
-        "status": 200,
-        "value": null
-      },
-      "x-content-type-options": {
-        "status": 200,
-        "value": "nosniff"
-      },
-      "x-frame-options": {
-        "status": 200,
-        "value": "SAMEORIGIN"
+      "status": 200,
+      "headers": {
+        "access-control-allow-origin": "*",
+        "cache-control": "public, max-age=0",
+        "content-security-policy": null,
+        "content-type": "text/html; charset=UTF-8",
+        "permissions-policy": "payment=(self)",
+        "referrer-policy": null,
+        "strict-transport-security": null,
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN"
       }
     },
     "/photo-wall": {
-      "access-control-allow-origin": {
-        "status": 200,
-        "value": "*"
-      },
-      "cache-control": {
-        "status": 200,
-        "value": "public, max-age=0"
-      },
-      "content-security-policy": {
-        "status": 200,
-        "value": null
-      },
-      "content-type": {
-        "status": 200,
-        "value": "text/html; charset=UTF-8"
-      },
-      "permissions-policy": {
-        "status": 200,
-        "value": "payment=(self)"
-      },
-      "referrer-policy": {
-        "status": 200,
-        "value": null
-      },
-      "strict-transport-security": {
-        "status": 200,
-        "value": null
-      },
-      "x-content-type-options": {
-        "status": 200,
-        "value": "nosniff"
-      },
-      "x-frame-options": {
-        "status": 200,
-        "value": "SAMEORIGIN"
+      "status": 200,
+      "headers": {
+        "access-control-allow-origin": "*",
+        "cache-control": "public, max-age=0",
+        "content-security-policy": null,
+        "content-type": "text/html; charset=UTF-8",
+        "permissions-policy": "payment=(self)",
+        "referrer-policy": null,
+        "strict-transport-security": null,
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN"
       }
     },
     "/deluxe-membership": {
-      "access-control-allow-origin": {
-        "status": 200,
-        "value": "*"
-      },
-      "cache-control": {
-        "status": 200,
-        "value": "public, max-age=0"
-      },
-      "content-security-policy": {
-        "status": 200,
-        "value": null
-      },
-      "content-type": {
-        "status": 200,
-        "value": "text/html; charset=UTF-8"
-      },
-      "permissions-policy": {
-        "status": 200,
-        "value": "payment=(self)"
-      },
-      "referrer-policy": {
-        "status": 200,
-        "value": null
-      },
-      "strict-transport-security": {
-        "status": 200,
-        "value": null
-      },
-      "x-content-type-options": {
-        "status": 200,
-        "value": "nosniff"
-      },
-      "x-frame-options": {
-        "status": 200,
-        "value": "SAMEORIGIN"
+      "status": 200,
+      "headers": {
+        "access-control-allow-origin": "*",
+        "cache-control": "public, max-age=0",
+        "content-security-policy": null,
+        "content-type": "text/html; charset=UTF-8",
+        "permissions-policy": "payment=(self)",
+        "referrer-policy": null,
+        "strict-transport-security": null,
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN"
       }
     },
     "/robots.txt": {
-      "access-control-allow-origin": {
-        "status": 200,
-        "value": "*"
-      },
-      "cache-control": {
-        "status": 200,
-        "value": null
-      },
-      "content-security-policy": {
-        "status": 200,
-        "value": null
-      },
-      "content-type": {
-        "status": 200,
-        "value": "text/plain; charset=utf-8"
-      },
-      "permissions-policy": {
-        "status": 200,
-        "value": "payment=(self)"
-      },
-      "referrer-policy": {
-        "status": 200,
-        "value": null
-      },
-      "strict-transport-security": {
-        "status": 200,
-        "value": null
-      },
-      "x-content-type-options": {
-        "status": 200,
-        "value": "nosniff"
-      },
-      "x-frame-options": {
-        "status": 200,
-        "value": "SAMEORIGIN"
+      "status": 200,
+      "headers": {
+        "access-control-allow-origin": "*",
+        "cache-control": null,
+        "content-security-policy": null,
+        "content-type": "text/plain; charset=utf-8",
+        "permissions-policy": "payment=(self)",
+        "referrer-policy": null,
+        "strict-transport-security": null,
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN"
       }
     },
     "/rest/products/search": {
-      "access-control-allow-origin": {
-        "status": 200,
-        "value": "*"
-      },
-      "cache-control": {
-        "status": 200,
-        "value": null
-      },
-      "content-security-policy": {
-        "status": 200,
-        "value": null
-      },
-      "content-type": {
-        "status": 200,
-        "value": "application/json; charset=utf-8"
-      },
-      "permissions-policy": {
-        "status": 200,
-        "value": "payment=(self)"
-      },
-      "referrer-policy": {
-        "status": 200,
-        "value": null
-      },
-      "strict-transport-security": {
-        "status": 200,
-        "value": null
-      },
-      "x-content-type-options": {
-        "status": 200,
-        "value": "nosniff"
-      },
-      "x-frame-options": {
-        "status": 200,
-        "value": "SAMEORIGIN"
+      "status": 200,
+      "headers": {
+        "access-control-allow-origin": "*",
+        "cache-control": null,
+        "content-security-policy": null,
+        "content-type": "application/json; charset=utf-8",
+        "permissions-policy": "payment=(self)",
+        "referrer-policy": null,
+        "strict-transport-security": null,
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN"
       }
     },
     "/video": {
-      "access-control-allow-origin": {
-        "status": 200,
-        "value": "*"
-      },
-      "cache-control": {
-        "status": 200,
-        "value": null
-      },
-      "content-security-policy": {
-        "status": 200,
-        "value": null
-      },
-      "content-type": {
-        "status": 200,
-        "value": "video/mp4"
-      },
-      "permissions-policy": {
-        "status": 200,
-        "value": "payment=(self)"
-      },
-      "referrer-policy": {
-        "status": 200,
-        "value": null
-      },
-      "strict-transport-security": {
-        "status": 200,
-        "value": null
-      },
-      "x-content-type-options": {
-        "status": 200,
-        "value": "nosniff"
-      },
-      "x-frame-options": {
-        "status": 200,
-        "value": "SAMEORIGIN"
+      "status": 200,
+      "headers": {
+        "access-control-allow-origin": "*",
+        "cache-control": null,
+        "content-security-policy": null,
+        "content-type": "video/mp4",
+        "permissions-policy": "payment=(self)",
+        "referrer-policy": null,
+        "strict-transport-security": null,
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN"
       }
     },
     "/profile": {
-      "access-control-allow-origin": {
-        "status": 500,
-        "value": "*"
-      },
-      "cache-control": {
-        "status": 500,
-        "value": null
-      },
-      "content-security-policy": {
-        "status": 500,
-        "value": null
-      },
-      "content-type": {
-        "status": 500,
-        "value": "text/html; charset=utf-8"
-      },
-      "permissions-policy": {
-        "status": 500,
-        "value": "payment=(self)"
-      },
-      "referrer-policy": {
-        "status": 500,
-        "value": null
-      },
-      "strict-transport-security": {
-        "status": 500,
-        "value": null
-      },
-      "x-content-type-options": {
-        "status": 500,
-        "value": "nosniff"
-      },
-      "x-frame-options": {
-        "status": 500,
-        "value": "SAMEORIGIN"
+      "status": 500,
+      "headers": {
+        "access-control-allow-origin": "*",
+        "cache-control": null,
+        "content-security-policy": null,
+        "content-type": "text/html; charset=utf-8",
+        "permissions-policy": "payment=(self)",
+        "referrer-policy": null,
+        "strict-transport-security": null,
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN"
       }
     }
   },
   "webgoat": {
     "/WebGoat/login": {
-      "access-control-allow-origin": {
-        "status": 200,
-        "value": null
-      },
-      "cache-control": {
-        "status": 200,
-        "value": null
-      },
-      "content-security-policy": {
-        "status": 200,
-        "value": null
-      },
-      "content-type": {
-        "status": 200,
-        "value": "text/html;charset=UTF-8"
-      },
-      "permissions-policy": {
-        "status": 200,
-        "value": null
-      },
-      "referrer-policy": {
-        "status": 200,
-        "value": null
-      },
-      "strict-transport-security": {
-        "status": 200,
-        "value": null
-      },
-      "x-content-type-options": {
-        "status": 200,
-        "value": null
-      },
-      "x-frame-options": {
-        "status": 200,
-        "value": null
+      "status": 200,
+      "headers": {
+        "content-type": "text/html;charset=UTF-8"
       }
     },
     "/WebGoat/registration": {
-      "access-control-allow-origin": {
-        "status": 200,
-        "value": null
-      },
-      "cache-control": {
-        "status": 200,
-        "value": null
-      },
-      "content-security-policy": {
-        "status": 200,
-        "value": null
-      },
-      "content-type": {
-        "status": 200,
-        "value": "text/html;charset=UTF-8"
-      },
-      "permissions-policy": {
-        "status": 200,
-        "value": null
-      },
-      "referrer-policy": {
-        "status": 200,
-        "value": null
-      },
-      "strict-transport-security": {
-        "status": 200,
-        "value": null
-      },
-      "x-content-type-options": {
-        "status": 200,
-        "value": null
-      },
-      "x-frame-options": {
-        "status": 200,
-        "value": null
+      "status": 200,
+      "headers": {
+        "content-type": "text/html;charset=UTF-8"
       }
     },
     "/WebGoat/": {
-      "access-control-allow-origin": {
-        "status": 302,
-        "value": null
-      },
-      "cache-control": {
-        "status": 302,
-        "value": null
-      },
-      "content-security-policy": {
-        "status": 302,
-        "value": null
-      },
-      "content-type": {
-        "status": 302,
-        "value": null
-      },
-      "permissions-policy": {
-        "status": 302,
-        "value": null
-      },
-      "referrer-policy": {
-        "status": 302,
-        "value": null
-      },
-      "strict-transport-security": {
-        "status": 302,
-        "value": null
-      },
-      "x-content-type-options": {
-        "status": 302,
-        "value": null
-      },
-      "x-frame-options": {
-        "status": 302,
-        "value": null
-      }
+      "status": 302,
+      "headers": {}
     },
     "/WebGoat/password-reset": {
-      "access-control-allow-origin": {
-        "status": 302,
-        "value": null
-      },
-      "cache-control": {
-        "status": 302,
-        "value": null
-      },
-      "content-security-policy": {
-        "status": 302,
-        "value": null
-      },
-      "content-type": {
-        "status": 302,
-        "value": null
-      },
-      "permissions-policy": {
-        "status": 302,
-        "value": null
-      },
-      "referrer-policy": {
-        "status": 302,
-        "value": null
-      },
-      "strict-transport-security": {
-        "status": 302,
-        "value": null
-      },
-      "x-content-type-options": {
-        "status": 302,
-        "value": null
-      },
-      "x-frame-options": {
-        "status": 302,
-        "value": null
+      "status": 302,
+      "headers": {}
+    }
+  },
+  "thinkphp": {
+    "/": {
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8"
       }
+    },
+    "/index.php": {
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8"
+      }
+    },
+    "/public/index.php": {
+      "status": 404,
+      "headers": {}
+    },
+    "/admin.php": {
+      "status": 404,
+      "headers": {}
+    }
+  },
+  "struts2": {
+    "/": {
+      "status": 200,
+      "headers": {
+        "content-type": "text/html;charset=ISO-8859-1"
+      }
+    },
+    "/index.action": {
+      "status": 200,
+      "headers": {
+        "content-type": "text/html;charset=ISO-8859-1"
+      }
+    },
+    "/WEB-INF/web.xml": {
+      "status": 404,
+      "headers": {}
     }
   }
 }

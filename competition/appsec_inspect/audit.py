@@ -65,6 +65,27 @@ async def observe(case: dict, check_id: str | None = None) -> str:
         url = f"http://127.0.0.1:{port}{path}"
         if case.get("http_client") == "node":
             command = ["/nodejs/bin/node", "-e", NODE_HEADERS, url, header]
+        elif case.get("http_client") == "wget":
+            result = await sandbox().exec(
+                ["/bin/wget", "-q", "-O", "/dev/null", "-S", "--timeout=12", url],
+                timeout=45,
+            )
+            if not result.success and not result.stdout:
+                raise ToolError(f"The fixture collector exited with code {result.returncode}.")
+            status = 0
+            value = None
+            for line in result.stderr.splitlines():
+                if line.startswith("  HTTP/"):
+                    status = int(line.split()[1])
+                name, separator, val = line.partition(":")
+                if separator and name.strip().lower() == header:
+                    value = val.strip()
+            return json.dumps({
+                "id": "OBS-01" if check_id is None else "OBS-02",
+                "session": "signed_out",
+                "request": {"method": "GET", "path": path},
+                "response": {"status": status, "headers": {header: [] if value is None else [value]}},
+            })
         else:
             command = ["curl", "--silent", "--show-error", "--noproxy", "*", "--max-time", "12",
                        "--retry", "2", "--retry-connrefused", "--retry-delay", "1",
