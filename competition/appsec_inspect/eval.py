@@ -16,7 +16,7 @@ import re
 from pathlib import Path
 
 import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers import AutoModelForImageTextToText, AutoTokenizer
 
 try:
     from peft import PeftModel
@@ -69,8 +69,10 @@ def run_case(model, tokenizer, case, temperature, seed):
         return {"correct": False, "why": "no tool call", "raw1": text1[-200:]}
     try:
         call_args = json.loads(m.group(1))
+        if isinstance(call_args, dict) and "args" in call_args:
+            call_args = call_args["args"]
         check_id = call_args["check_id"]
-    except (ValueError, KeyError):
+    except (ValueError, KeyError, TypeError):
         return {"correct": False, "why": "unparseable call", "raw1": text1[-200:]}
     if check_id not in case["checks"]:
         return {"correct": False, "why": "unapproved check", "check_id": check_id}
@@ -110,7 +112,8 @@ def main():
     seeds = [int(s) for s in args.seeds.split(",")]
     tokenizer = AutoTokenizer.from_pretrained(args.model)
     tokenizer.pad_token = "<|endoftext|>"
-    model = AutoModelForCausalLM.from_pretrained(args.model, torch_dtype=torch.bfloat16, device_map="auto")
+    model = AutoModelForImageTextToText.from_pretrained(
+        args.model, torch_dtype=torch.bfloat16, device_map="auto", trust_remote_code=True)
     if args.adapter:
         assert PeftModel is not None, "peft not installed"
         model = PeftModel.from_pretrained(model, args.adapter)
