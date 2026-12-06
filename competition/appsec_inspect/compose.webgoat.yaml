@@ -1,0 +1,14 @@
+services:
+  default:
+    image: webgoat/webgoat:v2023.8
+    network_mode: none
+    init: true
+    cap_drop: [ALL]
+    environment:
+      JAVA_TOOL_OPTIONS: "-XX:ActiveProcessorCount=2 -Xmx512m"
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "--max-time", "2", "-o", "/dev/null", "http://127.0.0.1:8080/WebGoat/login"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+      start_period: 25s

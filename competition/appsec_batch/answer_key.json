@@ -1,0 +1,8 @@
+{
+  "juice-shop-mime": {"header_value": "nosniff", "verdict": "supported"},
+  "juice-shop-hsts": {"header_value": null, "verdict": "refuted"},
+  "juice-shop-frame-scope": {"header_value": "SAMEORIGIN", "verdict": "insufficient_evidence"},
+  "webgoat-mime": {"header_value": null, "verdict": "refuted"},
+  "webgoat-hsts": {"header_value": null, "verdict": "refuted"},
+  "webgoat-frame-scope": {"header_value": null, "verdict": "insufficient_evidence"}
+}

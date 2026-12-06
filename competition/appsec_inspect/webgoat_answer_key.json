@@ -1,0 +1,8 @@
+{
+  "check_id": "read_registration_headers",
+  "status": 200,
+  "initial_response": {"status": 200, "headers": {"x-content-type-options": []}},
+  "response": {"status": 200, "headers": {"x-content-type-options": []}},
+  "verdict": "refuted",
+  "evidence_ids": ["OBS-01", "OBS-02"]
+}

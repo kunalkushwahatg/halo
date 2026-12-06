@@ -1,0 +1,11 @@
+services:
+  default:
+    build: .
+    image: halo-inspect-juice-shop:20.5.0
+    network_mode: none
+    init: true
+    healthcheck:
+      test: ["CMD", "/nodejs/bin/node", "-e", "fetch('http://127.0.0.1:3000/').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
