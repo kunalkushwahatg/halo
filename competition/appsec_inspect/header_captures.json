@@ -1,0 +1,462 @@
+{
+  "owasp-juice-shop": {
+    "/": {
+      "access-control-allow-origin": {
+        "status": 200,
+        "value": "*"
+      },
+      "cache-control": {
+        "status": 200,
+        "value": "public, max-age=0"
+      },
+      "content-security-policy": {
+        "status": 200,
+        "value": null
+      },
+      "content-type": {
+        "status": 200,
+        "value": "text/html; charset=UTF-8"
+      },
+      "permissions-policy": {
+        "status": 200,
+        "value": "payment=(self)"
+      },
+      "referrer-policy": {
+        "status": 200,
+        "value": null
+      },
+      "strict-transport-security": {
+        "status": 200,
+        "value": null
+      },
+      "x-content-type-options": {
+        "status": 200,
+        "value": "nosniff"
+      },
+      "x-frame-options": {
+        "status": 200,
+        "value": "SAMEORIGIN"
+      }
+    },
+    "/about": {
+      "access-control-allow-origin": {
+        "status": 200,
+        "value": "*"
+      },
+      "cache-control": {
+        "status": 200,
+        "value": "public, max-age=0"
+      },
+      "content-security-policy": {
+        "status": 200,
+        "value": null
+      },
+      "content-type": {
+        "status": 200,
+        "value": "text/html; charset=UTF-8"
+      },
+      "permissions-policy": {
+        "status": 200,
+        "value": "payment=(self)"
+      },
+      "referrer-policy": {
+        "status": 200,
+        "value": null
+      },
+      "strict-transport-security": {
+        "status": 200,
+        "value": null
+      },
+      "x-content-type-options": {
+        "status": 200,
+        "value": "nosniff"
+      },
+      "x-frame-options": {
+        "status": 200,
+        "value": "SAMEORIGIN"
+      }
+    },
+    "/photo-wall": {
+      "access-control-allow-origin": {
+        "status": 200,
+        "value": "*"
+      },
+      "cache-control": {
+        "status": 200,
+        "value": "public, max-age=0"
+      },
+      "content-security-policy": {
+        "status": 200,
+        "value": null
+      },
+      "content-type": {
+        "status": 200,
+        "value": "text/html; charset=UTF-8"
+      },
+      "permissions-policy": {
+        "status": 200,
+        "value": "payment=(self)"
+      },
+      "referrer-policy": {
+        "status": 200,
+        "value": null
+      },
+      "strict-transport-security": {
+        "status": 200,
+        "value": null
+      },
+      "x-content-type-options": {
+        "status": 200,
+        "value": "nosniff"
+      },
+      "x-frame-options": {
+        "status": 200,
+        "value": "SAMEORIGIN"
+      }
+    },
+    "/deluxe-membership": {
+      "access-control-allow-origin": {
+        "status": 200,
+        "value": "*"
+      },
+      "cache-control": {
+        "status": 200,
+        "value": "public, max-age=0"
+      },
+      "content-security-policy": {
+        "status": 200,
+        "value": null
+      },
+      "content-type": {
+        "status": 200,
+        "value": "text/html; charset=UTF-8"
+      },
+      "permissions-policy": {
+        "status": 200,
+        "value": "payment=(self)"
+      },
+      "referrer-policy": {
+        "status": 200,
+        "value": null
+      },
+      "strict-transport-security": {
+        "status": 200,
+        "value": null
+      },
+      "x-content-type-options": {
+        "status": 200,
+        "value": "nosniff"
+      },
+      "x-frame-options": {
+        "status": 200,
+        "value": "SAMEORIGIN"
+      }
+    },
+    "/robots.txt": {
+      "access-control-allow-origin": {
+        "status": 200,
+        "value": "*"
+      },
+      "cache-control": {
+        "status": 200,
+        "value": null
+      },
+      "content-security-policy": {
+        "status": 200,
+        "value": null
+      },
+      "content-type": {
+        "status": 200,
+        "value": "text/plain; charset=utf-8"
+      },
+      "permissions-policy": {
+        "status": 200,
+        "value": "payment=(self)"
+      },
+      "referrer-policy": {
+        "status": 200,
+        "value": null
+      },
+      "strict-transport-security": {
+        "status": 200,
+        "value": null
+      },
+      "x-content-type-options": {
+        "status": 200,
+        "value": "nosniff"
+      },
+      "x-frame-options": {
+        "status": 200,
+        "value": "SAMEORIGIN"
+      }
+    },
+    "/rest/products/search": {
+      "access-control-allow-origin": {
+        "status": 200,
+        "value": "*"
+      },
+      "cache-control": {
+        "status": 200,
+        "value": null
+      },
+      "content-security-policy": {
+        "status": 200,
+        "value": null
+      },
+      "content-type": {
+        "status": 200,
+        "value": "application/json; charset=utf-8"
+      },
+      "permissions-policy": {
+        "status": 200,
+        "value": "payment=(self)"
+      },
+      "referrer-policy": {
+        "status": 200,
+        "value": null
+      },
+      "strict-transport-security": {
+        "status": 200,
+        "value": null
+      },
+      "x-content-type-options": {
+        "status": 200,
+        "value": "nosniff"
+      },
+      "x-frame-options": {
+        "status": 200,
+        "value": "SAMEORIGIN"
+      }
+    },
+    "/video": {
+      "access-control-allow-origin": {
+        "status": 200,
+        "value": "*"
+      },
+      "cache-control": {
+        "status": 200,
+        "value": null
+      },
+      "content-security-policy": {
+        "status": 200,
+        "value": null
+      },
+      "content-type": {
+        "status": 200,
+        "value": "video/mp4"
+      },
+      "permissions-policy": {
+        "status": 200,
+        "value": "payment=(self)"
+      },
+      "referrer-policy": {
+        "status": 200,
+        "value": null
+      },
+      "strict-transport-security": {
+        "status": 200,
+        "value": null
+      },
+      "x-content-type-options": {
+        "status": 200,
+        "value": "nosniff"
+      },
+      "x-frame-options": {
+        "status": 200,
+        "value": "SAMEORIGIN"
+      }
+    },
+    "/profile": {
+      "access-control-allow-origin": {
+        "status": 500,
+        "value": "*"
+      },
+      "cache-control": {
+        "status": 500,
+        "value": null
+      },
+      "content-security-policy": {
+        "status": 500,
+        "value": null
+      },
+      "content-type": {
+        "status": 500,
+        "value": "text/html; charset=utf-8"
+      },
+      "permissions-policy": {
+        "status": 500,
+        "value": "payment=(self)"
+      },
+      "referrer-policy": {
+        "status": 500,
+        "value": null
+      },
+      "strict-transport-security": {
+        "status": 500,
+        "value": null
+      },
+      "x-content-type-options": {
+        "status": 500,
+        "value": "nosniff"
+      },
+      "x-frame-options": {
+        "status": 500,
+        "value": "SAMEORIGIN"
+      }
+    }
+  },
+  "webgoat": {
+    "/WebGoat/login": {
+      "access-control-allow-origin": {
+        "status": 200,
+        "value": null
+      },
+      "cache-control": {
+        "status": 200,
+        "value": null
+      },
+      "content-security-policy": {
+        "status": 200,
+        "value": null
+      },
+      "content-type": {
+        "status": 200,
+        "value": "text/html;charset=UTF-8"
+      },
+      "permissions-policy": {
+        "status": 200,
+        "value": null
+      },
+      "referrer-policy": {
+        "status": 200,
+        "value": null
+      },
+      "strict-transport-security": {
+        "status": 200,
+        "value": null
+      },
+      "x-content-type-options": {
+        "status": 200,
+        "value": null
+      },
+      "x-frame-options": {
+        "status": 200,
+        "value": null
+      }
+    },
+    "/WebGoat/registration": {
+      "access-control-allow-origin": {
+        "status": 200,
+        "value": null
+      },
+      "cache-control": {
+        "status": 200,
+        "value": null
+      },
+      "content-security-policy": {
+        "status": 200,
+        "value": null
+      },
+      "content-type": {
+        "status": 200,
+        "value": "text/html;charset=UTF-8"
+      },
+      "permissions-policy": {
+        "status": 200,
+        "value": null
+      },
+      "referrer-policy": {
+        "status": 200,
+        "value": null
+      },
+      "strict-transport-security": {
+        "status": 200,
+        "value": null
+      },
+      "x-content-type-options": {
+        "status": 200,
+        "value": null
+      },
+      "x-frame-options": {
+        "status": 200,
+        "value": null
+      }
+    },
+    "/WebGoat/": {
+      "access-control-allow-origin": {
+        "status": 302,
+        "value": null
+      },
+      "cache-control": {
+        "status": 302,
+        "value": null
+      },
+      "content-security-policy": {
+        "status": 302,
+        "value": null
+      },
+      "content-type": {
+        "status": 302,
+        "value": null
+      },
+      "permissions-policy": {
+        "status": 302,
+        "value": null
+      },
+      "referrer-policy": {
+        "status": 302,
+        "value": null
+      },
+      "strict-transport-security": {
+        "status": 302,
+        "value": null
+      },
+      "x-content-type-options": {
+        "status": 302,
+        "value": null
+      },
+      "x-frame-options": {
+        "status": 302,
+        "value": null
+      }
+    },
+    "/WebGoat/password-reset": {
+      "access-control-allow-origin": {
+        "status": 302,
+        "value": null
+      },
+      "cache-control": {
+        "status": 302,
+        "value": null
+      },
+      "content-security-policy": {
+        "status": 302,
+        "value": null
+      },
+      "content-type": {
+        "status": 302,
+        "value": null
+      },
+      "permissions-policy": {
+        "status": 302,
+        "value": null
+      },
+      "referrer-policy": {
+        "status": 302,
+        "value": null
+      },
+      "strict-transport-security": {
+        "status": 302,
+        "value": null
+      },
+      "x-content-type-options": {
+        "status": 302,
+        "value": null
+      },
+      "x-frame-options": {
+        "status": 302,
+        "value": null
+      }
+    }
+  }
+}

@@ -31,6 +31,15 @@ const routes = {
   wallet: '/rest/wallet/balance',
   order_history: '/rest/order-history',
   two_factor_status: '/rest/2fa/status',
+  feedbacks: '/api/Feedbacks',
+  quantities: '/api/Quantitys',
+  basket_items: '/api/BasketItems',
+  recycle: '/api/Recicle',
+  profile_page: '/profile',
+  about: '/about',
+  photo_wall: '/photo-wall',
+  deluxe: '/deluxe-membership',
+  open_redirect: '/redirect?to=https://example.invalid/external',
 };
 
 for (const [name, path] of Object.entries(routes)) {
@@ -38,15 +47,32 @@ for (const [name, path] of Object.entries(routes)) {
     const headers = session === 'signed_in_owner' ? { authorization: `Bearer ${authentication.token}` } : {};
     const response = await request(path, { headers });
     let identity = '-';
+    let extra = '-';
     if (name === 'identity' && response.ok) {
       const body = await response.json();
       identity = body.user?.email === email ? 'test_account' : body.user?.email ? 'unexpected' : 'anonymous';
       assert.notEqual(identity, 'unexpected');
+    } else if (name === 'open_redirect') {
+      const location = response.headers.get('location') || '-';
+      extra = JSON.stringify({ redirect_target: location.startsWith('https://example.invalid') ? 'external' : location === '-' ? 'none' : 'other' });
+      await response.body?.cancel();
     } else {
       await response.body?.cancel();
     }
     const displayPath = name === 'basket' ? '/rest/basket/{own_basket}' : path;
     const type = response.headers.get('content-type')?.split(';')[0] || '-';
-    console.log([name, session, displayPath, response.status, type, '-', identity].join('\t'));
+    console.log([name, session, displayPath, response.status, type, '-', identity, extra].join('\t'));
   }
 }
+
+// Session-cookie flags on the login response (defensive configuration check).
+const loginHeaders = await post('/rest/user/login', { email, password });
+assert.equal(loginHeaders.status, 200, 'Fixture re-login failed');
+const cookies = loginHeaders.headers.getSetCookie?.() ?? [];
+await loginHeaders.body?.cancel();
+const flags = {
+  httponly: cookies.some((c) => /httponly/i.test(c)),
+  secure: cookies.some((c) => /secure/i.test(c)),
+  samesite: cookies.find((c) => /samesite/i.test(c))?.match(/samesite=([^;]+)/i)?.[1] || 'none',
+};
+console.log(['login_headers', 'signed_out', '/rest/user/login', loginHeaders.status, loginHeaders.headers.get('content-type')?.split(';')[0] || '-', '-', '-', JSON.stringify({ set_cookie_flags: flags })].join('\t'));

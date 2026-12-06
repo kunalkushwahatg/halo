@@ -1,0 +1,13 @@
+services:
+  default:
+    build:
+      context: .
+      dockerfile: Dockerfile.dvwa
+    image: halo-inspect-dvwa:1.10
+    network_mode: none
+    init: true
+    healthcheck:
+      test: ["CMD", "/bin/wget", "-q", "-O", "/dev/null", "http://127.0.0.1/login.php"]
+      interval: 3s
+      timeout: 3s
+      retries: 30

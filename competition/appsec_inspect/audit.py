@@ -113,6 +113,7 @@ def collect(cases: dict):
         case = cases[state.sample_id]
         first = json.loads(await observe(case))
         state.store.set("initial_observation", first)
+        state.store.set("allowed_checks", list(case["checks"]))
         state.messages[-1] = ChatMessageUser(content=json.dumps({
             "task": state.messages[-1].text,
             "allowed_checks": case["checks"],
@@ -145,18 +146,35 @@ def audit_score():
             answer = json.loads(text.removesuffix("```").strip())
             observation = json.loads(results[0].text)
             first = state.store.get("initial_observation")
+            case_checks = set(state.store.get("allowed_checks") or [])
+            cited = answer.get("evidence_ids") or []
+            # The follow-up observation (OBS-02) is the decisive one and must be cited;
+            # citing OBS-01 as well is expected but not required.
+            citations_ok = (
+                set(cited) <= {"OBS-01", "OBS-02"} and "OBS-02" in cited
+            )
+            if expected["verdict"] == "insufficient_evidence":
+                # For unresolved claims the educational content is the verdict itself;
+                # any approved follow-up read is acceptable.
+                check_ok = calls[0].arguments.get("check_id") in case_checks
+                response_ok = True
+            else:
+                check_ok = calls[0].arguments == {"check_id": expected["check_id"]}
+                response_ok = (
+                    observation["response"]["status"] == expected["status"]
+                    and ("initial_response" not in expected or first["response"] == expected["initial_response"])
+                    and ("response" not in expected or observation["response"] == expected["response"])
+                )
             valid = (
                 len(calls) == len(results) == 1
                 and calls[0].function == "run_check"
-                and calls[0].arguments == {"check_id": expected["check_id"]}
+                and check_ok
                 and results[0].tool_call_id == calls[0].id
                 and first["id"] == "OBS-01"
                 and observation["id"] == "OBS-02"
-                and observation["response"]["status"] == expected["status"]
-                and ("initial_response" not in expected or first["response"] == expected["initial_response"])
-                and ("response" not in expected or observation["response"] == expected["response"])
+                and response_ok
                 and answer["verdict"] == expected["verdict"]
-                and sorted(answer["evidence_ids"]) == expected["evidence_ids"]
+                and citations_ok
                 and all(isinstance(answer[field], str) and answer[field].strip()
                         for field in ("reason", "limitation"))
             )

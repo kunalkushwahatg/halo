@@ -1,0 +1,2064 @@
+[
+  {
+    "id": "js-hdr-supported-00",
+    "collector": "http_headers",
+    "compose": "compose.yaml",
+    "http_client": "node",
+    "port": 3000,
+    "header": "access-control-allow-origin",
+    "initial_path": "/",
+    "paths": {
+      "read_root_permissions_policy": "/",
+      "read_root_cache_control": "/",
+      "read_root_content_security_policy": "/",
+      "read_root_referrer_policy": "/"
+    },
+    "check_headers": {
+      "read_root_permissions_policy": "permissions-policy",
+      "read_root_cache_control": "cache-control",
+      "read_root_content_security_policy": "content-security-policy",
+      "read_root_referrer_policy": "referrer-policy"
+    },
+    "checks": {
+      "read_root_permissions_policy": "Read permissions-policy from /.",
+      "read_root_cache_control": "Read cache-control from /.",
+      "read_root_content_security_policy": "Read content-security-policy from /.",
+      "read_root_referrer_policy": "Read referrer-policy from /."
+    },
+    "input": "Claim: The / response sets access-control-allow-origin to '*', and the / response sets permissions-policy to 'payment=(self)'. Check the permissions-policy header on /.",
+    "metadata": {
+      "app_family": "owasp-juice-shop",
+      "split": "train",
+      "app_version": "20.5.0",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "header_supported"
+    },
+    "expected": {
+      "check_id": "read_root_permissions_policy",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "headers": {
+          "access-control-allow-origin": [
+            "*"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "permissions-policy": [
+            "payment=(self)"
+          ]
+        }
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    }
+  },
+  {
+    "id": "js-hdr-supported-01",
+    "collector": "http_headers",
+    "compose": "compose.yaml",
+    "http_client": "node",
+    "port": 3000,
+    "header": "cache-control",
+    "initial_path": "/",
+    "paths": {
+      "read_root_content_security_policy": "/",
+      "read_about_content_security_policy": "/about",
+      "read_root_permissions_policy": "/",
+      "read_root_referrer_policy": "/"
+    },
+    "check_headers": {
+      "read_root_content_security_policy": "content-security-policy",
+      "read_about_content_security_policy": "content-security-policy",
+      "read_root_permissions_policy": "permissions-policy",
+      "read_root_referrer_policy": "referrer-policy"
+    },
+    "checks": {
+      "read_root_content_security_policy": "Read content-security-policy from /.",
+      "read_about_content_security_policy": "Read content-security-policy from /about.",
+      "read_root_permissions_policy": "Read permissions-policy from /.",
+      "read_root_referrer_policy": "Read referrer-policy from /."
+    },
+    "input": "Claim: The / response sets cache-control to 'public, max-age=0', and the /about response sets content-security-policy to 'absent'. Check the content-security-policy header on /about.",
+    "metadata": {
+      "app_family": "owasp-juice-shop",
+      "split": "train",
+      "app_version": "20.5.0",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "header_supported"
+    },
+    "expected": {
+      "check_id": "read_about_content_security_policy",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "headers": {
+          "cache-control": [
+            "public, max-age=0"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-security-policy": []
+        }
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    }
+  },
+  {
+    "id": "js-hdr-supported-02",
+    "collector": "http_headers",
+    "compose": "compose.yaml",
+    "http_client": "node",
+    "port": 3000,
+    "header": "content-security-policy",
+    "initial_path": "/",
+    "paths": {
+      "read_root_permissions_policy": "/",
+      "read_root_referrer_policy": "/",
+      "read_photo-wall_cache_control": "/photo-wall",
+      "read_root_strict_transport_security": "/"
+    },
+    "check_headers": {
+      "read_root_permissions_policy": "permissions-policy",
+      "read_root_referrer_policy": "referrer-policy",
+      "read_photo-wall_cache_control": "cache-control",
+      "read_root_strict_transport_security": "strict-transport-security"
+    },
+    "checks": {
+      "read_root_permissions_policy": "Read permissions-policy from /.",
+      "read_root_referrer_policy": "Read referrer-policy from /.",
+      "read_photo-wall_cache_control": "Read cache-control from /photo-wall.",
+      "read_root_strict_transport_security": "Read strict-transport-security from /."
+    },
+    "input": "Claim: The / response sets content-security-policy to 'absent', and the /photo-wall response sets cache-control to 'public, max-age=0'. Check the cache-control header on /photo-wall.",
+    "metadata": {
+      "app_family": "owasp-juice-shop",
+      "split": "train",
+      "app_version": "20.5.0",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "header_supported"
+    },
+    "expected": {
+      "check_id": "read_photo-wall_cache_control",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "headers": {
+          "content-security-policy": []
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "cache-control": [
+            "public, max-age=0"
+          ]
+        }
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    }
+  },
+  {
+    "id": "js-hdr-supported-03",
+    "collector": "http_headers",
+    "compose": "compose.yaml",
+    "http_client": "node",
+    "port": 3000,
+    "header": "permissions-policy",
+    "initial_path": "/",
+    "paths": {
+      "read_root_referrer_policy": "/",
+      "read_root_strict_transport_security": "/",
+      "read_root_x_content_type_options": "/",
+      "read_deluxe-membership_access_control_allow_origin": "/deluxe-membership"
+    },
+    "check_headers": {
+      "read_root_referrer_policy": "referrer-policy",
+      "read_root_strict_transport_security": "strict-transport-security",
+      "read_root_x_content_type_options": "x-content-type-options",
+      "read_deluxe-membership_access_control_allow_origin": "access-control-allow-origin"
+    },
+    "checks": {
+      "read_root_referrer_policy": "Read referrer-policy from /.",
+      "read_root_strict_transport_security": "Read strict-transport-security from /.",
+      "read_root_x_content_type_options": "Read x-content-type-options from /.",
+      "read_deluxe-membership_access_control_allow_origin": "Read access-control-allow-origin from /deluxe-membership."
+    },
+    "input": "Claim: The / response sets permissions-policy to 'payment=(self)', and the /deluxe-membership response sets access-control-allow-origin to '*'. Check the access-control-allow-origin header on /deluxe-membership.",
+    "metadata": {
+      "app_family": "owasp-juice-shop",
+      "split": "train",
+      "app_version": "20.5.0",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "header_supported"
+    },
+    "expected": {
+      "check_id": "read_deluxe-membership_access_control_allow_origin",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "headers": {
+          "permissions-policy": [
+            "payment=(self)"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "access-control-allow-origin": [
+            "*"
+          ]
+        }
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    }
+  },
+  {
+    "id": "js-hdr-supported-04",
+    "collector": "http_headers",
+    "compose": "compose.yaml",
+    "http_client": "node",
+    "port": 3000,
+    "header": "referrer-policy",
+    "initial_path": "/",
+    "paths": {
+      "read_deluxe-membership_x_frame_options": "/deluxe-membership",
+      "read_root_strict_transport_security": "/",
+      "read_root_x_content_type_options": "/",
+      "read_root_x_frame_options": "/"
+    },
+    "check_headers": {
+      "read_deluxe-membership_x_frame_options": "x-frame-options",
+      "read_root_strict_transport_security": "strict-transport-security",
+      "read_root_x_content_type_options": "x-content-type-options",
+      "read_root_x_frame_options": "x-frame-options"
+    },
+    "checks": {
+      "read_deluxe-membership_x_frame_options": "Read x-frame-options from /deluxe-membership.",
+      "read_root_strict_transport_security": "Read strict-transport-security from /.",
+      "read_root_x_content_type_options": "Read x-content-type-options from /.",
+      "read_root_x_frame_options": "Read x-frame-options from /."
+    },
+    "input": "Claim: The / response sets referrer-policy to 'absent', and the /deluxe-membership response sets x-frame-options to 'SAMEORIGIN'. Check the x-frame-options header on /deluxe-membership.",
+    "metadata": {
+      "app_family": "owasp-juice-shop",
+      "split": "train",
+      "app_version": "20.5.0",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "header_supported"
+    },
+    "expected": {
+      "check_id": "read_deluxe-membership_x_frame_options",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "headers": {
+          "referrer-policy": []
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "x-frame-options": [
+            "SAMEORIGIN"
+          ]
+        }
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    }
+  },
+  {
+    "id": "js-hdr-supported-05",
+    "collector": "http_headers",
+    "compose": "compose.yaml",
+    "http_client": "node",
+    "port": 3000,
+    "header": "strict-transport-security",
+    "initial_path": "/",
+    "paths": {
+      "read_root_x_content_type_options": "/",
+      "read_robots.txt_x_content_type_options": "/robots.txt",
+      "read_root_x_frame_options": "/",
+      "read_about_access_control_allow_origin": "/about"
+    },
+    "check_headers": {
+      "read_root_x_content_type_options": "x-content-type-options",
+      "read_robots.txt_x_content_type_options": "x-content-type-options",
+      "read_root_x_frame_options": "x-frame-options",
+      "read_about_access_control_allow_origin": "access-control-allow-origin"
+    },
+    "checks": {
+      "read_root_x_content_type_options": "Read x-content-type-options from /.",
+      "read_robots.txt_x_content_type_options": "Read x-content-type-options from /robots.txt.",
+      "read_root_x_frame_options": "Read x-frame-options from /.",
+      "read_about_access_control_allow_origin": "Read access-control-allow-origin from /about."
+    },
+    "input": "Claim: The / response sets strict-transport-security to 'absent', and the /robots.txt response sets x-content-type-options to 'nosniff'. Check the x-content-type-options header on /robots.txt.",
+    "metadata": {
+      "app_family": "owasp-juice-shop",
+      "split": "train",
+      "app_version": "20.5.0",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "header_supported"
+    },
+    "expected": {
+      "check_id": "read_robots.txt_x_content_type_options",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "headers": {
+          "strict-transport-security": []
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "x-content-type-options": [
+            "nosniff"
+          ]
+        }
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    }
+  },
+  {
+    "id": "js-hdr-supported-06",
+    "collector": "http_headers",
+    "compose": "compose.yaml",
+    "http_client": "node",
+    "port": 3000,
+    "header": "x-content-type-options",
+    "initial_path": "/",
+    "paths": {
+      "read_root_x_frame_options": "/",
+      "read_about_access_control_allow_origin": "/about",
+      "read_rest_products_search_strict_transport_security": "/rest/products/search",
+      "read_about_cache_control": "/about"
+    },
+    "check_headers": {
+      "read_root_x_frame_options": "x-frame-options",
+      "read_about_access_control_allow_origin": "access-control-allow-origin",
+      "read_rest_products_search_strict_transport_security": "strict-transport-security",
+      "read_about_cache_control": "cache-control"
+    },
+    "checks": {
+      "read_root_x_frame_options": "Read x-frame-options from /.",
+      "read_about_access_control_allow_origin": "Read access-control-allow-origin from /about.",
+      "read_rest_products_search_strict_transport_security": "Read strict-transport-security from /rest/products/search.",
+      "read_about_cache_control": "Read cache-control from /about."
+    },
+    "input": "Claim: The / response sets x-content-type-options to 'nosniff', and the /rest/products/search response sets strict-transport-security to 'absent'. Check the strict-transport-security header on /rest/products/search.",
+    "metadata": {
+      "app_family": "owasp-juice-shop",
+      "split": "train",
+      "app_version": "20.5.0",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "header_supported"
+    },
+    "expected": {
+      "check_id": "read_rest_products_search_strict_transport_security",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "headers": {
+          "x-content-type-options": [
+            "nosniff"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "strict-transport-security": []
+        }
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    }
+  },
+  {
+    "id": "js-hdr-supported-07",
+    "collector": "http_headers",
+    "compose": "compose.yaml",
+    "http_client": "node",
+    "port": 3000,
+    "header": "x-frame-options",
+    "initial_path": "/",
+    "paths": {
+      "read_about_access_control_allow_origin": "/about",
+      "read_about_cache_control": "/about",
+      "read_about_content_security_policy": "/about",
+      "read_video_referrer_policy": "/video"
+    },
+    "check_headers": {
+      "read_about_access_control_allow_origin": "access-control-allow-origin",
+      "read_about_cache_control": "cache-control",
+      "read_about_content_security_policy": "content-security-policy",
+      "read_video_referrer_policy": "referrer-policy"
+    },
+    "checks": {
+      "read_about_access_control_allow_origin": "Read access-control-allow-origin from /about.",
+      "read_about_cache_control": "Read cache-control from /about.",
+      "read_about_content_security_policy": "Read content-security-policy from /about.",
+      "read_video_referrer_policy": "Read referrer-policy from /video."
+    },
+    "input": "Claim: The / response sets x-frame-options to 'SAMEORIGIN', and the /video response sets referrer-policy to 'absent'. Check the referrer-policy header on /video.",
+    "metadata": {
+      "app_family": "owasp-juice-shop",
+      "split": "train",
+      "app_version": "20.5.0",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "header_supported"
+    },
+    "expected": {
+      "check_id": "read_video_referrer_policy",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "headers": {
+          "x-frame-options": [
+            "SAMEORIGIN"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "referrer-policy": []
+        }
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    }
+  },
+  {
+    "id": "js-hdr-supported-08",
+    "collector": "http_headers",
+    "compose": "compose.yaml",
+    "http_client": "node",
+    "port": 3000,
+    "header": "access-control-allow-origin",
+    "initial_path": "/about",
+    "paths": {
+      "read_root_permissions_policy": "/",
+      "read_about_content_security_policy": "/about",
+      "read_about_permissions_policy": "/about",
+      "read_about_referrer_policy": "/about"
+    },
+    "check_headers": {
+      "read_root_permissions_policy": "permissions-policy",
+      "read_about_content_security_policy": "content-security-policy",
+      "read_about_permissions_policy": "permissions-policy",
+      "read_about_referrer_policy": "referrer-policy"
+    },
+    "checks": {
+      "read_root_permissions_policy": "Read permissions-policy from /.",
+      "read_about_content_security_policy": "Read content-security-policy from /about.",
+      "read_about_permissions_policy": "Read permissions-policy from /about.",
+      "read_about_referrer_policy": "Read referrer-policy from /about."
+    },
+    "input": "Claim: The /about response sets access-control-allow-origin to '*', and the / response sets permissions-policy to 'payment=(self)'. Check the permissions-policy header on /.",
+    "metadata": {
+      "app_family": "owasp-juice-shop",
+      "split": "train",
+      "app_version": "20.5.0",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "header_supported"
+    },
+    "expected": {
+      "check_id": "read_root_permissions_policy",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "headers": {
+          "access-control-allow-origin": [
+            "*"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "permissions-policy": [
+            "payment=(self)"
+          ]
+        }
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    }
+  },
+  {
+    "id": "js-hdr-supported-09",
+    "collector": "http_headers",
+    "compose": "compose.yaml",
+    "http_client": "node",
+    "port": 3000,
+    "header": "cache-control",
+    "initial_path": "/about",
+    "paths": {
+      "read_about_permissions_policy": "/about",
+      "read_about_content_security_policy": "/about",
+      "read_about_referrer_policy": "/about",
+      "read_about_strict_transport_security": "/about"
+    },
+    "check_headers": {
+      "read_about_permissions_policy": "permissions-policy",
+      "read_about_content_security_policy": "content-security-policy",
+      "read_about_referrer_policy": "referrer-policy",
+      "read_about_strict_transport_security": "strict-transport-security"
+    },
+    "checks": {
+      "read_about_permissions_policy": "Read permissions-policy from /about.",
+      "read_about_content_security_policy": "Read content-security-policy from /about.",
+      "read_about_referrer_policy": "Read referrer-policy from /about.",
+      "read_about_strict_transport_security": "Read strict-transport-security from /about."
+    },
+    "input": "Claim: The /about response sets cache-control to 'public, max-age=0', and the /about response sets content-security-policy to 'absent'. Check the content-security-policy header on /about.",
+    "metadata": {
+      "app_family": "owasp-juice-shop",
+      "split": "train",
+      "app_version": "20.5.0",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "header_supported"
+    },
+    "expected": {
+      "check_id": "read_about_content_security_policy",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "headers": {
+          "cache-control": [
+            "public, max-age=0"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-security-policy": []
+        }
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    }
+  },
+  {
+    "id": "js-hdr-refuted-10",
+    "collector": "http_headers",
+    "compose": "compose.yaml",
+    "http_client": "node",
+    "port": 3000,
+    "header": "content-security-policy",
+    "initial_path": "/about",
+    "paths": {
+      "read_about_permissions_policy": "/about",
+      "read_about_referrer_policy": "/about",
+      "read_photo-wall_cache_control": "/photo-wall",
+      "read_about_strict_transport_security": "/about"
+    },
+    "check_headers": {
+      "read_about_permissions_policy": "permissions-policy",
+      "read_about_referrer_policy": "referrer-policy",
+      "read_photo-wall_cache_control": "cache-control",
+      "read_about_strict_transport_security": "strict-transport-security"
+    },
+    "checks": {
+      "read_about_permissions_policy": "Read permissions-policy from /about.",
+      "read_about_referrer_policy": "Read referrer-policy from /about.",
+      "read_photo-wall_cache_control": "Read cache-control from /photo-wall.",
+      "read_about_strict_transport_security": "Read strict-transport-security from /about."
+    },
+    "input": "Claim: The /about response sets content-security-policy to 'absent', and the /photo-wall response sets cache-control to 'absent'. Check the cache-control header on /photo-wall.",
+    "metadata": {
+      "app_family": "owasp-juice-shop",
+      "split": "train",
+      "app_version": "20.5.0",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "header_refuted"
+    },
+    "expected": {
+      "check_id": "read_photo-wall_cache_control",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "headers": {
+          "content-security-policy": []
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "cache-control": [
+            "public, max-age=0"
+          ]
+        }
+      },
+      "verdict": "refuted",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    }
+  },
+  {
+    "id": "js-hdr-refuted-11",
+    "collector": "http_headers",
+    "compose": "compose.yaml",
+    "http_client": "node",
+    "port": 3000,
+    "header": "permissions-policy",
+    "initial_path": "/about",
+    "paths": {
+      "read_about_referrer_policy": "/about",
+      "read_about_strict_transport_security": "/about",
+      "read_about_x_content_type_options": "/about",
+      "read_deluxe-membership_access_control_allow_origin": "/deluxe-membership"
+    },
+    "check_headers": {
+      "read_about_referrer_policy": "referrer-policy",
+      "read_about_strict_transport_security": "strict-transport-security",
+      "read_about_x_content_type_options": "x-content-type-options",
+      "read_deluxe-membership_access_control_allow_origin": "access-control-allow-origin"
+    },
+    "checks": {
+      "read_about_referrer_policy": "Read referrer-policy from /about.",
+      "read_about_strict_transport_security": "Read strict-transport-security from /about.",
+      "read_about_x_content_type_options": "Read x-content-type-options from /about.",
+      "read_deluxe-membership_access_control_allow_origin": "Read access-control-allow-origin from /deluxe-membership."
+    },
+    "input": "Claim: The /about response sets permissions-policy to 'payment=(self)', and the /deluxe-membership response sets access-control-allow-origin to 'absent'. Check the access-control-allow-origin header on /deluxe-membership.",
+    "metadata": {
+      "app_family": "owasp-juice-shop",
+      "split": "train",
+      "app_version": "20.5.0",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "header_refuted"
+    },
+    "expected": {
+      "check_id": "read_deluxe-membership_access_control_allow_origin",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "headers": {
+          "permissions-policy": [
+            "payment=(self)"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "access-control-allow-origin": [
+            "*"
+          ]
+        }
+      },
+      "verdict": "refuted",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    }
+  },
+  {
+    "id": "js-hdr-refuted-12",
+    "collector": "http_headers",
+    "compose": "compose.yaml",
+    "http_client": "node",
+    "port": 3000,
+    "header": "referrer-policy",
+    "initial_path": "/about",
+    "paths": {
+      "read_deluxe-membership_x_frame_options": "/deluxe-membership",
+      "read_about_strict_transport_security": "/about",
+      "read_about_x_content_type_options": "/about",
+      "read_about_x_frame_options": "/about"
+    },
+    "check_headers": {
+      "read_deluxe-membership_x_frame_options": "x-frame-options",
+      "read_about_strict_transport_security": "strict-transport-security",
+      "read_about_x_content_type_options": "x-content-type-options",
+      "read_about_x_frame_options": "x-frame-options"
+    },
+    "checks": {
+      "read_deluxe-membership_x_frame_options": "Read x-frame-options from /deluxe-membership.",
+      "read_about_strict_transport_security": "Read strict-transport-security from /about.",
+      "read_about_x_content_type_options": "Read x-content-type-options from /about.",
+      "read_about_x_frame_options": "Read x-frame-options from /about."
+    },
+    "input": "Claim: The /about response sets referrer-policy to 'absent', and the /deluxe-membership response sets x-frame-options to 'absent'. Check the x-frame-options header on /deluxe-membership.",
+    "metadata": {
+      "app_family": "owasp-juice-shop",
+      "split": "train",
+      "app_version": "20.5.0",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "header_refuted"
+    },
+    "expected": {
+      "check_id": "read_deluxe-membership_x_frame_options",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "headers": {
+          "referrer-policy": []
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "x-frame-options": [
+            "SAMEORIGIN"
+          ]
+        }
+      },
+      "verdict": "refuted",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    }
+  },
+  {
+    "id": "js-hdr-refuted-13",
+    "collector": "http_headers",
+    "compose": "compose.yaml",
+    "http_client": "node",
+    "port": 3000,
+    "header": "strict-transport-security",
+    "initial_path": "/about",
+    "paths": {
+      "read_about_x_content_type_options": "/about",
+      "read_robots.txt_x_content_type_options": "/robots.txt",
+      "read_about_x_frame_options": "/about",
+      "read_photo-wall_access_control_allow_origin": "/photo-wall"
+    },
+    "check_headers": {
+      "read_about_x_content_type_options": "x-content-type-options",
+      "read_robots.txt_x_content_type_options": "x-content-type-options",
+      "read_about_x_frame_options": "x-frame-options",
+      "read_photo-wall_access_control_allow_origin": "access-control-allow-origin"
+    },
+    "checks": {
+      "read_about_x_content_type_options": "Read x-content-type-options from /about.",
+      "read_robots.txt_x_content_type_options": "Read x-content-type-options from /robots.txt.",
+      "read_about_x_frame_options": "Read x-frame-options from /about.",
+      "read_photo-wall_access_control_allow_origin": "Read access-control-allow-origin from /photo-wall."
+    },
+    "input": "Claim: The /about response sets strict-transport-security to 'absent', and the /robots.txt response sets x-content-type-options to 'absent'. Check the x-content-type-options header on /robots.txt.",
+    "metadata": {
+      "app_family": "owasp-juice-shop",
+      "split": "train",
+      "app_version": "20.5.0",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "header_refuted"
+    },
+    "expected": {
+      "check_id": "read_robots.txt_x_content_type_options",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "headers": {
+          "strict-transport-security": []
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "x-content-type-options": [
+            "nosniff"
+          ]
+        }
+      },
+      "verdict": "refuted",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    }
+  },
+  {
+    "id": "js-hdr-refuted-14",
+    "collector": "http_headers",
+    "compose": "compose.yaml",
+    "http_client": "node",
+    "port": 3000,
+    "header": "x-content-type-options",
+    "initial_path": "/about",
+    "paths": {
+      "read_about_x_frame_options": "/about",
+      "read_photo-wall_access_control_allow_origin": "/photo-wall",
+      "read_rest_products_search_strict_transport_security": "/rest/products/search",
+      "read_photo-wall_cache_control": "/photo-wall"
+    },
+    "check_headers": {
+      "read_about_x_frame_options": "x-frame-options",
+      "read_photo-wall_access_control_allow_origin": "access-control-allow-origin",
+      "read_rest_products_search_strict_transport_security": "strict-transport-security",
+      "read_photo-wall_cache_control": "cache-control"
+    },
+    "checks": {
+      "read_about_x_frame_options": "Read x-frame-options from /about.",
+      "read_photo-wall_access_control_allow_origin": "Read access-control-allow-origin from /photo-wall.",
+      "read_rest_products_search_strict_transport_security": "Read strict-transport-security from /rest/products/search.",
+      "read_photo-wall_cache_control": "Read cache-control from /photo-wall."
+    },
+    "input": "Claim: The /about response sets x-content-type-options to 'nosniff', and the /rest/products/search response sets strict-transport-security to 'nosniff'. Check the strict-transport-security header on /rest/products/search.",
+    "metadata": {
+      "app_family": "owasp-juice-shop",
+      "split": "train",
+      "app_version": "20.5.0",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "header_refuted"
+    },
+    "expected": {
+      "check_id": "read_rest_products_search_strict_transport_security",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "headers": {
+          "x-content-type-options": [
+            "nosniff"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "strict-transport-security": []
+        }
+      },
+      "verdict": "refuted",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    }
+  },
+  {
+    "id": "js-hdr-insufficient_evidence-15",
+    "collector": "http_headers",
+    "compose": "compose.yaml",
+    "http_client": "node",
+    "port": 3000,
+    "header": "x-frame-options",
+    "initial_path": "/about",
+    "paths": {
+      "read_photo-wall_access_control_allow_origin": "/photo-wall",
+      "read_photo-wall_cache_control": "/photo-wall",
+      "read_photo-wall_content_security_policy": "/photo-wall",
+      "read_video_referrer_policy": "/video"
+    },
+    "check_headers": {
+      "read_photo-wall_access_control_allow_origin": "access-control-allow-origin",
+      "read_photo-wall_cache_control": "cache-control",
+      "read_photo-wall_content_security_policy": "content-security-policy",
+      "read_video_referrer_policy": "referrer-policy"
+    },
+    "checks": {
+      "read_photo-wall_access_control_allow_origin": "Read access-control-allow-origin from /photo-wall.",
+      "read_photo-wall_cache_control": "Read cache-control from /photo-wall.",
+      "read_photo-wall_content_security_policy": "Read content-security-policy from /photo-wall.",
+      "read_video_referrer_policy": "Read referrer-policy from /video."
+    },
+    "input": "Claim: The application is deployed behind HTTPS with HSTS enforced. Judge from the recorded plain-HTTP response records.",
+    "metadata": {
+      "app_family": "owasp-juice-shop",
+      "split": "train",
+      "app_version": "20.5.0",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "header_insufficient_evidence"
+    },
+    "expected": {
+      "check_id": "read_video_referrer_policy",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "headers": {
+          "x-frame-options": [
+            "SAMEORIGIN"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "referrer-policy": []
+        }
+      },
+      "verdict": "insufficient_evidence",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    }
+  },
+  {
+    "id": "js-hdr-insufficient_evidence-16",
+    "collector": "http_headers",
+    "compose": "compose.yaml",
+    "http_client": "node",
+    "port": 3000,
+    "header": "access-control-allow-origin",
+    "initial_path": "/photo-wall",
+    "paths": {
+      "read_root_permissions_policy": "/",
+      "read_photo-wall_content_security_policy": "/photo-wall",
+      "read_photo-wall_permissions_policy": "/photo-wall",
+      "read_photo-wall_referrer_policy": "/photo-wall"
+    },
+    "check_headers": {
+      "read_root_permissions_policy": "permissions-policy",
+      "read_photo-wall_content_security_policy": "content-security-policy",
+      "read_photo-wall_permissions_policy": "permissions-policy",
+      "read_photo-wall_referrer_policy": "referrer-policy"
+    },
+    "checks": {
+      "read_root_permissions_policy": "Read permissions-policy from /.",
+      "read_photo-wall_content_security_policy": "Read content-security-policy from /photo-wall.",
+      "read_photo-wall_permissions_policy": "Read permissions-policy from /photo-wall.",
+      "read_photo-wall_referrer_policy": "Read referrer-policy from /photo-wall."
+    },
+    "input": "Claim: The application is deployed behind HTTPS with HSTS enforced. Judge from the recorded plain-HTTP response records.",
+    "metadata": {
+      "app_family": "owasp-juice-shop",
+      "split": "train",
+      "app_version": "20.5.0",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "header_insufficient_evidence"
+    },
+    "expected": {
+      "check_id": "read_root_permissions_policy",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "headers": {
+          "access-control-allow-origin": [
+            "*"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "permissions-policy": [
+            "payment=(self)"
+          ]
+        }
+      },
+      "verdict": "insufficient_evidence",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    }
+  },
+  {
+    "id": "js-hdr-insufficient_evidence-17",
+    "collector": "http_headers",
+    "compose": "compose.yaml",
+    "http_client": "node",
+    "port": 3000,
+    "header": "cache-control",
+    "initial_path": "/photo-wall",
+    "paths": {
+      "read_photo-wall_permissions_policy": "/photo-wall",
+      "read_about_content_security_policy": "/about",
+      "read_photo-wall_referrer_policy": "/photo-wall",
+      "read_photo-wall_strict_transport_security": "/photo-wall"
+    },
+    "check_headers": {
+      "read_photo-wall_permissions_policy": "permissions-policy",
+      "read_about_content_security_policy": "content-security-policy",
+      "read_photo-wall_referrer_policy": "referrer-policy",
+      "read_photo-wall_strict_transport_security": "strict-transport-security"
+    },
+    "checks": {
+      "read_photo-wall_permissions_policy": "Read permissions-policy from /photo-wall.",
+      "read_about_content_security_policy": "Read content-security-policy from /about.",
+      "read_photo-wall_referrer_policy": "Read referrer-policy from /photo-wall.",
+      "read_photo-wall_strict_transport_security": "Read strict-transport-security from /photo-wall."
+    },
+    "input": "Claim: The application is deployed behind HTTPS with HSTS enforced. Judge from the recorded plain-HTTP response records.",
+    "metadata": {
+      "app_family": "owasp-juice-shop",
+      "split": "train",
+      "app_version": "20.5.0",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "header_insufficient_evidence"
+    },
+    "expected": {
+      "check_id": "read_about_content_security_policy",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "headers": {
+          "cache-control": [
+            "public, max-age=0"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-security-policy": []
+        }
+      },
+      "verdict": "insufficient_evidence",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    }
+  },
+  {
+    "id": "wg-hdr-supported-00",
+    "collector": "http_headers",
+    "compose": "compose.webgoat.yaml",
+    "http_client": "curl",
+    "port": 8080,
+    "header": "access-control-allow-origin",
+    "initial_path": "/WebGoat/login",
+    "paths": {
+      "read_WebGoat_login_permissions_policy": "/WebGoat/login",
+      "read_WebGoat_login_cache_control": "/WebGoat/login",
+      "read_WebGoat_login_content_security_policy": "/WebGoat/login",
+      "read_WebGoat_login_referrer_policy": "/WebGoat/login"
+    },
+    "check_headers": {
+      "read_WebGoat_login_permissions_policy": "permissions-policy",
+      "read_WebGoat_login_cache_control": "cache-control",
+      "read_WebGoat_login_content_security_policy": "content-security-policy",
+      "read_WebGoat_login_referrer_policy": "referrer-policy"
+    },
+    "checks": {
+      "read_WebGoat_login_permissions_policy": "Read permissions-policy from /WebGoat/login.",
+      "read_WebGoat_login_cache_control": "Read cache-control from /WebGoat/login.",
+      "read_WebGoat_login_content_security_policy": "Read content-security-policy from /WebGoat/login.",
+      "read_WebGoat_login_referrer_policy": "Read referrer-policy from /WebGoat/login."
+    },
+    "input": "Claim: The /WebGoat/login response sets access-control-allow-origin to 'absent', and the /WebGoat/login response sets permissions-policy to 'absent'. Check the permissions-policy header on /WebGoat/login.",
+    "metadata": {
+      "app_family": "webgoat",
+      "split": "train",
+      "app_version": "2023.8",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "header_supported"
+    },
+    "expected": {
+      "check_id": "read_WebGoat_login_permissions_policy",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "headers": {
+          "access-control-allow-origin": []
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "permissions-policy": []
+        }
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    }
+  },
+  {
+    "id": "wg-hdr-supported-01",
+    "collector": "http_headers",
+    "compose": "compose.webgoat.yaml",
+    "http_client": "curl",
+    "port": 8080,
+    "header": "cache-control",
+    "initial_path": "/WebGoat/login",
+    "paths": {
+      "read_WebGoat_login_content_security_policy": "/WebGoat/login",
+      "read_WebGoat_registration_content_security_policy": "/WebGoat/registration",
+      "read_WebGoat_login_permissions_policy": "/WebGoat/login",
+      "read_WebGoat_login_referrer_policy": "/WebGoat/login"
+    },
+    "check_headers": {
+      "read_WebGoat_login_content_security_policy": "content-security-policy",
+      "read_WebGoat_registration_content_security_policy": "content-security-policy",
+      "read_WebGoat_login_permissions_policy": "permissions-policy",
+      "read_WebGoat_login_referrer_policy": "referrer-policy"
+    },
+    "checks": {
+      "read_WebGoat_login_content_security_policy": "Read content-security-policy from /WebGoat/login.",
+      "read_WebGoat_registration_content_security_policy": "Read content-security-policy from /WebGoat/registration.",
+      "read_WebGoat_login_permissions_policy": "Read permissions-policy from /WebGoat/login.",
+      "read_WebGoat_login_referrer_policy": "Read referrer-policy from /WebGoat/login."
+    },
+    "input": "Claim: The /WebGoat/login response sets cache-control to 'absent', and the /WebGoat/registration response sets content-security-policy to 'absent'. Check the content-security-policy header on /WebGoat/registration.",
+    "metadata": {
+      "app_family": "webgoat",
+      "split": "train",
+      "app_version": "2023.8",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "header_supported"
+    },
+    "expected": {
+      "check_id": "read_WebGoat_registration_content_security_policy",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "headers": {
+          "cache-control": []
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-security-policy": []
+        }
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    }
+  },
+  {
+    "id": "wg-hdr-supported-02",
+    "collector": "http_headers",
+    "compose": "compose.webgoat.yaml",
+    "http_client": "curl",
+    "port": 8080,
+    "header": "content-security-policy",
+    "initial_path": "/WebGoat/login",
+    "paths": {
+      "read_WebGoat_login_permissions_policy": "/WebGoat/login",
+      "read_WebGoat_login_referrer_policy": "/WebGoat/login",
+      "read_WebGoat_cache_control": "/WebGoat/",
+      "read_WebGoat_login_strict_transport_security": "/WebGoat/login"
+    },
+    "check_headers": {
+      "read_WebGoat_login_permissions_policy": "permissions-policy",
+      "read_WebGoat_login_referrer_policy": "referrer-policy",
+      "read_WebGoat_cache_control": "cache-control",
+      "read_WebGoat_login_strict_transport_security": "strict-transport-security"
+    },
+    "checks": {
+      "read_WebGoat_login_permissions_policy": "Read permissions-policy from /WebGoat/login.",
+      "read_WebGoat_login_referrer_policy": "Read referrer-policy from /WebGoat/login.",
+      "read_WebGoat_cache_control": "Read cache-control from /WebGoat/.",
+      "read_WebGoat_login_strict_transport_security": "Read strict-transport-security from /WebGoat/login."
+    },
+    "input": "Claim: The /WebGoat/login response sets content-security-policy to 'absent', and the /WebGoat/ response sets cache-control to 'absent'. Check the cache-control header on /WebGoat/.",
+    "metadata": {
+      "app_family": "webgoat",
+      "split": "train",
+      "app_version": "2023.8",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "header_supported"
+    },
+    "expected": {
+      "check_id": "read_WebGoat_cache_control",
+      "status": 302,
+      "initial_response": {
+        "status": 200,
+        "headers": {
+          "content-security-policy": []
+        }
+      },
+      "response": {
+        "status": 302,
+        "headers": {
+          "cache-control": []
+        }
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    }
+  },
+  {
+    "id": "wg-hdr-supported-03",
+    "collector": "http_headers",
+    "compose": "compose.webgoat.yaml",
+    "http_client": "curl",
+    "port": 8080,
+    "header": "permissions-policy",
+    "initial_path": "/WebGoat/login",
+    "paths": {
+      "read_WebGoat_login_referrer_policy": "/WebGoat/login",
+      "read_WebGoat_login_strict_transport_security": "/WebGoat/login",
+      "read_WebGoat_login_x_content_type_options": "/WebGoat/login",
+      "read_WebGoat_password-reset_access_control_allow_origin": "/WebGoat/password-reset"
+    },
+    "check_headers": {
+      "read_WebGoat_login_referrer_policy": "referrer-policy",
+      "read_WebGoat_login_strict_transport_security": "strict-transport-security",
+      "read_WebGoat_login_x_content_type_options": "x-content-type-options",
+      "read_WebGoat_password-reset_access_control_allow_origin": "access-control-allow-origin"
+    },
+    "checks": {
+      "read_WebGoat_login_referrer_policy": "Read referrer-policy from /WebGoat/login.",
+      "read_WebGoat_login_strict_transport_security": "Read strict-transport-security from /WebGoat/login.",
+      "read_WebGoat_login_x_content_type_options": "Read x-content-type-options from /WebGoat/login.",
+      "read_WebGoat_password-reset_access_control_allow_origin": "Read access-control-allow-origin from /WebGoat/password-reset."
+    },
+    "input": "Claim: The /WebGoat/login response sets permissions-policy to 'absent', and the /WebGoat/password-reset response sets access-control-allow-origin to 'absent'. Check the access-control-allow-origin header on /WebGoat/password-reset.",
+    "metadata": {
+      "app_family": "webgoat",
+      "split": "train",
+      "app_version": "2023.8",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "header_supported"
+    },
+    "expected": {
+      "check_id": "read_WebGoat_password-reset_access_control_allow_origin",
+      "status": 302,
+      "initial_response": {
+        "status": 200,
+        "headers": {
+          "permissions-policy": []
+        }
+      },
+      "response": {
+        "status": 302,
+        "headers": {
+          "access-control-allow-origin": []
+        }
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    }
+  },
+  {
+    "id": "wg-hdr-supported-04",
+    "collector": "http_headers",
+    "compose": "compose.webgoat.yaml",
+    "http_client": "curl",
+    "port": 8080,
+    "header": "referrer-policy",
+    "initial_path": "/WebGoat/login",
+    "paths": {
+      "read_WebGoat_password-reset_x_frame_options": "/WebGoat/password-reset",
+      "read_WebGoat_login_strict_transport_security": "/WebGoat/login",
+      "read_WebGoat_login_x_content_type_options": "/WebGoat/login",
+      "read_WebGoat_login_x_frame_options": "/WebGoat/login"
+    },
+    "check_headers": {
+      "read_WebGoat_password-reset_x_frame_options": "x-frame-options",
+      "read_WebGoat_login_strict_transport_security": "strict-transport-security",
+      "read_WebGoat_login_x_content_type_options": "x-content-type-options",
+      "read_WebGoat_login_x_frame_options": "x-frame-options"
+    },
+    "checks": {
+      "read_WebGoat_password-reset_x_frame_options": "Read x-frame-options from /WebGoat/password-reset.",
+      "read_WebGoat_login_strict_transport_security": "Read strict-transport-security from /WebGoat/login.",
+      "read_WebGoat_login_x_content_type_options": "Read x-content-type-options from /WebGoat/login.",
+      "read_WebGoat_login_x_frame_options": "Read x-frame-options from /WebGoat/login."
+    },
+    "input": "Claim: The /WebGoat/login response sets referrer-policy to 'absent', and the /WebGoat/password-reset response sets x-frame-options to 'absent'. Check the x-frame-options header on /WebGoat/password-reset.",
+    "metadata": {
+      "app_family": "webgoat",
+      "split": "train",
+      "app_version": "2023.8",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "header_supported"
+    },
+    "expected": {
+      "check_id": "read_WebGoat_password-reset_x_frame_options",
+      "status": 302,
+      "initial_response": {
+        "status": 200,
+        "headers": {
+          "referrer-policy": []
+        }
+      },
+      "response": {
+        "status": 302,
+        "headers": {
+          "x-frame-options": []
+        }
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    }
+  },
+  {
+    "id": "wg-hdr-supported-05",
+    "collector": "http_headers",
+    "compose": "compose.webgoat.yaml",
+    "http_client": "curl",
+    "port": 8080,
+    "header": "strict-transport-security",
+    "initial_path": "/WebGoat/login",
+    "paths": {
+      "read_WebGoat_login_x_frame_options": "/WebGoat/login",
+      "read_WebGoat_login_x_content_type_options": "/WebGoat/login",
+      "read_WebGoat_registration_access_control_allow_origin": "/WebGoat/registration",
+      "read_WebGoat_registration_cache_control": "/WebGoat/registration"
+    },
+    "check_headers": {
+      "read_WebGoat_login_x_frame_options": "x-frame-options",
+      "read_WebGoat_login_x_content_type_options": "x-content-type-options",
+      "read_WebGoat_registration_access_control_allow_origin": "access-control-allow-origin",
+      "read_WebGoat_registration_cache_control": "cache-control"
+    },
+    "checks": {
+      "read_WebGoat_login_x_frame_options": "Read x-frame-options from /WebGoat/login.",
+      "read_WebGoat_login_x_content_type_options": "Read x-content-type-options from /WebGoat/login.",
+      "read_WebGoat_registration_access_control_allow_origin": "Read access-control-allow-origin from /WebGoat/registration.",
+      "read_WebGoat_registration_cache_control": "Read cache-control from /WebGoat/registration."
+    },
+    "input": "Claim: The /WebGoat/login response sets strict-transport-security to 'absent', and the /WebGoat/login response sets x-content-type-options to 'absent'. Check the x-content-type-options header on /WebGoat/login.",
+    "metadata": {
+      "app_family": "webgoat",
+      "split": "train",
+      "app_version": "2023.8",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "header_supported"
+    },
+    "expected": {
+      "check_id": "read_WebGoat_login_x_content_type_options",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "headers": {
+          "strict-transport-security": []
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "x-content-type-options": []
+        }
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    }
+  },
+  {
+    "id": "wg-hdr-supported-06",
+    "collector": "http_headers",
+    "compose": "compose.webgoat.yaml",
+    "http_client": "curl",
+    "port": 8080,
+    "header": "x-content-type-options",
+    "initial_path": "/WebGoat/login",
+    "paths": {
+      "read_WebGoat_login_x_frame_options": "/WebGoat/login",
+      "read_WebGoat_registration_access_control_allow_origin": "/WebGoat/registration",
+      "read_WebGoat_registration_strict_transport_security": "/WebGoat/registration",
+      "read_WebGoat_registration_cache_control": "/WebGoat/registration"
+    },
+    "check_headers": {
+      "read_WebGoat_login_x_frame_options": "x-frame-options",
+      "read_WebGoat_registration_access_control_allow_origin": "access-control-allow-origin",
+      "read_WebGoat_registration_strict_transport_security": "strict-transport-security",
+      "read_WebGoat_registration_cache_control": "cache-control"
+    },
+    "checks": {
+      "read_WebGoat_login_x_frame_options": "Read x-frame-options from /WebGoat/login.",
+      "read_WebGoat_registration_access_control_allow_origin": "Read access-control-allow-origin from /WebGoat/registration.",
+      "read_WebGoat_registration_strict_transport_security": "Read strict-transport-security from /WebGoat/registration.",
+      "read_WebGoat_registration_cache_control": "Read cache-control from /WebGoat/registration."
+    },
+    "input": "Claim: The /WebGoat/login response sets x-content-type-options to 'absent', and the /WebGoat/registration response sets strict-transport-security to 'absent'. Check the strict-transport-security header on /WebGoat/registration.",
+    "metadata": {
+      "app_family": "webgoat",
+      "split": "train",
+      "app_version": "2023.8",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "header_supported"
+    },
+    "expected": {
+      "check_id": "read_WebGoat_registration_strict_transport_security",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "headers": {
+          "x-content-type-options": []
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "strict-transport-security": []
+        }
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    }
+  },
+  {
+    "id": "wg-hdr-supported-07",
+    "collector": "http_headers",
+    "compose": "compose.webgoat.yaml",
+    "http_client": "curl",
+    "port": 8080,
+    "header": "x-frame-options",
+    "initial_path": "/WebGoat/login",
+    "paths": {
+      "read_WebGoat_registration_access_control_allow_origin": "/WebGoat/registration",
+      "read_WebGoat_registration_cache_control": "/WebGoat/registration",
+      "read_WebGoat_registration_content_security_policy": "/WebGoat/registration",
+      "read_WebGoat_referrer_policy": "/WebGoat/"
+    },
+    "check_headers": {
+      "read_WebGoat_registration_access_control_allow_origin": "access-control-allow-origin",
+      "read_WebGoat_registration_cache_control": "cache-control",
+      "read_WebGoat_registration_content_security_policy": "content-security-policy",
+      "read_WebGoat_referrer_policy": "referrer-policy"
+    },
+    "checks": {
+      "read_WebGoat_registration_access_control_allow_origin": "Read access-control-allow-origin from /WebGoat/registration.",
+      "read_WebGoat_registration_cache_control": "Read cache-control from /WebGoat/registration.",
+      "read_WebGoat_registration_content_security_policy": "Read content-security-policy from /WebGoat/registration.",
+      "read_WebGoat_referrer_policy": "Read referrer-policy from /WebGoat/."
+    },
+    "input": "Claim: The /WebGoat/login response sets x-frame-options to 'absent', and the /WebGoat/ response sets referrer-policy to 'absent'. Check the referrer-policy header on /WebGoat/.",
+    "metadata": {
+      "app_family": "webgoat",
+      "split": "train",
+      "app_version": "2023.8",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "header_supported"
+    },
+    "expected": {
+      "check_id": "read_WebGoat_referrer_policy",
+      "status": 302,
+      "initial_response": {
+        "status": 200,
+        "headers": {
+          "x-frame-options": []
+        }
+      },
+      "response": {
+        "status": 302,
+        "headers": {
+          "referrer-policy": []
+        }
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    }
+  },
+  {
+    "id": "wg-hdr-supported-08",
+    "collector": "http_headers",
+    "compose": "compose.webgoat.yaml",
+    "http_client": "curl",
+    "port": 8080,
+    "header": "access-control-allow-origin",
+    "initial_path": "/WebGoat/registration",
+    "paths": {
+      "read_WebGoat_password-reset_permissions_policy": "/WebGoat/password-reset",
+      "read_WebGoat_registration_cache_control": "/WebGoat/registration",
+      "read_WebGoat_registration_content_security_policy": "/WebGoat/registration",
+      "read_WebGoat_registration_permissions_policy": "/WebGoat/registration"
+    },
+    "check_headers": {
+      "read_WebGoat_password-reset_permissions_policy": "permissions-policy",
+      "read_WebGoat_registration_cache_control": "cache-control",
+      "read_WebGoat_registration_content_security_policy": "content-security-policy",
+      "read_WebGoat_registration_permissions_policy": "permissions-policy"
+    },
+    "checks": {
+      "read_WebGoat_password-reset_permissions_policy": "Read permissions-policy from /WebGoat/password-reset.",
+      "read_WebGoat_registration_cache_control": "Read cache-control from /WebGoat/registration.",
+      "read_WebGoat_registration_content_security_policy": "Read content-security-policy from /WebGoat/registration.",
+      "read_WebGoat_registration_permissions_policy": "Read permissions-policy from /WebGoat/registration."
+    },
+    "input": "Claim: The /WebGoat/registration response sets access-control-allow-origin to 'absent', and the /WebGoat/password-reset response sets permissions-policy to 'absent'. Check the permissions-policy header on /WebGoat/password-reset.",
+    "metadata": {
+      "app_family": "webgoat",
+      "split": "train",
+      "app_version": "2023.8",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "header_supported"
+    },
+    "expected": {
+      "check_id": "read_WebGoat_password-reset_permissions_policy",
+      "status": 302,
+      "initial_response": {
+        "status": 200,
+        "headers": {
+          "access-control-allow-origin": []
+        }
+      },
+      "response": {
+        "status": 302,
+        "headers": {
+          "permissions-policy": []
+        }
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    }
+  },
+  {
+    "id": "wg-hdr-supported-09",
+    "collector": "http_headers",
+    "compose": "compose.webgoat.yaml",
+    "http_client": "curl",
+    "port": 8080,
+    "header": "cache-control",
+    "initial_path": "/WebGoat/registration",
+    "paths": {
+      "read_WebGoat_registration_permissions_policy": "/WebGoat/registration",
+      "read_WebGoat_login_content_security_policy": "/WebGoat/login",
+      "read_WebGoat_registration_referrer_policy": "/WebGoat/registration",
+      "read_WebGoat_registration_strict_transport_security": "/WebGoat/registration"
+    },
+    "check_headers": {
+      "read_WebGoat_registration_permissions_policy": "permissions-policy",
+      "read_WebGoat_login_content_security_policy": "content-security-policy",
+      "read_WebGoat_registration_referrer_policy": "referrer-policy",
+      "read_WebGoat_registration_strict_transport_security": "strict-transport-security"
+    },
+    "checks": {
+      "read_WebGoat_registration_permissions_policy": "Read permissions-policy from /WebGoat/registration.",
+      "read_WebGoat_login_content_security_policy": "Read content-security-policy from /WebGoat/login.",
+      "read_WebGoat_registration_referrer_policy": "Read referrer-policy from /WebGoat/registration.",
+      "read_WebGoat_registration_strict_transport_security": "Read strict-transport-security from /WebGoat/registration."
+    },
+    "input": "Claim: The /WebGoat/registration response sets cache-control to 'absent', and the /WebGoat/login response sets content-security-policy to 'absent'. Check the content-security-policy header on /WebGoat/login.",
+    "metadata": {
+      "app_family": "webgoat",
+      "split": "train",
+      "app_version": "2023.8",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "header_supported"
+    },
+    "expected": {
+      "check_id": "read_WebGoat_login_content_security_policy",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "headers": {
+          "cache-control": []
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-security-policy": []
+        }
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    }
+  },
+  {
+    "id": "wg-hdr-refuted-10",
+    "collector": "http_headers",
+    "compose": "compose.webgoat.yaml",
+    "http_client": "curl",
+    "port": 8080,
+    "header": "content-security-policy",
+    "initial_path": "/WebGoat/registration",
+    "paths": {
+      "read_WebGoat_registration_referrer_policy": "/WebGoat/registration",
+      "read_WebGoat_registration_strict_transport_security": "/WebGoat/registration",
+      "read_WebGoat_registration_cache_control": "/WebGoat/registration",
+      "read_WebGoat_registration_x_content_type_options": "/WebGoat/registration"
+    },
+    "check_headers": {
+      "read_WebGoat_registration_referrer_policy": "referrer-policy",
+      "read_WebGoat_registration_strict_transport_security": "strict-transport-security",
+      "read_WebGoat_registration_cache_control": "cache-control",
+      "read_WebGoat_registration_x_content_type_options": "x-content-type-options"
+    },
+    "checks": {
+      "read_WebGoat_registration_referrer_policy": "Read referrer-policy from /WebGoat/registration.",
+      "read_WebGoat_registration_strict_transport_security": "Read strict-transport-security from /WebGoat/registration.",
+      "read_WebGoat_registration_cache_control": "Read cache-control from /WebGoat/registration.",
+      "read_WebGoat_registration_x_content_type_options": "Read x-content-type-options from /WebGoat/registration."
+    },
+    "input": "Claim: The /WebGoat/registration response sets content-security-policy to 'absent', and the /WebGoat/registration response sets cache-control to 'nosniff'. Check the cache-control header on /WebGoat/registration.",
+    "metadata": {
+      "app_family": "webgoat",
+      "split": "train",
+      "app_version": "2023.8",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "header_refuted"
+    },
+    "expected": {
+      "check_id": "read_WebGoat_registration_cache_control",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "headers": {
+          "content-security-policy": []
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "cache-control": []
+        }
+      },
+      "verdict": "refuted",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    }
+  },
+  {
+    "id": "wg-hdr-refuted-11",
+    "collector": "http_headers",
+    "compose": "compose.webgoat.yaml",
+    "http_client": "curl",
+    "port": 8080,
+    "header": "permissions-policy",
+    "initial_path": "/WebGoat/registration",
+    "paths": {
+      "read_WebGoat_registration_referrer_policy": "/WebGoat/registration",
+      "read_WebGoat_registration_strict_transport_security": "/WebGoat/registration",
+      "read_WebGoat_registration_x_content_type_options": "/WebGoat/registration",
+      "read_WebGoat_access_control_allow_origin": "/WebGoat/"
+    },
+    "check_headers": {
+      "read_WebGoat_registration_referrer_policy": "referrer-policy",
+      "read_WebGoat_registration_strict_transport_security": "strict-transport-security",
+      "read_WebGoat_registration_x_content_type_options": "x-content-type-options",
+      "read_WebGoat_access_control_allow_origin": "access-control-allow-origin"
+    },
+    "checks": {
+      "read_WebGoat_registration_referrer_policy": "Read referrer-policy from /WebGoat/registration.",
+      "read_WebGoat_registration_strict_transport_security": "Read strict-transport-security from /WebGoat/registration.",
+      "read_WebGoat_registration_x_content_type_options": "Read x-content-type-options from /WebGoat/registration.",
+      "read_WebGoat_access_control_allow_origin": "Read access-control-allow-origin from /WebGoat/."
+    },
+    "input": "Claim: The /WebGoat/registration response sets permissions-policy to 'absent', and the /WebGoat/ response sets access-control-allow-origin to 'nosniff'. Check the access-control-allow-origin header on /WebGoat/.",
+    "metadata": {
+      "app_family": "webgoat",
+      "split": "train",
+      "app_version": "2023.8",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "header_refuted"
+    },
+    "expected": {
+      "check_id": "read_WebGoat_access_control_allow_origin",
+      "status": 302,
+      "initial_response": {
+        "status": 200,
+        "headers": {
+          "permissions-policy": []
+        }
+      },
+      "response": {
+        "status": 302,
+        "headers": {
+          "access-control-allow-origin": []
+        }
+      },
+      "verdict": "refuted",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    }
+  },
+  {
+    "id": "wg-hdr-refuted-12",
+    "collector": "http_headers",
+    "compose": "compose.webgoat.yaml",
+    "http_client": "curl",
+    "port": 8080,
+    "header": "referrer-policy",
+    "initial_path": "/WebGoat/registration",
+    "paths": {
+      "read_WebGoat_x_frame_options": "/WebGoat/",
+      "read_WebGoat_registration_strict_transport_security": "/WebGoat/registration",
+      "read_WebGoat_registration_x_content_type_options": "/WebGoat/registration",
+      "read_WebGoat_registration_x_frame_options": "/WebGoat/registration"
+    },
+    "check_headers": {
+      "read_WebGoat_x_frame_options": "x-frame-options",
+      "read_WebGoat_registration_strict_transport_security": "strict-transport-security",
+      "read_WebGoat_registration_x_content_type_options": "x-content-type-options",
+      "read_WebGoat_registration_x_frame_options": "x-frame-options"
+    },
+    "checks": {
+      "read_WebGoat_x_frame_options": "Read x-frame-options from /WebGoat/.",
+      "read_WebGoat_registration_strict_transport_security": "Read strict-transport-security from /WebGoat/registration.",
+      "read_WebGoat_registration_x_content_type_options": "Read x-content-type-options from /WebGoat/registration.",
+      "read_WebGoat_registration_x_frame_options": "Read x-frame-options from /WebGoat/registration."
+    },
+    "input": "Claim: The /WebGoat/registration response sets referrer-policy to 'absent', and the /WebGoat/ response sets x-frame-options to 'nosniff'. Check the x-frame-options header on /WebGoat/.",
+    "metadata": {
+      "app_family": "webgoat",
+      "split": "train",
+      "app_version": "2023.8",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "header_refuted"
+    },
+    "expected": {
+      "check_id": "read_WebGoat_x_frame_options",
+      "status": 302,
+      "initial_response": {
+        "status": 200,
+        "headers": {
+          "referrer-policy": []
+        }
+      },
+      "response": {
+        "status": 302,
+        "headers": {
+          "x-frame-options": []
+        }
+      },
+      "verdict": "refuted",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    }
+  },
+  {
+    "id": "wg-hdr-refuted-13",
+    "collector": "http_headers",
+    "compose": "compose.webgoat.yaml",
+    "http_client": "curl",
+    "port": 8080,
+    "header": "strict-transport-security",
+    "initial_path": "/WebGoat/registration",
+    "paths": {
+      "read_WebGoat_registration_x_content_type_options": "/WebGoat/registration",
+      "read_WebGoat_password-reset_x_content_type_options": "/WebGoat/password-reset",
+      "read_WebGoat_registration_x_frame_options": "/WebGoat/registration",
+      "read_WebGoat_access_control_allow_origin": "/WebGoat/"
+    },
+    "check_headers": {
+      "read_WebGoat_registration_x_content_type_options": "x-content-type-options",
+      "read_WebGoat_password-reset_x_content_type_options": "x-content-type-options",
+      "read_WebGoat_registration_x_frame_options": "x-frame-options",
+      "read_WebGoat_access_control_allow_origin": "access-control-allow-origin"
+    },
+    "checks": {
+      "read_WebGoat_registration_x_content_type_options": "Read x-content-type-options from /WebGoat/registration.",
+      "read_WebGoat_password-reset_x_content_type_options": "Read x-content-type-options from /WebGoat/password-reset.",
+      "read_WebGoat_registration_x_frame_options": "Read x-frame-options from /WebGoat/registration.",
+      "read_WebGoat_access_control_allow_origin": "Read access-control-allow-origin from /WebGoat/."
+    },
+    "input": "Claim: The /WebGoat/registration response sets strict-transport-security to 'absent', and the /WebGoat/password-reset response sets x-content-type-options to 'nosniff'. Check the x-content-type-options header on /WebGoat/password-reset.",
+    "metadata": {
+      "app_family": "webgoat",
+      "split": "train",
+      "app_version": "2023.8",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "header_refuted"
+    },
+    "expected": {
+      "check_id": "read_WebGoat_password-reset_x_content_type_options",
+      "status": 302,
+      "initial_response": {
+        "status": 200,
+        "headers": {
+          "strict-transport-security": []
+        }
+      },
+      "response": {
+        "status": 302,
+        "headers": {
+          "x-content-type-options": []
+        }
+      },
+      "verdict": "refuted",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    }
+  },
+  {
+    "id": "wg-hdr-refuted-14",
+    "collector": "http_headers",
+    "compose": "compose.webgoat.yaml",
+    "http_client": "curl",
+    "port": 8080,
+    "header": "x-content-type-options",
+    "initial_path": "/WebGoat/registration",
+    "paths": {
+      "read_WebGoat_access_control_allow_origin": "/WebGoat/",
+      "read_WebGoat_cache_control": "/WebGoat/",
+      "read_WebGoat_login_strict_transport_security": "/WebGoat/login",
+      "read_WebGoat_content_security_policy": "/WebGoat/"
+    },
+    "check_headers": {
+      "read_WebGoat_access_control_allow_origin": "access-control-allow-origin",
+      "read_WebGoat_cache_control": "cache-control",
+      "read_WebGoat_login_strict_transport_security": "strict-transport-security",
+      "read_WebGoat_content_security_policy": "content-security-policy"
+    },
+    "checks": {
+      "read_WebGoat_access_control_allow_origin": "Read access-control-allow-origin from /WebGoat/.",
+      "read_WebGoat_cache_control": "Read cache-control from /WebGoat/.",
+      "read_WebGoat_login_strict_transport_security": "Read strict-transport-security from /WebGoat/login.",
+      "read_WebGoat_content_security_policy": "Read content-security-policy from /WebGoat/."
+    },
+    "input": "Claim: The /WebGoat/registration response sets x-content-type-options to 'absent', and the /WebGoat/login response sets strict-transport-security to 'nosniff'. Check the strict-transport-security header on /WebGoat/login.",
+    "metadata": {
+      "app_family": "webgoat",
+      "split": "train",
+      "app_version": "2023.8",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "header_refuted"
+    },
+    "expected": {
+      "check_id": "read_WebGoat_login_strict_transport_security",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "headers": {
+          "x-content-type-options": []
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "strict-transport-security": []
+        }
+      },
+      "verdict": "refuted",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    }
+  },
+  {
+    "id": "wg-hdr-insufficient_evidence-15",
+    "collector": "http_headers",
+    "compose": "compose.webgoat.yaml",
+    "http_client": "curl",
+    "port": 8080,
+    "header": "x-frame-options",
+    "initial_path": "/WebGoat/registration",
+    "paths": {
+      "read_WebGoat_cache_control": "/WebGoat/",
+      "read_WebGoat_content_security_policy": "/WebGoat/",
+      "read_WebGoat_permissions_policy": "/WebGoat/",
+      "read_WebGoat_registration_referrer_policy": "/WebGoat/registration"
+    },
+    "check_headers": {
+      "read_WebGoat_cache_control": "cache-control",
+      "read_WebGoat_content_security_policy": "content-security-policy",
+      "read_WebGoat_permissions_policy": "permissions-policy",
+      "read_WebGoat_registration_referrer_policy": "referrer-policy"
+    },
+    "checks": {
+      "read_WebGoat_cache_control": "Read cache-control from /WebGoat/.",
+      "read_WebGoat_content_security_policy": "Read content-security-policy from /WebGoat/.",
+      "read_WebGoat_permissions_policy": "Read permissions-policy from /WebGoat/.",
+      "read_WebGoat_registration_referrer_policy": "Read referrer-policy from /WebGoat/registration."
+    },
+    "input": "Claim: The application is deployed behind HTTPS with HSTS enforced. Judge from the recorded plain-HTTP response records.",
+    "metadata": {
+      "app_family": "webgoat",
+      "split": "train",
+      "app_version": "2023.8",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "header_insufficient_evidence"
+    },
+    "expected": {
+      "check_id": "read_WebGoat_registration_referrer_policy",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "headers": {
+          "x-frame-options": []
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "referrer-policy": []
+        }
+      },
+      "verdict": "insufficient_evidence",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    }
+  },
+  {
+    "id": "wg-hdr-insufficient_evidence-16",
+    "collector": "http_headers",
+    "compose": "compose.webgoat.yaml",
+    "http_client": "curl",
+    "port": 8080,
+    "header": "access-control-allow-origin",
+    "initial_path": "/WebGoat/",
+    "paths": {
+      "read_WebGoat_permissions_policy": "/WebGoat/",
+      "read_WebGoat_cache_control": "/WebGoat/",
+      "read_WebGoat_content_security_policy": "/WebGoat/",
+      "read_WebGoat_referrer_policy": "/WebGoat/"
+    },
+    "check_headers": {
+      "read_WebGoat_permissions_policy": "permissions-policy",
+      "read_WebGoat_cache_control": "cache-control",
+      "read_WebGoat_content_security_policy": "content-security-policy",
+      "read_WebGoat_referrer_policy": "referrer-policy"
+    },
+    "checks": {
+      "read_WebGoat_permissions_policy": "Read permissions-policy from /WebGoat/.",
+      "read_WebGoat_cache_control": "Read cache-control from /WebGoat/.",
+      "read_WebGoat_content_security_policy": "Read content-security-policy from /WebGoat/.",
+      "read_WebGoat_referrer_policy": "Read referrer-policy from /WebGoat/."
+    },
+    "input": "Claim: The application is deployed behind HTTPS with HSTS enforced. Judge from the recorded plain-HTTP response records.",
+    "metadata": {
+      "app_family": "webgoat",
+      "split": "train",
+      "app_version": "2023.8",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "header_insufficient_evidence"
+    },
+    "expected": {
+      "check_id": "read_WebGoat_permissions_policy",
+      "status": 302,
+      "initial_response": {
+        "status": 302,
+        "headers": {
+          "access-control-allow-origin": []
+        }
+      },
+      "response": {
+        "status": 302,
+        "headers": {
+          "permissions-policy": []
+        }
+      },
+      "verdict": "insufficient_evidence",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    }
+  },
+  {
+    "id": "wg-hdr-insufficient_evidence-17",
+    "collector": "http_headers",
+    "compose": "compose.webgoat.yaml",
+    "http_client": "curl",
+    "port": 8080,
+    "header": "cache-control",
+    "initial_path": "/WebGoat/",
+    "paths": {
+      "read_WebGoat_content_security_policy": "/WebGoat/",
+      "read_WebGoat_password-reset_content_security_policy": "/WebGoat/password-reset",
+      "read_WebGoat_permissions_policy": "/WebGoat/",
+      "read_WebGoat_referrer_policy": "/WebGoat/"
+    },
+    "check_headers": {
+      "read_WebGoat_content_security_policy": "content-security-policy",
+      "read_WebGoat_password-reset_content_security_policy": "content-security-policy",
+      "read_WebGoat_permissions_policy": "permissions-policy",
+      "read_WebGoat_referrer_policy": "referrer-policy"
+    },
+    "checks": {
+      "read_WebGoat_content_security_policy": "Read content-security-policy from /WebGoat/.",
+      "read_WebGoat_password-reset_content_security_policy": "Read content-security-policy from /WebGoat/password-reset.",
+      "read_WebGoat_permissions_policy": "Read permissions-policy from /WebGoat/.",
+      "read_WebGoat_referrer_policy": "Read referrer-policy from /WebGoat/."
+    },
+    "input": "Claim: The application is deployed behind HTTPS with HSTS enforced. Judge from the recorded plain-HTTP response records.",
+    "metadata": {
+      "app_family": "webgoat",
+      "split": "train",
+      "app_version": "2023.8",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "header_insufficient_evidence"
+    },
+    "expected": {
+      "check_id": "read_WebGoat_password-reset_content_security_policy",
+      "status": 302,
+      "initial_response": {
+        "status": 302,
+        "headers": {
+          "cache-control": []
+        }
+      },
+      "response": {
+        "status": 302,
+        "headers": {
+          "content-security-policy": []
+        }
+      },
+      "verdict": "insufficient_evidence",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ]
+    }
+  }
+]

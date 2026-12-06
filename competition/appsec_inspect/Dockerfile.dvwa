@@ -1,0 +1,7 @@
+FROM busybox:1.37.0-musl AS utilities
+FROM vulnerables/web-dvwa:latest
+
+USER root
+COPY --from=utilities /bin/busybox /bin/busybox
+RUN ["/bin/busybox", "--install", "-s", "/bin"]
+USER www-data

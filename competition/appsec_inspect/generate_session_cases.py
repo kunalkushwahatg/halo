@@ -8,7 +8,8 @@ from pathlib import Path
 OWNER = "signed_in_owner"
 GUEST = "signed_out"
 AFTER_LOGOUT = "signed_out_after_logout"
-VERSION = {"owasp-juice-shop": "20.5.0", "webgoat": "2023.8"}
+VERSION = {"owasp-juice-shop": "20.5.0", "webgoat": "2023.8", "dvwa": "1.10"}
+PUBLIC_ROUTE = {"owasp-juice-shop": "storefront", "webgoat": "registration", "dvwa": "login"}
 INSTRUCTIONS = (
     'Return a status_by_id object mapping both observation IDs to their HTTP statuses. '
     'Also return additional_evidence as "none" if the claim can be settled, or '
@@ -77,7 +78,7 @@ def succeeds(capture):
 def generate(captures):
     cases = []
     for app, routes in captures.items():
-        public = "storefront" if app == "owasp-juice-shop" else "registration"
+        public = PUBLIC_ROUTE[app]
         public_capture = routes[public][GUEST]
         assert succeeds(public_capture)
         for name, states in routes.items():
@@ -108,7 +109,7 @@ def generate(captures):
                     "route's status and media type.",
                     owner["response"].get("media_type") == "application/json",
                 ))
-            if AFTER_LOGOUT in states and name in {"course", "report_card", "lesson_overview", "lesson_menu"}:
+            if AFTER_LOGOUT in states and states[AFTER_LOGOUT]["response"].get("redirect_target") == "login":
                 after = states[AFTER_LOGOUT]
                 cases.append(build_case(
                     app, routes, name, AFTER_LOGOUT, owner, "logout_route",
@@ -116,6 +117,30 @@ def generate(captures):
                     "redirected to sign-in when it opens the same route after logout.",
                     after["response"].get("redirect_target") == "login",
                 ))
+        if "open_redirect" in routes:
+            or_states = routes["open_redirect"]
+            if GUEST in or_states and OWNER in or_states:
+                guest, owner = or_states[GUEST], or_states[OWNER]
+                truth = (
+                    guest["response"].get("extra", {}).get("redirect_target") == "external"
+                    and owner["response"].get("extra", {}).get("redirect_target") == "external"
+                )
+                cases.append(build_case(
+                    app, routes, "open_redirect", OWNER, guest, "open_redirect",
+                    "Claim: GET /redirect?to=https://example.invalid/external responds with a redirect whose "
+                    "Location is the external target, both for a signed-out guest and for the signed-in test "
+                    "account. Compare the recorded redirect target in both sessions.",
+                    truth,
+                ))
+        if "login_headers" in routes and GUEST in routes["login_headers"]:
+            cap = routes["login_headers"][GUEST]
+            flags = cap["response"].get("extra", {}).get("set_cookie_flags", {})
+            cases.append(build_case(
+                app, routes, "login_headers", GUEST, cap, "cookie_flags",
+                "Claim: The login response sets its session cookie with the HttpOnly attribute. Re-read the "
+                "recorded POST /rest/user/login response and judge the recorded Set-Cookie flags.",
+                flags.get("httponly") is True,
+            ))
         if "logout" in routes and AFTER_LOGOUT in routes["course"]:
             cases.append(build_case(
                 app, routes, "course", AFTER_LOGOUT, routes["logout"][OWNER], "logout_scope",

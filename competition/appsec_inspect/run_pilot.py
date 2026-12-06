@@ -45,6 +45,8 @@ def main() -> int:
     parser.add_argument("--env-file", type=Path, default=Path(".env.teachers.txt"))
     parser.add_argument("--prebuilt", action="store_true", help="Reuse the locally built sandbox image.")
     parser.add_argument("--attempts", type=int, choices=(1, 2, 3, 4), default=1)
+    parser.add_argument("--keep", type=int, choices=(1, 2, 3), default=1,
+                        help="Passing attempts kept per case in sft.jsonl.")
     parser.add_argument("--parallel", type=int, choices=(1, 2, 3, 4), default=1)
     parser.add_argument("--resume-from", type=Path, help="Retry only missing or errored attempts from an earlier run.")
     args = parser.parse_args()
@@ -123,8 +125,12 @@ def main() -> int:
         }
         candidates.append({**row, "epoch": epoch})
     unique = {}
+    per_case_counts = Counter(row["id"] for row in candidates)
     for row in sorted(candidates, key=lambda candidate: (candidate["id"], candidate["epoch"])):
-        unique.setdefault(row["id"], {key: value for key, value in row.items() if key != "epoch"})
+        kept = unique.setdefault(row["id"], [])
+        if len(kept) < args.keep:
+            kept.append({key: value for key, value in row.items() if key != "epoch"} | {"attempt": row["epoch"]})
+    flat = [row for rows in unique.values() for row in rows]
     write_jsonl(args.output / "attempts.jsonl", outcomes)
     write_jsonl(args.output / "candidates.jsonl", candidates)
     counts = Counter(row["status"] for row in outcomes)
@@ -138,16 +144,17 @@ def main() -> int:
         "errors": counts["error"],
         "repeat_case_passes": len(candidates) - len(unique),
         "unique_cases_passed": len(unique),
+        "exported_rows": len(flat),
         "input_tokens": previous_usage.get("input_tokens", 0) + sum(usage.input_tokens for usage in model_usage),
         "output_tokens": previous_usage.get("output_tokens", 0) + sum(usage.output_tokens for usage in model_usage),
     }
     (args.output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2))
-    if not unique:
+    if not flat:
         print("No accepted row. See the Inspect log.")
         return 1
-    write_jsonl(args.output / "sft.jsonl", list(unique.values()))
-    print(f"Exported {len(unique)} accepted case(s), one row per case.")
+    write_jsonl(args.output / "sft.jsonl", flat)
+    print(f"Exported {len(flat)} accepted row(s) across {len(unique)} case(s).")
     return 0
 
 

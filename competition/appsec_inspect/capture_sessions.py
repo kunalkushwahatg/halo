@@ -15,6 +15,9 @@ FIXTURES = {
     "webgoat": (
         "compose.webgoat.yaml", "session_webgoat.sh", ["/bin/bash"],
     ),
+    "dvwa": (
+        "compose.dvwa.yaml", "session_dvwa.sh", ["/bin/sh"],
+    ),
 }
 
 
@@ -34,7 +37,9 @@ def capture(fixture: tuple[str, str, list[str]]) -> dict:
         docker("cp", str(ROOT / script), f"{container}:{remote}")
         observations = {}
         for line in docker("exec", container, *interpreter, remote, timeout=90).splitlines():
-            route, state, path, status, mime, redirect, identity = line.split("\t")
+            fields = line.split("\t")
+            route, state, path, status, mime, redirect, identity = fields[:7]
+            extra = fields[7] if len(fields) > 7 else "-"
             status = int(status)
             if not 200 <= status < 500:
                 print(f"Skipping fixture read {route}/{state} with status {status}.")
@@ -43,9 +48,11 @@ def capture(fixture: tuple[str, str, list[str]]) -> dict:
             for name, value in (("media_type", mime), ("redirect_target", redirect), ("identity", identity)):
                 if value != "-":
                     response[name] = value
+            if extra != "-":
+                response["extra"] = json.loads(extra)
             observations.setdefault(route, {})[state] = {
                 "session": state,
-                "request": {"method": "POST" if route == "logout" else "GET", "path": path},
+                "request": {"method": "POST" if route in ("logout", "login_headers") else "GET", "path": path},
                 "response": response,
             }
         return observations
@@ -56,10 +63,13 @@ def capture(fixture: tuple[str, str, list[str]]) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--apps", nargs="*", choices=list(FIXTURES), default=list(FIXTURES),
+                        help="Subset of app fixtures to capture (default: all).")
     args = parser.parse_args()
+    fixtures = {app: FIXTURES[app] for app in args.apps}
     start = time.monotonic()
-    with concurrent.futures.ThreadPoolExecutor(max_workers=len(FIXTURES)) as pool:
-        captured = dict(zip(FIXTURES, pool.map(capture, FIXTURES.values()), strict=True))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=len(fixtures)) as pool:
+        captured = dict(zip(fixtures, pool.map(capture, fixtures.values()), strict=True))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("x", encoding="utf-8") as stream:
         json.dump(captured, stream, indent=2)

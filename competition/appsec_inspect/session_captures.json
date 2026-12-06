@@ -206,6 +206,200 @@
           "media_type": "application/json"
         }
       }
+    },
+    "feedbacks": {
+      "signed_out": {
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/api/Feedbacks"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      },
+      "signed_in_owner": {
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/api/Feedbacks"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      }
+    },
+    "quantities": {
+      "signed_out": {
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/api/Quantitys"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      },
+      "signed_in_owner": {
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/api/Quantitys"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      }
+    },
+    "basket_items": {
+      "signed_out": {
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/api/BasketItems"
+        },
+        "response": {
+          "status": 401,
+          "media_type": "text/html"
+        }
+      },
+      "signed_in_owner": {
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/api/BasketItems"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      }
+    },
+    "about": {
+      "signed_out": {
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/about"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html"
+        }
+      },
+      "signed_in_owner": {
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/about"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html"
+        }
+      }
+    },
+    "photo_wall": {
+      "signed_out": {
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/photo-wall"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html"
+        }
+      },
+      "signed_in_owner": {
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/photo-wall"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html"
+        }
+      }
+    },
+    "deluxe": {
+      "signed_out": {
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/deluxe-membership"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html"
+        }
+      },
+      "signed_in_owner": {
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/deluxe-membership"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html"
+        }
+      }
+    },
+    "open_redirect": {
+      "signed_out": {
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/redirect?to=https://example.invalid/external"
+        },
+        "response": {
+          "status": 406,
+          "media_type": "text/html",
+          "extra": {
+            "redirect_target": "none"
+          }
+        }
+      },
+      "signed_in_owner": {
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/redirect?to=https://example.invalid/external"
+        },
+        "response": {
+          "status": 406,
+          "media_type": "text/html",
+          "extra": {
+            "redirect_target": "none"
+          }
+        }
+      }
+    },
+    "login_headers": {
+      "signed_out": {
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/rest/user/login"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json",
+          "extra": {
+            "set_cookie_flags": {
+              "httponly": false,
+              "secure": false,
+              "samesite": "none"
+            }
+          }
+        }
+      }
     }
   },
   "webgoat": {
