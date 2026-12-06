@@ -1,0 +1,198 @@
+{
+  "routes": {
+    "/": {
+      "status": 302,
+      "headers": {
+        "content-type": [
+          "text/html; charset=utf-8"
+        ],
+        "location": [
+          "/login/"
+        ],
+        "x-frame-options": [
+          "DENY"
+        ],
+        "x-content-type-options": [
+          "nosniff"
+        ],
+        "referrer-policy": [
+          "same-origin"
+        ]
+      }
+    },
+    "/login": {
+      "status": 301,
+      "headers": {
+        "content-type": [
+          "text/html; charset=utf-8"
+        ],
+        "location": [
+          "/login/"
+        ],
+        "x-content-type-options": [
+          "nosniff"
+        ],
+        "referrer-policy": [
+          "same-origin"
+        ]
+      }
+    },
+    "/register": {
+      "status": 200,
+      "headers": {
+        "content-type": [
+          "text/html; charset=utf-8"
+        ],
+        "x-frame-options": [
+          "DENY"
+        ],
+        "x-content-type-options": [
+          "nosniff"
+        ],
+        "referrer-policy": [
+          "same-origin"
+        ],
+        "set-cookie": [
+          "csrftoken=7j4B43lm6qBNyzmPC3pOsQEbydnIX6wNE3EMkdX17ol1pyD46gi48SZiJlBwUDl4; expires=Sun, 05 Dec 2027 17:15:57 GMT; Max-Age=31449600; Path=/; SameSite=Lax"
+        ]
+      }
+    },
+    "/about": {
+      "status": 404,
+      "headers": {
+        "content-type": [
+          "text/html"
+        ],
+        "x-frame-options": [
+          "DENY"
+        ],
+        "x-content-type-options": [
+          "nosniff"
+        ],
+        "referrer-policy": [
+          "same-origin"
+        ]
+      }
+    },
+    "/home/": {
+      "status": 404,
+      "headers": {
+        "content-type": [
+          "text/html"
+        ],
+        "x-frame-options": [
+          "DENY"
+        ],
+        "x-content-type-options": [
+          "nosniff"
+        ],
+        "referrer-policy": [
+          "same-origin"
+        ]
+      }
+    },
+    "/profile/": {
+      "status": 404,
+      "headers": {
+        "content-type": [
+          "text/html"
+        ],
+        "x-frame-options": [
+          "DENY"
+        ],
+        "x-content-type-options": [
+          "nosniff"
+        ],
+        "referrer-policy": [
+          "same-origin"
+        ]
+      }
+    },
+    "/labs/": {
+      "status": 404,
+      "headers": {
+        "content-type": [
+          "text/html"
+        ],
+        "x-frame-options": [
+          "DENY"
+        ],
+        "x-content-type-options": [
+          "nosniff"
+        ],
+        "referrer-policy": [
+          "same-origin"
+        ]
+      }
+    },
+    "/logout/": {
+      "status": 302,
+      "headers": {
+        "content-type": [
+          "text/html; charset=utf-8"
+        ],
+        "location": [
+          "/"
+        ],
+        "cache-control": [
+          "max-age=0, no-cache, no-store, must-revalidate, private"
+        ],
+        "x-frame-options": [
+          "DENY"
+        ],
+        "x-content-type-options": [
+          "nosniff"
+        ],
+        "referrer-policy": [
+          "same-origin"
+        ]
+      }
+    }
+  },
+  "matrix": {
+    "/": {
+      "cache-control": null,
+      "content-security-policy": null,
+      "content-type": "text/html; charset=utf-8",
+      "permissions-policy": null,
+      "referrer-policy": "same-origin",
+      "strict-transport-security": null,
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "DENY",
+      "status": 302
+    },
+    "/login": {
+      "cache-control": null,
+      "content-security-policy": null,
+      "content-type": "text/html; charset=utf-8",
+      "permissions-policy": null,
+      "referrer-policy": "same-origin",
+      "strict-transport-security": null,
+      "x-content-type-options": "nosniff",
+      "x-frame-options": null,
+      "status": 301
+    },
+    "/register": {
+      "cache-control": null,
+      "content-security-policy": null,
+      "content-type": "text/html; charset=utf-8",
+      "permissions-policy": null,
+      "referrer-policy": "same-origin",
+      "strict-transport-security": null,
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "DENY",
+      "status": 200
+    },
+    "/about": {
+      "cache-control": null,
+      "content-security-policy": null,
+      "content-type": "text/html",
+      "permissions-policy": null,
+      "referrer-policy": "same-origin",
+      "strict-transport-security": null,
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "DENY",
+      "status": 404
+    }
+  }
+}

@@ -1,0 +1,11 @@
+services:
+  default:
+    image: pygoat/pygoat:latest
+    network_mode: none
+    init: true
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "--timeout=5", "http://127.0.0.1:8000/login"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 30s

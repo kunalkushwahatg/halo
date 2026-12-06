@@ -4,4 +4,3 @@ FROM vulnerables/web-dvwa:latest
 USER root
 COPY --from=utilities /bin/busybox /bin/busybox
 RUN ["/bin/busybox", "--install", "-s", "/bin"]
-USER www-data
