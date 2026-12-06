@@ -98,7 +98,9 @@ def generate(captures):
                     "guest response reports an anonymous identity. Compare the identity field in both sessions.",
                     guest["response"].get("identity") == "anonymous",
                 ))
-            elif name != public:
+            elif name != public and "identity" not in owner["response"]:
+                # Skip routes whose captured owner response carries an identity field that
+                # contradicts the signed-in premise (whoami can report anonymous).
                 cases.append(build_case(
                     app, routes, name, OWNER, public_capture, "response_format",
                     f"The signed-in test account receives a successful application/json GET response from "

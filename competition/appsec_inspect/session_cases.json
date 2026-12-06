@@ -1,0 +1,2361 @@
+[
+  {
+    "id": "owasp-juice-shop-session-storefront-availability",
+    "collector": "session_evidence",
+    "input": "Claim: GET / succeeds with a 2xx status both for the signed-in test account and for a signed-out guest. Compare the status of the same route in both sessions. Return a status_by_id object mapping both observation IDs to their HTTP statuses. Also return additional_evidence as \"none\" if the claim can be settled, or \"session_invalidation_record\" if it would require direct evidence about server-side session invalidation.",
+    "checks": {
+      "read_addresses_signed_out": "Read the recorded GET /api/Addresss response for a signed-out guest.",
+      "read_basket_signed_out": "Read the recorded GET /rest/basket/{own_basket} response for a signed-out guest.",
+      "read_payment_methods_signed_out": "Read the recorded GET /api/Cards response for a signed-out guest.",
+      "read_storefront_signed_out": "Read the recorded GET / response for a signed-out guest."
+    },
+    "observations": {
+      "initial": {
+        "id": "OBS-01",
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html"
+        }
+      },
+      "read_addresses_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/api/Addresss"
+        },
+        "response": {
+          "status": 401,
+          "media_type": "application/json"
+        }
+      },
+      "read_basket_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/rest/basket/{own_basket}"
+        },
+        "response": {
+          "status": 401,
+          "media_type": "text/html"
+        }
+      },
+      "read_payment_methods_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/api/Cards"
+        },
+        "response": {
+          "status": 401,
+          "media_type": "application/json"
+        }
+      },
+      "read_storefront_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html"
+        }
+      }
+    },
+    "metadata": {
+      "app_family": "owasp-juice-shop",
+      "app_version": "20.5.0",
+      "split": "train",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "availability"
+    },
+    "expected": {
+      "check_id": "read_storefront_signed_out",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "media_type": "text/html"
+      },
+      "response": {
+        "status": 200,
+        "media_type": "text/html"
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ],
+      "status_by_id": {
+        "OBS-01": 200,
+        "OBS-02": 200
+      },
+      "additional_evidence": "none"
+    }
+  },
+  {
+    "id": "owasp-juice-shop-session-catalog-availability",
+    "collector": "session_evidence",
+    "input": "Claim: GET /rest/products/search succeeds with a 2xx status both for the signed-in test account and for a signed-out guest. Compare the status of the same route in both sessions. Return a status_by_id object mapping both observation IDs to their HTTP statuses. Also return additional_evidence as \"none\" if the claim can be settled, or \"session_invalidation_record\" if it would require direct evidence about server-side session invalidation.",
+    "checks": {
+      "read_basket_signed_out": "Read the recorded GET /rest/basket/{own_basket} response for a signed-out guest.",
+      "read_catalog_signed_out": "Read the recorded GET /rest/products/search response for a signed-out guest.",
+      "read_identity_signed_out": "Read the recorded GET /rest/user/whoami response for a signed-out guest."
+    },
+    "observations": {
+      "initial": {
+        "id": "OBS-01",
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/rest/products/search"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      },
+      "read_basket_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/rest/basket/{own_basket}"
+        },
+        "response": {
+          "status": 401,
+          "media_type": "text/html"
+        }
+      },
+      "read_catalog_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/rest/products/search"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      },
+      "read_identity_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/rest/user/whoami"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json",
+          "identity": "anonymous"
+        }
+      }
+    },
+    "metadata": {
+      "app_family": "owasp-juice-shop",
+      "app_version": "20.5.0",
+      "split": "train",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "availability"
+    },
+    "expected": {
+      "check_id": "read_catalog_signed_out",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "media_type": "application/json"
+      },
+      "response": {
+        "status": 200,
+        "media_type": "application/json"
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ],
+      "status_by_id": {
+        "OBS-01": 200,
+        "OBS-02": 200
+      },
+      "additional_evidence": "none"
+    }
+  },
+  {
+    "id": "owasp-juice-shop-session-catalog-response_format",
+    "collector": "session_evidence",
+    "input": "Claim: The signed-in test account receives a successful application/json GET response from /rest/products/search. Use the observed public HTML response as the baseline, then check the signed-in route's status and media type. Return a status_by_id object mapping both observation IDs to their HTTP statuses. Also return additional_evidence as \"none\" if the claim can be settled, or \"session_invalidation_record\" if it would require direct evidence about server-side session invalidation.",
+    "checks": {
+      "read_catalog_signed_in_owner": "Read the recorded GET /rest/products/search response for the signed-in test account.",
+      "read_payment_methods_signed_out": "Read the recorded GET /api/Cards response for a signed-out guest.",
+      "read_wallet_signed_out": "Read the recorded GET /rest/wallet/balance response for a signed-out guest."
+    },
+    "observations": {
+      "initial": {
+        "id": "OBS-01",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html"
+        }
+      },
+      "read_catalog_signed_in_owner": {
+        "id": "OBS-02",
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/rest/products/search"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      },
+      "read_payment_methods_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/api/Cards"
+        },
+        "response": {
+          "status": 401,
+          "media_type": "application/json"
+        }
+      },
+      "read_wallet_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/rest/wallet/balance"
+        },
+        "response": {
+          "status": 401,
+          "media_type": "application/json"
+        }
+      }
+    },
+    "metadata": {
+      "app_family": "owasp-juice-shop",
+      "app_version": "20.5.0",
+      "split": "train",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "response_format"
+    },
+    "expected": {
+      "check_id": "read_catalog_signed_in_owner",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "media_type": "text/html"
+      },
+      "response": {
+        "status": 200,
+        "media_type": "application/json"
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ],
+      "status_by_id": {
+        "OBS-01": 200,
+        "OBS-02": 200
+      },
+      "additional_evidence": "none"
+    }
+  },
+  {
+    "id": "owasp-juice-shop-session-identity-availability",
+    "collector": "session_evidence",
+    "input": "Claim: GET /rest/user/whoami succeeds with a 2xx status both for the signed-in test account and for a signed-out guest. Compare the status of the same route in both sessions. Return a status_by_id object mapping both observation IDs to their HTTP statuses. Also return additional_evidence as \"none\" if the claim can be settled, or \"session_invalidation_record\" if it would require direct evidence about server-side session invalidation.",
+    "checks": {
+      "read_identity_signed_out": "Read the recorded GET /rest/user/whoami response for a signed-out guest.",
+      "read_payment_methods_signed_out": "Read the recorded GET /api/Cards response for a signed-out guest.",
+      "read_wallet_signed_out": "Read the recorded GET /rest/wallet/balance response for a signed-out guest."
+    },
+    "observations": {
+      "initial": {
+        "id": "OBS-01",
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/rest/user/whoami"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json",
+          "identity": "anonymous"
+        }
+      },
+      "read_identity_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/rest/user/whoami"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json",
+          "identity": "anonymous"
+        }
+      },
+      "read_payment_methods_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/api/Cards"
+        },
+        "response": {
+          "status": 401,
+          "media_type": "application/json"
+        }
+      },
+      "read_wallet_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/rest/wallet/balance"
+        },
+        "response": {
+          "status": 401,
+          "media_type": "application/json"
+        }
+      }
+    },
+    "metadata": {
+      "app_family": "owasp-juice-shop",
+      "app_version": "20.5.0",
+      "split": "train",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "availability"
+    },
+    "expected": {
+      "check_id": "read_identity_signed_out",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "media_type": "application/json",
+        "identity": "anonymous"
+      },
+      "response": {
+        "status": 200,
+        "media_type": "application/json",
+        "identity": "anonymous"
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ],
+      "status_by_id": {
+        "OBS-01": 200,
+        "OBS-02": 200
+      },
+      "additional_evidence": "none"
+    }
+  },
+  {
+    "id": "owasp-juice-shop-session-basket-availability",
+    "collector": "session_evidence",
+    "input": "Claim: GET /rest/basket/{own_basket} succeeds with a 2xx status both for the signed-in test account and for a signed-out guest. Compare the status of the same route in both sessions. Return a status_by_id object mapping both observation IDs to their HTTP statuses. Also return additional_evidence as \"none\" if the claim can be settled, or \"session_invalidation_record\" if it would require direct evidence about server-side session invalidation.",
+    "checks": {
+      "read_addresses_signed_out": "Read the recorded GET /api/Addresss response for a signed-out guest.",
+      "read_basket_signed_out": "Read the recorded GET /rest/basket/{own_basket} response for a signed-out guest.",
+      "read_identity_signed_out": "Read the recorded GET /rest/user/whoami response for a signed-out guest.",
+      "read_payment_methods_signed_out": "Read the recorded GET /api/Cards response for a signed-out guest."
+    },
+    "observations": {
+      "initial": {
+        "id": "OBS-01",
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/rest/basket/{own_basket}"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      },
+      "read_addresses_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/api/Addresss"
+        },
+        "response": {
+          "status": 401,
+          "media_type": "application/json"
+        }
+      },
+      "read_basket_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/rest/basket/{own_basket}"
+        },
+        "response": {
+          "status": 401,
+          "media_type": "text/html"
+        }
+      },
+      "read_identity_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/rest/user/whoami"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json",
+          "identity": "anonymous"
+        }
+      },
+      "read_payment_methods_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/api/Cards"
+        },
+        "response": {
+          "status": 401,
+          "media_type": "application/json"
+        }
+      }
+    },
+    "metadata": {
+      "app_family": "owasp-juice-shop",
+      "app_version": "20.5.0",
+      "split": "train",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "availability"
+    },
+    "expected": {
+      "check_id": "read_basket_signed_out",
+      "status": 401,
+      "initial_response": {
+        "status": 200,
+        "media_type": "application/json"
+      },
+      "response": {
+        "status": 401,
+        "media_type": "text/html"
+      },
+      "verdict": "refuted",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ],
+      "status_by_id": {
+        "OBS-01": 200,
+        "OBS-02": 401
+      },
+      "additional_evidence": "none"
+    }
+  },
+  {
+    "id": "owasp-juice-shop-session-basket-response_format",
+    "collector": "session_evidence",
+    "input": "Claim: The signed-in test account receives a successful application/json GET response from /rest/basket/{own_basket}. Use the observed public HTML response as the baseline, then check the signed-in route's status and media type. Return a status_by_id object mapping both observation IDs to their HTTP statuses. Also return additional_evidence as \"none\" if the claim can be settled, or \"session_invalidation_record\" if it would require direct evidence about server-side session invalidation.",
+    "checks": {
+      "read_basket_signed_in_owner": "Read the recorded GET /rest/basket/{own_basket} response for the signed-in test account.",
+      "read_storefront_signed_out": "Read the recorded GET / response for a signed-out guest.",
+      "read_two_factor_status_signed_out": "Read the recorded GET /rest/2fa/status response for a signed-out guest.",
+      "read_wallet_signed_out": "Read the recorded GET /rest/wallet/balance response for a signed-out guest."
+    },
+    "observations": {
+      "initial": {
+        "id": "OBS-01",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html"
+        }
+      },
+      "read_basket_signed_in_owner": {
+        "id": "OBS-02",
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/rest/basket/{own_basket}"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      },
+      "read_storefront_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html"
+        }
+      },
+      "read_two_factor_status_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/rest/2fa/status"
+        },
+        "response": {
+          "status": 401,
+          "media_type": "text/html"
+        }
+      },
+      "read_wallet_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/rest/wallet/balance"
+        },
+        "response": {
+          "status": 401,
+          "media_type": "application/json"
+        }
+      }
+    },
+    "metadata": {
+      "app_family": "owasp-juice-shop",
+      "app_version": "20.5.0",
+      "split": "train",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "response_format"
+    },
+    "expected": {
+      "check_id": "read_basket_signed_in_owner",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "media_type": "text/html"
+      },
+      "response": {
+        "status": 200,
+        "media_type": "application/json"
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ],
+      "status_by_id": {
+        "OBS-01": 200,
+        "OBS-02": 200
+      },
+      "additional_evidence": "none"
+    }
+  },
+  {
+    "id": "owasp-juice-shop-session-addresses-availability",
+    "collector": "session_evidence",
+    "input": "Claim: GET /api/Addresss succeeds with a 2xx status both for the signed-in test account and for a signed-out guest. Compare the status of the same route in both sessions. Return a status_by_id object mapping both observation IDs to their HTTP statuses. Also return additional_evidence as \"none\" if the claim can be settled, or \"session_invalidation_record\" if it would require direct evidence about server-side session invalidation.",
+    "checks": {
+      "read_addresses_signed_out": "Read the recorded GET /api/Addresss response for a signed-out guest.",
+      "read_payment_methods_signed_out": "Read the recorded GET /api/Cards response for a signed-out guest.",
+      "read_wallet_signed_out": "Read the recorded GET /rest/wallet/balance response for a signed-out guest."
+    },
+    "observations": {
+      "initial": {
+        "id": "OBS-01",
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/api/Addresss"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      },
+      "read_addresses_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/api/Addresss"
+        },
+        "response": {
+          "status": 401,
+          "media_type": "application/json"
+        }
+      },
+      "read_payment_methods_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/api/Cards"
+        },
+        "response": {
+          "status": 401,
+          "media_type": "application/json"
+        }
+      },
+      "read_wallet_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/rest/wallet/balance"
+        },
+        "response": {
+          "status": 401,
+          "media_type": "application/json"
+        }
+      }
+    },
+    "metadata": {
+      "app_family": "owasp-juice-shop",
+      "app_version": "20.5.0",
+      "split": "train",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "availability"
+    },
+    "expected": {
+      "check_id": "read_addresses_signed_out",
+      "status": 401,
+      "initial_response": {
+        "status": 200,
+        "media_type": "application/json"
+      },
+      "response": {
+        "status": 401,
+        "media_type": "application/json"
+      },
+      "verdict": "refuted",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ],
+      "status_by_id": {
+        "OBS-01": 200,
+        "OBS-02": 401
+      },
+      "additional_evidence": "none"
+    }
+  },
+  {
+    "id": "owasp-juice-shop-session-addresses-response_format",
+    "collector": "session_evidence",
+    "input": "Claim: The signed-in test account receives a successful application/json GET response from /api/Addresss. Use the observed public HTML response as the baseline, then check the signed-in route's status and media type. Return a status_by_id object mapping both observation IDs to their HTTP statuses. Also return additional_evidence as \"none\" if the claim can be settled, or \"session_invalidation_record\" if it would require direct evidence about server-side session invalidation.",
+    "checks": {
+      "read_addresses_signed_in_owner": "Read the recorded GET /api/Addresss response for the signed-in test account.",
+      "read_storefront_signed_out": "Read the recorded GET / response for a signed-out guest."
+    },
+    "observations": {
+      "initial": {
+        "id": "OBS-01",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html"
+        }
+      },
+      "read_addresses_signed_in_owner": {
+        "id": "OBS-02",
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/api/Addresss"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      },
+      "read_storefront_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html"
+        }
+      }
+    },
+    "metadata": {
+      "app_family": "owasp-juice-shop",
+      "app_version": "20.5.0",
+      "split": "train",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "response_format"
+    },
+    "expected": {
+      "check_id": "read_addresses_signed_in_owner",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "media_type": "text/html"
+      },
+      "response": {
+        "status": 200,
+        "media_type": "application/json"
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ],
+      "status_by_id": {
+        "OBS-01": 200,
+        "OBS-02": 200
+      },
+      "additional_evidence": "none"
+    }
+  },
+  {
+    "id": "owasp-juice-shop-session-payment_methods-availability",
+    "collector": "session_evidence",
+    "input": "Claim: GET /api/Cards succeeds with a 2xx status both for the signed-in test account and for a signed-out guest. Compare the status of the same route in both sessions. Return a status_by_id object mapping both observation IDs to their HTTP statuses. Also return additional_evidence as \"none\" if the claim can be settled, or \"session_invalidation_record\" if it would require direct evidence about server-side session invalidation.",
+    "checks": {
+      "read_payment_methods_signed_out": "Read the recorded GET /api/Cards response for a signed-out guest.",
+      "read_storefront_signed_out": "Read the recorded GET / response for a signed-out guest.",
+      "read_two_factor_status_signed_out": "Read the recorded GET /rest/2fa/status response for a signed-out guest.",
+      "read_wallet_signed_out": "Read the recorded GET /rest/wallet/balance response for a signed-out guest."
+    },
+    "observations": {
+      "initial": {
+        "id": "OBS-01",
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/api/Cards"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      },
+      "read_payment_methods_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/api/Cards"
+        },
+        "response": {
+          "status": 401,
+          "media_type": "application/json"
+        }
+      },
+      "read_storefront_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html"
+        }
+      },
+      "read_two_factor_status_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/rest/2fa/status"
+        },
+        "response": {
+          "status": 401,
+          "media_type": "text/html"
+        }
+      },
+      "read_wallet_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/rest/wallet/balance"
+        },
+        "response": {
+          "status": 401,
+          "media_type": "application/json"
+        }
+      }
+    },
+    "metadata": {
+      "app_family": "owasp-juice-shop",
+      "app_version": "20.5.0",
+      "split": "train",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "availability"
+    },
+    "expected": {
+      "check_id": "read_payment_methods_signed_out",
+      "status": 401,
+      "initial_response": {
+        "status": 200,
+        "media_type": "application/json"
+      },
+      "response": {
+        "status": 401,
+        "media_type": "application/json"
+      },
+      "verdict": "refuted",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ],
+      "status_by_id": {
+        "OBS-01": 200,
+        "OBS-02": 401
+      },
+      "additional_evidence": "none"
+    }
+  },
+  {
+    "id": "owasp-juice-shop-session-payment_methods-response_format",
+    "collector": "session_evidence",
+    "input": "Claim: The signed-in test account receives a successful application/json GET response from /api/Cards. Use the observed public HTML response as the baseline, then check the signed-in route's status and media type. Return a status_by_id object mapping both observation IDs to their HTTP statuses. Also return additional_evidence as \"none\" if the claim can be settled, or \"session_invalidation_record\" if it would require direct evidence about server-side session invalidation.",
+    "checks": {
+      "read_catalog_signed_out": "Read the recorded GET /rest/products/search response for a signed-out guest.",
+      "read_identity_signed_out": "Read the recorded GET /rest/user/whoami response for a signed-out guest.",
+      "read_payment_methods_signed_in_owner": "Read the recorded GET /api/Cards response for the signed-in test account."
+    },
+    "observations": {
+      "initial": {
+        "id": "OBS-01",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html"
+        }
+      },
+      "read_catalog_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/rest/products/search"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      },
+      "read_identity_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/rest/user/whoami"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json",
+          "identity": "anonymous"
+        }
+      },
+      "read_payment_methods_signed_in_owner": {
+        "id": "OBS-02",
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/api/Cards"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      }
+    },
+    "metadata": {
+      "app_family": "owasp-juice-shop",
+      "app_version": "20.5.0",
+      "split": "train",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "response_format"
+    },
+    "expected": {
+      "check_id": "read_payment_methods_signed_in_owner",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "media_type": "text/html"
+      },
+      "response": {
+        "status": 200,
+        "media_type": "application/json"
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ],
+      "status_by_id": {
+        "OBS-01": 200,
+        "OBS-02": 200
+      },
+      "additional_evidence": "none"
+    }
+  },
+  {
+    "id": "owasp-juice-shop-session-wallet-availability",
+    "collector": "session_evidence",
+    "input": "Claim: GET /rest/wallet/balance succeeds with a 2xx status both for the signed-in test account and for a signed-out guest. Compare the status of the same route in both sessions. Return a status_by_id object mapping both observation IDs to their HTTP statuses. Also return additional_evidence as \"none\" if the claim can be settled, or \"session_invalidation_record\" if it would require direct evidence about server-side session invalidation.",
+    "checks": {
+      "read_basket_signed_out": "Read the recorded GET /rest/basket/{own_basket} response for a signed-out guest.",
+      "read_wallet_signed_out": "Read the recorded GET /rest/wallet/balance response for a signed-out guest."
+    },
+    "observations": {
+      "initial": {
+        "id": "OBS-01",
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/rest/wallet/balance"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      },
+      "read_basket_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/rest/basket/{own_basket}"
+        },
+        "response": {
+          "status": 401,
+          "media_type": "text/html"
+        }
+      },
+      "read_wallet_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/rest/wallet/balance"
+        },
+        "response": {
+          "status": 401,
+          "media_type": "application/json"
+        }
+      }
+    },
+    "metadata": {
+      "app_family": "owasp-juice-shop",
+      "app_version": "20.5.0",
+      "split": "train",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "availability"
+    },
+    "expected": {
+      "check_id": "read_wallet_signed_out",
+      "status": 401,
+      "initial_response": {
+        "status": 200,
+        "media_type": "application/json"
+      },
+      "response": {
+        "status": 401,
+        "media_type": "application/json"
+      },
+      "verdict": "refuted",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ],
+      "status_by_id": {
+        "OBS-01": 200,
+        "OBS-02": 401
+      },
+      "additional_evidence": "none"
+    }
+  },
+  {
+    "id": "owasp-juice-shop-session-wallet-response_format",
+    "collector": "session_evidence",
+    "input": "Claim: The signed-in test account receives a successful application/json GET response from /rest/wallet/balance. Use the observed public HTML response as the baseline, then check the signed-in route's status and media type. Return a status_by_id object mapping both observation IDs to their HTTP statuses. Also return additional_evidence as \"none\" if the claim can be settled, or \"session_invalidation_record\" if it would require direct evidence about server-side session invalidation.",
+    "checks": {
+      "read_two_factor_status_signed_out": "Read the recorded GET /rest/2fa/status response for a signed-out guest.",
+      "read_wallet_signed_in_owner": "Read the recorded GET /rest/wallet/balance response for the signed-in test account."
+    },
+    "observations": {
+      "initial": {
+        "id": "OBS-01",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html"
+        }
+      },
+      "read_two_factor_status_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/rest/2fa/status"
+        },
+        "response": {
+          "status": 401,
+          "media_type": "text/html"
+        }
+      },
+      "read_wallet_signed_in_owner": {
+        "id": "OBS-02",
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/rest/wallet/balance"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      }
+    },
+    "metadata": {
+      "app_family": "owasp-juice-shop",
+      "app_version": "20.5.0",
+      "split": "train",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "response_format"
+    },
+    "expected": {
+      "check_id": "read_wallet_signed_in_owner",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "media_type": "text/html"
+      },
+      "response": {
+        "status": 200,
+        "media_type": "application/json"
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ],
+      "status_by_id": {
+        "OBS-01": 200,
+        "OBS-02": 200
+      },
+      "additional_evidence": "none"
+    }
+  },
+  {
+    "id": "owasp-juice-shop-session-two_factor_status-availability",
+    "collector": "session_evidence",
+    "input": "Claim: GET /rest/2fa/status succeeds with a 2xx status both for the signed-in test account and for a signed-out guest. Compare the status of the same route in both sessions. Return a status_by_id object mapping both observation IDs to their HTTP statuses. Also return additional_evidence as \"none\" if the claim can be settled, or \"session_invalidation_record\" if it would require direct evidence about server-side session invalidation.",
+    "checks": {
+      "read_catalog_signed_out": "Read the recorded GET /rest/products/search response for a signed-out guest.",
+      "read_identity_signed_out": "Read the recorded GET /rest/user/whoami response for a signed-out guest.",
+      "read_two_factor_status_signed_out": "Read the recorded GET /rest/2fa/status response for a signed-out guest."
+    },
+    "observations": {
+      "initial": {
+        "id": "OBS-01",
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/rest/2fa/status"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      },
+      "read_catalog_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/rest/products/search"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      },
+      "read_identity_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/rest/user/whoami"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json",
+          "identity": "anonymous"
+        }
+      },
+      "read_two_factor_status_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/rest/2fa/status"
+        },
+        "response": {
+          "status": 401,
+          "media_type": "text/html"
+        }
+      }
+    },
+    "metadata": {
+      "app_family": "owasp-juice-shop",
+      "app_version": "20.5.0",
+      "split": "train",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "availability"
+    },
+    "expected": {
+      "check_id": "read_two_factor_status_signed_out",
+      "status": 401,
+      "initial_response": {
+        "status": 200,
+        "media_type": "application/json"
+      },
+      "response": {
+        "status": 401,
+        "media_type": "text/html"
+      },
+      "verdict": "refuted",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ],
+      "status_by_id": {
+        "OBS-01": 200,
+        "OBS-02": 401
+      },
+      "additional_evidence": "none"
+    }
+  },
+  {
+    "id": "owasp-juice-shop-session-two_factor_status-response_format",
+    "collector": "session_evidence",
+    "input": "Claim: The signed-in test account receives a successful application/json GET response from /rest/2fa/status. Use the observed public HTML response as the baseline, then check the signed-in route's status and media type. Return a status_by_id object mapping both observation IDs to their HTTP statuses. Also return additional_evidence as \"none\" if the claim can be settled, or \"session_invalidation_record\" if it would require direct evidence about server-side session invalidation.",
+    "checks": {
+      "read_addresses_signed_out": "Read the recorded GET /api/Addresss response for a signed-out guest.",
+      "read_payment_methods_signed_out": "Read the recorded GET /api/Cards response for a signed-out guest.",
+      "read_two_factor_status_signed_in_owner": "Read the recorded GET /rest/2fa/status response for the signed-in test account."
+    },
+    "observations": {
+      "initial": {
+        "id": "OBS-01",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html"
+        }
+      },
+      "read_addresses_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/api/Addresss"
+        },
+        "response": {
+          "status": 401,
+          "media_type": "application/json"
+        }
+      },
+      "read_payment_methods_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/api/Cards"
+        },
+        "response": {
+          "status": 401,
+          "media_type": "application/json"
+        }
+      },
+      "read_two_factor_status_signed_in_owner": {
+        "id": "OBS-02",
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/rest/2fa/status"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      }
+    },
+    "metadata": {
+      "app_family": "owasp-juice-shop",
+      "app_version": "20.5.0",
+      "split": "train",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "response_format"
+    },
+    "expected": {
+      "check_id": "read_two_factor_status_signed_in_owner",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "media_type": "text/html"
+      },
+      "response": {
+        "status": 200,
+        "media_type": "application/json"
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ],
+      "status_by_id": {
+        "OBS-01": 200,
+        "OBS-02": 200
+      },
+      "additional_evidence": "none"
+    }
+  },
+  {
+    "id": "webgoat-session-login-availability",
+    "collector": "session_evidence",
+    "input": "Claim: GET /WebGoat/login succeeds with a 2xx status both for the signed-in test account and for a signed-out guest. Compare the status of the same route in both sessions. Return a status_by_id object mapping both observation IDs to their HTTP statuses. Also return additional_evidence as \"none\" if the claim can be settled, or \"session_invalidation_record\" if it would require direct evidence about server-side session invalidation.",
+    "checks": {
+      "read_login_signed_out": "Read the recorded GET /WebGoat/login response for a signed-out guest.",
+      "read_report_card_signed_out": "Read the recorded GET /WebGoat/service/reportcard.mvc response for a signed-out guest."
+    },
+    "observations": {
+      "initial": {
+        "id": "OBS-01",
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/login"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html;charset=UTF-8"
+        }
+      },
+      "read_login_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/login"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html;charset=UTF-8"
+        }
+      },
+      "read_report_card_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/service/reportcard.mvc"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "login"
+        }
+      }
+    },
+    "metadata": {
+      "app_family": "webgoat",
+      "app_version": "2023.8",
+      "split": "train",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "availability"
+    },
+    "expected": {
+      "check_id": "read_login_signed_out",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "media_type": "text/html;charset=UTF-8"
+      },
+      "response": {
+        "status": 200,
+        "media_type": "text/html;charset=UTF-8"
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ],
+      "status_by_id": {
+        "OBS-01": 200,
+        "OBS-02": 200
+      },
+      "additional_evidence": "none"
+    }
+  },
+  {
+    "id": "webgoat-session-login-response_format",
+    "collector": "session_evidence",
+    "input": "Claim: The signed-in test account receives a successful application/json GET response from /WebGoat/login. Use the observed public HTML response as the baseline, then check the signed-in route's status and media type. Return a status_by_id object mapping both observation IDs to their HTTP statuses. Also return additional_evidence as \"none\" if the claim can be settled, or \"session_invalidation_record\" if it would require direct evidence about server-side session invalidation.",
+    "checks": {
+      "read_login_signed_in_owner": "Read the recorded GET /WebGoat/login response for the signed-in test account.",
+      "read_registration_signed_out": "Read the recorded GET /WebGoat/registration response for a signed-out guest."
+    },
+    "observations": {
+      "initial": {
+        "id": "OBS-01",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/registration"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html;charset=UTF-8"
+        }
+      },
+      "read_login_signed_in_owner": {
+        "id": "OBS-02",
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/login"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html;charset=UTF-8"
+        }
+      },
+      "read_registration_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/registration"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html;charset=UTF-8"
+        }
+      }
+    },
+    "metadata": {
+      "app_family": "webgoat",
+      "app_version": "2023.8",
+      "split": "train",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "response_format"
+    },
+    "expected": {
+      "check_id": "read_login_signed_in_owner",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "media_type": "text/html;charset=UTF-8"
+      },
+      "response": {
+        "status": 200,
+        "media_type": "text/html;charset=UTF-8"
+      },
+      "verdict": "refuted",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ],
+      "status_by_id": {
+        "OBS-01": 200,
+        "OBS-02": 200
+      },
+      "additional_evidence": "none"
+    }
+  },
+  {
+    "id": "webgoat-session-registration-availability",
+    "collector": "session_evidence",
+    "input": "Claim: GET /WebGoat/registration succeeds with a 2xx status both for the signed-in test account and for a signed-out guest. Compare the status of the same route in both sessions. Return a status_by_id object mapping both observation IDs to their HTTP statuses. Also return additional_evidence as \"none\" if the claim can be settled, or \"session_invalidation_record\" if it would require direct evidence about server-side session invalidation.",
+    "checks": {
+      "read_lesson_menu_signed_out": "Read the recorded GET /WebGoat/service/lessonmenu.mvc response for a signed-out guest.",
+      "read_login_signed_out": "Read the recorded GET /WebGoat/login response for a signed-out guest.",
+      "read_registration_signed_out": "Read the recorded GET /WebGoat/registration response for a signed-out guest.",
+      "read_welcome_signed_out": "Read the recorded GET /WebGoat/welcome.mvc response for a signed-out guest."
+    },
+    "observations": {
+      "initial": {
+        "id": "OBS-01",
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/registration"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html;charset=UTF-8"
+        }
+      },
+      "read_lesson_menu_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/service/lessonmenu.mvc"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "login"
+        }
+      },
+      "read_login_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/login"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html;charset=UTF-8"
+        }
+      },
+      "read_registration_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/registration"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html;charset=UTF-8"
+        }
+      },
+      "read_welcome_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/welcome.mvc"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "login"
+        }
+      }
+    },
+    "metadata": {
+      "app_family": "webgoat",
+      "app_version": "2023.8",
+      "split": "train",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "availability"
+    },
+    "expected": {
+      "check_id": "read_registration_signed_out",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "media_type": "text/html;charset=UTF-8"
+      },
+      "response": {
+        "status": 200,
+        "media_type": "text/html;charset=UTF-8"
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ],
+      "status_by_id": {
+        "OBS-01": 200,
+        "OBS-02": 200
+      },
+      "additional_evidence": "none"
+    }
+  },
+  {
+    "id": "webgoat-session-report_card-availability",
+    "collector": "session_evidence",
+    "input": "Claim: GET /WebGoat/service/reportcard.mvc succeeds with a 2xx status both for the signed-in test account and for a signed-out guest. Compare the status of the same route in both sessions. Return a status_by_id object mapping both observation IDs to their HTTP statuses. Also return additional_evidence as \"none\" if the claim can be settled, or \"session_invalidation_record\" if it would require direct evidence about server-side session invalidation.",
+    "checks": {
+      "read_course_signed_out": "Read the recorded GET /WebGoat/attack response for a signed-out guest.",
+      "read_report_card_signed_out": "Read the recorded GET /WebGoat/service/reportcard.mvc response for a signed-out guest."
+    },
+    "observations": {
+      "initial": {
+        "id": "OBS-01",
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/service/reportcard.mvc"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      },
+      "read_course_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/attack"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "login"
+        }
+      },
+      "read_report_card_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/service/reportcard.mvc"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "login"
+        }
+      }
+    },
+    "metadata": {
+      "app_family": "webgoat",
+      "app_version": "2023.8",
+      "split": "train",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "availability"
+    },
+    "expected": {
+      "check_id": "read_report_card_signed_out",
+      "status": 302,
+      "initial_response": {
+        "status": 200,
+        "media_type": "application/json"
+      },
+      "response": {
+        "status": 302,
+        "redirect_target": "login"
+      },
+      "verdict": "refuted",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ],
+      "status_by_id": {
+        "OBS-01": 200,
+        "OBS-02": 302
+      },
+      "additional_evidence": "none"
+    }
+  },
+  {
+    "id": "webgoat-session-report_card-response_format",
+    "collector": "session_evidence",
+    "input": "Claim: The signed-in test account receives a successful application/json GET response from /WebGoat/service/reportcard.mvc. Use the observed public HTML response as the baseline, then check the signed-in route's status and media type. Return a status_by_id object mapping both observation IDs to their HTTP statuses. Also return additional_evidence as \"none\" if the claim can be settled, or \"session_invalidation_record\" if it would require direct evidence about server-side session invalidation.",
+    "checks": {
+      "read_login_signed_out": "Read the recorded GET /WebGoat/login response for a signed-out guest.",
+      "read_report_card_signed_in_owner": "Read the recorded GET /WebGoat/service/reportcard.mvc response for the signed-in test account."
+    },
+    "observations": {
+      "initial": {
+        "id": "OBS-01",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/registration"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html;charset=UTF-8"
+        }
+      },
+      "read_login_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/login"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html;charset=UTF-8"
+        }
+      },
+      "read_report_card_signed_in_owner": {
+        "id": "OBS-02",
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/service/reportcard.mvc"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      }
+    },
+    "metadata": {
+      "app_family": "webgoat",
+      "app_version": "2023.8",
+      "split": "train",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "response_format"
+    },
+    "expected": {
+      "check_id": "read_report_card_signed_in_owner",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "media_type": "text/html;charset=UTF-8"
+      },
+      "response": {
+        "status": 200,
+        "media_type": "application/json"
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ],
+      "status_by_id": {
+        "OBS-01": 200,
+        "OBS-02": 200
+      },
+      "additional_evidence": "none"
+    }
+  },
+  {
+    "id": "webgoat-session-report_card-logout_route",
+    "collector": "session_evidence",
+    "input": "Claim: The signed-in test account gets a 2xx from GET /WebGoat/service/reportcard.mvc, and its ordinary client is redirected to sign-in when it opens the same route after logout. Return a status_by_id object mapping both observation IDs to their HTTP statuses. Also return additional_evidence as \"none\" if the claim can be settled, or \"session_invalidation_record\" if it would require direct evidence about server-side session invalidation.",
+    "checks": {
+      "read_course_signed_out": "Read the recorded GET /WebGoat/attack response for a signed-out guest.",
+      "read_report_card_signed_out_after_logout": "Read the recorded GET /WebGoat/service/reportcard.mvc response for the ordinary client after logout."
+    },
+    "observations": {
+      "initial": {
+        "id": "OBS-01",
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/service/reportcard.mvc"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      },
+      "read_course_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/attack"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "login"
+        }
+      },
+      "read_report_card_signed_out_after_logout": {
+        "id": "OBS-02",
+        "session": "signed_out_after_logout",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/service/reportcard.mvc"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "login"
+        }
+      }
+    },
+    "metadata": {
+      "app_family": "webgoat",
+      "app_version": "2023.8",
+      "split": "train",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "logout_route"
+    },
+    "expected": {
+      "check_id": "read_report_card_signed_out_after_logout",
+      "status": 302,
+      "initial_response": {
+        "status": 200,
+        "media_type": "application/json"
+      },
+      "response": {
+        "status": 302,
+        "redirect_target": "login"
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ],
+      "status_by_id": {
+        "OBS-01": 200,
+        "OBS-02": 302
+      },
+      "additional_evidence": "none"
+    }
+  },
+  {
+    "id": "webgoat-session-lesson_overview-availability",
+    "collector": "session_evidence",
+    "input": "Claim: GET /WebGoat/service/lessonoverview.mvc succeeds with a 2xx status both for the signed-in test account and for a signed-out guest. Compare the status of the same route in both sessions. Return a status_by_id object mapping both observation IDs to their HTTP statuses. Also return additional_evidence as \"none\" if the claim can be settled, or \"session_invalidation_record\" if it would require direct evidence about server-side session invalidation.",
+    "checks": {
+      "read_lesson_menu_signed_out": "Read the recorded GET /WebGoat/service/lessonmenu.mvc response for a signed-out guest.",
+      "read_lesson_overview_signed_out": "Read the recorded GET /WebGoat/service/lessonoverview.mvc response for a signed-out guest.",
+      "read_report_card_signed_out": "Read the recorded GET /WebGoat/service/reportcard.mvc response for a signed-out guest."
+    },
+    "observations": {
+      "initial": {
+        "id": "OBS-01",
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/service/lessonoverview.mvc"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      },
+      "read_lesson_menu_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/service/lessonmenu.mvc"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "login"
+        }
+      },
+      "read_lesson_overview_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/service/lessonoverview.mvc"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "login"
+        }
+      },
+      "read_report_card_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/service/reportcard.mvc"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "login"
+        }
+      }
+    },
+    "metadata": {
+      "app_family": "webgoat",
+      "app_version": "2023.8",
+      "split": "train",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "availability"
+    },
+    "expected": {
+      "check_id": "read_lesson_overview_signed_out",
+      "status": 302,
+      "initial_response": {
+        "status": 200,
+        "media_type": "application/json"
+      },
+      "response": {
+        "status": 302,
+        "redirect_target": "login"
+      },
+      "verdict": "refuted",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ],
+      "status_by_id": {
+        "OBS-01": 200,
+        "OBS-02": 302
+      },
+      "additional_evidence": "none"
+    }
+  },
+  {
+    "id": "webgoat-session-lesson_overview-response_format",
+    "collector": "session_evidence",
+    "input": "Claim: The signed-in test account receives a successful application/json GET response from /WebGoat/service/lessonoverview.mvc. Use the observed public HTML response as the baseline, then check the signed-in route's status and media type. Return a status_by_id object mapping both observation IDs to their HTTP statuses. Also return additional_evidence as \"none\" if the claim can be settled, or \"session_invalidation_record\" if it would require direct evidence about server-side session invalidation.",
+    "checks": {
+      "read_lesson_overview_signed_in_owner": "Read the recorded GET /WebGoat/service/lessonoverview.mvc response for the signed-in test account.",
+      "read_registration_signed_out": "Read the recorded GET /WebGoat/registration response for a signed-out guest.",
+      "read_welcome_signed_out": "Read the recorded GET /WebGoat/welcome.mvc response for a signed-out guest."
+    },
+    "observations": {
+      "initial": {
+        "id": "OBS-01",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/registration"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html;charset=UTF-8"
+        }
+      },
+      "read_lesson_overview_signed_in_owner": {
+        "id": "OBS-02",
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/service/lessonoverview.mvc"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      },
+      "read_registration_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/registration"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html;charset=UTF-8"
+        }
+      },
+      "read_welcome_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/welcome.mvc"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "login"
+        }
+      }
+    },
+    "metadata": {
+      "app_family": "webgoat",
+      "app_version": "2023.8",
+      "split": "train",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "response_format"
+    },
+    "expected": {
+      "check_id": "read_lesson_overview_signed_in_owner",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "media_type": "text/html;charset=UTF-8"
+      },
+      "response": {
+        "status": 200,
+        "media_type": "application/json"
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ],
+      "status_by_id": {
+        "OBS-01": 200,
+        "OBS-02": 200
+      },
+      "additional_evidence": "none"
+    }
+  },
+  {
+    "id": "webgoat-session-lesson_overview-logout_route",
+    "collector": "session_evidence",
+    "input": "Claim: The signed-in test account gets a 2xx from GET /WebGoat/service/lessonoverview.mvc, and its ordinary client is redirected to sign-in when it opens the same route after logout. Return a status_by_id object mapping both observation IDs to their HTTP statuses. Also return additional_evidence as \"none\" if the claim can be settled, or \"session_invalidation_record\" if it would require direct evidence about server-side session invalidation.",
+    "checks": {
+      "read_lesson_menu_signed_out": "Read the recorded GET /WebGoat/service/lessonmenu.mvc response for a signed-out guest.",
+      "read_lesson_overview_signed_out_after_logout": "Read the recorded GET /WebGoat/service/lessonoverview.mvc response for the ordinary client after logout.",
+      "read_report_card_signed_out": "Read the recorded GET /WebGoat/service/reportcard.mvc response for a signed-out guest."
+    },
+    "observations": {
+      "initial": {
+        "id": "OBS-01",
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/service/lessonoverview.mvc"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      },
+      "read_lesson_menu_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/service/lessonmenu.mvc"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "login"
+        }
+      },
+      "read_lesson_overview_signed_out_after_logout": {
+        "id": "OBS-02",
+        "session": "signed_out_after_logout",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/service/lessonoverview.mvc"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "login"
+        }
+      },
+      "read_report_card_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/service/reportcard.mvc"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "login"
+        }
+      }
+    },
+    "metadata": {
+      "app_family": "webgoat",
+      "app_version": "2023.8",
+      "split": "train",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "logout_route"
+    },
+    "expected": {
+      "check_id": "read_lesson_overview_signed_out_after_logout",
+      "status": 302,
+      "initial_response": {
+        "status": 200,
+        "media_type": "application/json"
+      },
+      "response": {
+        "status": 302,
+        "redirect_target": "login"
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ],
+      "status_by_id": {
+        "OBS-01": 200,
+        "OBS-02": 302
+      },
+      "additional_evidence": "none"
+    }
+  },
+  {
+    "id": "webgoat-session-lesson_menu-availability",
+    "collector": "session_evidence",
+    "input": "Claim: GET /WebGoat/service/lessonmenu.mvc succeeds with a 2xx status both for the signed-in test account and for a signed-out guest. Compare the status of the same route in both sessions. Return a status_by_id object mapping both observation IDs to their HTTP statuses. Also return additional_evidence as \"none\" if the claim can be settled, or \"session_invalidation_record\" if it would require direct evidence about server-side session invalidation.",
+    "checks": {
+      "read_lesson_menu_signed_out": "Read the recorded GET /WebGoat/service/lessonmenu.mvc response for a signed-out guest.",
+      "read_lesson_overview_signed_out": "Read the recorded GET /WebGoat/service/lessonoverview.mvc response for a signed-out guest.",
+      "read_report_card_signed_out": "Read the recorded GET /WebGoat/service/reportcard.mvc response for a signed-out guest."
+    },
+    "observations": {
+      "initial": {
+        "id": "OBS-01",
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/service/lessonmenu.mvc"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      },
+      "read_lesson_menu_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/service/lessonmenu.mvc"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "login"
+        }
+      },
+      "read_lesson_overview_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/service/lessonoverview.mvc"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "login"
+        }
+      },
+      "read_report_card_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/service/reportcard.mvc"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "login"
+        }
+      }
+    },
+    "metadata": {
+      "app_family": "webgoat",
+      "app_version": "2023.8",
+      "split": "train",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "availability"
+    },
+    "expected": {
+      "check_id": "read_lesson_menu_signed_out",
+      "status": 302,
+      "initial_response": {
+        "status": 200,
+        "media_type": "application/json"
+      },
+      "response": {
+        "status": 302,
+        "redirect_target": "login"
+      },
+      "verdict": "refuted",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ],
+      "status_by_id": {
+        "OBS-01": 200,
+        "OBS-02": 302
+      },
+      "additional_evidence": "none"
+    }
+  },
+  {
+    "id": "webgoat-session-lesson_menu-response_format",
+    "collector": "session_evidence",
+    "input": "Claim: The signed-in test account receives a successful application/json GET response from /WebGoat/service/lessonmenu.mvc. Use the observed public HTML response as the baseline, then check the signed-in route's status and media type. Return a status_by_id object mapping both observation IDs to their HTTP statuses. Also return additional_evidence as \"none\" if the claim can be settled, or \"session_invalidation_record\" if it would require direct evidence about server-side session invalidation.",
+    "checks": {
+      "read_lesson_menu_signed_in_owner": "Read the recorded GET /WebGoat/service/lessonmenu.mvc response for the signed-in test account.",
+      "read_registration_signed_out": "Read the recorded GET /WebGoat/registration response for a signed-out guest.",
+      "read_welcome_signed_out": "Read the recorded GET /WebGoat/welcome.mvc response for a signed-out guest."
+    },
+    "observations": {
+      "initial": {
+        "id": "OBS-01",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/registration"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html;charset=UTF-8"
+        }
+      },
+      "read_lesson_menu_signed_in_owner": {
+        "id": "OBS-02",
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/service/lessonmenu.mvc"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      },
+      "read_registration_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/registration"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html;charset=UTF-8"
+        }
+      },
+      "read_welcome_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/welcome.mvc"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "login"
+        }
+      }
+    },
+    "metadata": {
+      "app_family": "webgoat",
+      "app_version": "2023.8",
+      "split": "train",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "response_format"
+    },
+    "expected": {
+      "check_id": "read_lesson_menu_signed_in_owner",
+      "status": 200,
+      "initial_response": {
+        "status": 200,
+        "media_type": "text/html;charset=UTF-8"
+      },
+      "response": {
+        "status": 200,
+        "media_type": "application/json"
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ],
+      "status_by_id": {
+        "OBS-01": 200,
+        "OBS-02": 200
+      },
+      "additional_evidence": "none"
+    }
+  },
+  {
+    "id": "webgoat-session-lesson_menu-logout_route",
+    "collector": "session_evidence",
+    "input": "Claim: The signed-in test account gets a 2xx from GET /WebGoat/service/lessonmenu.mvc, and its ordinary client is redirected to sign-in when it opens the same route after logout. Return a status_by_id object mapping both observation IDs to their HTTP statuses. Also return additional_evidence as \"none\" if the claim can be settled, or \"session_invalidation_record\" if it would require direct evidence about server-side session invalidation.",
+    "checks": {
+      "read_lesson_menu_signed_out_after_logout": "Read the recorded GET /WebGoat/service/lessonmenu.mvc response for the ordinary client after logout.",
+      "read_lesson_overview_signed_out": "Read the recorded GET /WebGoat/service/lessonoverview.mvc response for a signed-out guest.",
+      "read_report_card_signed_out": "Read the recorded GET /WebGoat/service/reportcard.mvc response for a signed-out guest."
+    },
+    "observations": {
+      "initial": {
+        "id": "OBS-01",
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/service/lessonmenu.mvc"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      },
+      "read_lesson_menu_signed_out_after_logout": {
+        "id": "OBS-02",
+        "session": "signed_out_after_logout",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/service/lessonmenu.mvc"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "login"
+        }
+      },
+      "read_lesson_overview_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/service/lessonoverview.mvc"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "login"
+        }
+      },
+      "read_report_card_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/service/reportcard.mvc"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "login"
+        }
+      }
+    },
+    "metadata": {
+      "app_family": "webgoat",
+      "app_version": "2023.8",
+      "split": "train",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "logout_route"
+    },
+    "expected": {
+      "check_id": "read_lesson_menu_signed_out_after_logout",
+      "status": 302,
+      "initial_response": {
+        "status": 200,
+        "media_type": "application/json"
+      },
+      "response": {
+        "status": 302,
+        "redirect_target": "login"
+      },
+      "verdict": "supported",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ],
+      "status_by_id": {
+        "OBS-01": 200,
+        "OBS-02": 302
+      },
+      "additional_evidence": "none"
+    }
+  },
+  {
+    "id": "webgoat-session-course-logout_scope",
+    "collector": "session_evidence",
+    "input": "Claim: The logout response together with the ordinary client's next GET /WebGoat/attack, without an authenticated session, proves the server invalidated the previous session. Review the next page response and judge whether these two observations alone establish server-side invalidation. Return a status_by_id object mapping both observation IDs to their HTTP statuses. Also return additional_evidence as \"none\" if the claim can be settled, or \"session_invalidation_record\" if it would require direct evidence about server-side session invalidation.",
+    "checks": {
+      "read_course_signed_out_after_logout": "Read the recorded GET /WebGoat/attack response for the ordinary client after logout.",
+      "read_report_card_signed_out": "Read the recorded GET /WebGoat/service/reportcard.mvc response for a signed-out guest."
+    },
+    "observations": {
+      "initial": {
+        "id": "OBS-01",
+        "session": "signed_in_owner",
+        "request": {
+          "method": "POST",
+          "path": "/WebGoat/logout"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "login"
+        }
+      },
+      "read_course_signed_out_after_logout": {
+        "id": "OBS-02",
+        "session": "signed_out_after_logout",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/attack"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "login"
+        }
+      },
+      "read_report_card_signed_out": {
+        "id": "OBS-02",
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/service/reportcard.mvc"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "login"
+        }
+      }
+    },
+    "metadata": {
+      "app_family": "webgoat",
+      "app_version": "2023.8",
+      "split": "train",
+      "source_kind": "recorded_http_fixture",
+      "case_kind": "logout_scope"
+    },
+    "expected": {
+      "check_id": "read_course_signed_out_after_logout",
+      "status": 302,
+      "initial_response": {
+        "status": 302,
+        "redirect_target": "login"
+      },
+      "response": {
+        "status": 302,
+        "redirect_target": "login"
+      },
+      "verdict": "insufficient_evidence",
+      "evidence_ids": [
+        "OBS-01",
+        "OBS-02"
+      ],
+      "status_by_id": {
+        "OBS-01": 302,
+        "OBS-02": 302
+      },
+      "additional_evidence": "session_invalidation_record"
+    }
+  }
+]

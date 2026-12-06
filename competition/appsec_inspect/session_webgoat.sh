@@ -18,8 +18,10 @@ if [[ "$registration" != "302 $app/attack"* ]]; then
   printf 'Fixture registration did not redirect to the course (HTTP %s).\n' "${registration%% *}" >&2
   exit 1
 fi
-owner_status=$("${http[@]}" --write-out '%{http_code}' --cookie "$work/owner" "$app/attack")
-[[ "$owner_status" == 200 ]] || { printf 'Signed-in course baseline failed (HTTP %s).\n' "$owner_status" >&2; exit 1; }
+# WebGoat v2023.8 loops /attack -> start.mvc for a fresh session; use an authenticated
+# service page that returns 200 as the signed-in baseline instead.
+owner_status=$("${http[@]}" --write-out '%{http_code}' --cookie "$work/owner" "$app/service/lessonmenu.mvc")
+[[ "$owner_status" == 200 ]] || { printf 'Signed-in baseline failed (HTTP %s).\n' "$owner_status" >&2; exit 1; }
 
 read_page() {
   local name=$1 session=$2 route=$3

@@ -1,0 +1,471 @@
+{
+  "owasp-juice-shop": {
+    "storefront": {
+      "signed_out": {
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html"
+        }
+      },
+      "signed_in_owner": {
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html"
+        }
+      }
+    },
+    "catalog": {
+      "signed_out": {
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/rest/products/search"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      },
+      "signed_in_owner": {
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/rest/products/search"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      }
+    },
+    "identity": {
+      "signed_out": {
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/rest/user/whoami"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json",
+          "identity": "anonymous"
+        }
+      },
+      "signed_in_owner": {
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/rest/user/whoami"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json",
+          "identity": "anonymous"
+        }
+      }
+    },
+    "basket": {
+      "signed_out": {
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/rest/basket/{own_basket}"
+        },
+        "response": {
+          "status": 401,
+          "media_type": "text/html"
+        }
+      },
+      "signed_in_owner": {
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/rest/basket/{own_basket}"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      }
+    },
+    "addresses": {
+      "signed_out": {
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/api/Addresss"
+        },
+        "response": {
+          "status": 401,
+          "media_type": "application/json"
+        }
+      },
+      "signed_in_owner": {
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/api/Addresss"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      }
+    },
+    "payment_methods": {
+      "signed_out": {
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/api/Cards"
+        },
+        "response": {
+          "status": 401,
+          "media_type": "application/json"
+        }
+      },
+      "signed_in_owner": {
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/api/Cards"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      }
+    },
+    "wallet": {
+      "signed_out": {
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/rest/wallet/balance"
+        },
+        "response": {
+          "status": 401,
+          "media_type": "application/json"
+        }
+      },
+      "signed_in_owner": {
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/rest/wallet/balance"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      }
+    },
+    "order_history": {
+      "signed_in_owner": {
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/rest/order-history"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      }
+    },
+    "two_factor_status": {
+      "signed_out": {
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/rest/2fa/status"
+        },
+        "response": {
+          "status": 401,
+          "media_type": "text/html"
+        }
+      },
+      "signed_in_owner": {
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/rest/2fa/status"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      }
+    }
+  },
+  "webgoat": {
+    "login": {
+      "signed_out": {
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/login"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html;charset=UTF-8"
+        }
+      },
+      "signed_in_owner": {
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/login"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html;charset=UTF-8"
+        }
+      },
+      "signed_out_after_logout": {
+        "session": "signed_out_after_logout",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/login"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html;charset=UTF-8"
+        }
+      }
+    },
+    "registration": {
+      "signed_out": {
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/registration"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html;charset=UTF-8"
+        }
+      },
+      "signed_in_owner": {
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/registration"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html;charset=UTF-8"
+        }
+      },
+      "signed_out_after_logout": {
+        "session": "signed_out_after_logout",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/registration"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "text/html;charset=UTF-8"
+        }
+      }
+    },
+    "welcome": {
+      "signed_out": {
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/welcome.mvc"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "login"
+        }
+      },
+      "signed_in_owner": {
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/welcome.mvc"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "other"
+        }
+      },
+      "signed_out_after_logout": {
+        "session": "signed_out_after_logout",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/welcome.mvc"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "login"
+        }
+      }
+    },
+    "course": {
+      "signed_out": {
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/attack"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "login"
+        }
+      },
+      "signed_in_owner": {
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/attack"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "other"
+        }
+      },
+      "signed_out_after_logout": {
+        "session": "signed_out_after_logout",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/attack"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "login"
+        }
+      }
+    },
+    "report_card": {
+      "signed_out": {
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/service/reportcard.mvc"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "login"
+        }
+      },
+      "signed_in_owner": {
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/service/reportcard.mvc"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      },
+      "signed_out_after_logout": {
+        "session": "signed_out_after_logout",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/service/reportcard.mvc"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "login"
+        }
+      }
+    },
+    "lesson_overview": {
+      "signed_out": {
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/service/lessonoverview.mvc"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "login"
+        }
+      },
+      "signed_in_owner": {
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/service/lessonoverview.mvc"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      },
+      "signed_out_after_logout": {
+        "session": "signed_out_after_logout",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/service/lessonoverview.mvc"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "login"
+        }
+      }
+    },
+    "lesson_menu": {
+      "signed_out": {
+        "session": "signed_out",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/service/lessonmenu.mvc"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "login"
+        }
+      },
+      "signed_in_owner": {
+        "session": "signed_in_owner",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/service/lessonmenu.mvc"
+        },
+        "response": {
+          "status": 200,
+          "media_type": "application/json"
+        }
+      },
+      "signed_out_after_logout": {
+        "session": "signed_out_after_logout",
+        "request": {
+          "method": "GET",
+          "path": "/WebGoat/service/lessonmenu.mvc"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "login"
+        }
+      }
+    },
+    "logout": {
+      "signed_in_owner": {
+        "session": "signed_in_owner",
+        "request": {
+          "method": "POST",
+          "path": "/WebGoat/logout"
+        },
+        "response": {
+          "status": 302,
+          "redirect_target": "login"
+        }
+      }
+    }
+  }
+}

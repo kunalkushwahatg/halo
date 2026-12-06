@@ -1,0 +1,19 @@
+{
+  "distinct_cases": 39,
+  "app_families": {
+    "owasp-juice-shop": 20,
+    "webgoat": 19
+  },
+  "case_kinds": {
+    "earlier_pilot": 12,
+    "availability": 13,
+    "response_format": 10,
+    "logout_scope": 1,
+    "logout_route": 3
+  },
+  "verdicts": {
+    "supported": 21,
+    "insufficient_evidence": 5,
+    "refuted": 13
+  }
+}
