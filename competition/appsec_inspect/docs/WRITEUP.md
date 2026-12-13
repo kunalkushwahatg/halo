@@ -1,58 +1,59 @@
-# Teaching a 20B model to audit a web app, and proving it with evidence
+# A 20B model that audits a web app, and has to prove what it saw
 
-*White Circle Halo Competition — track `ft-gpt-oss` · Team lead: @kunalkushwahatg*
+*White Circle Halo Competition, track `ft-gpt-oss` · @kunalkushwahatg · public fork commit `0f3699c8`*
 
-> This file is the text for the public writeup (HuggingFace Space or Lovable). Replace the two numbers marked
-> **TODO** with the values in `competition/submission.yaml` before publishing, and link the published page in the
-> manifest's `writeup` field.
+Public page: <https://huggingface.co/spaces/kunalkushwaha/halo-appsec-writeup> (this file is its text).
 
-## The problem
+## Why this exists
 
-A security-audit agent is judged on two things at once: *did it find the real bug*, and *can you believe the
-report*. Small models fail the second one constantly — they write a confident report quoting a status code they
-never saw, or a header copied from a similar bug they memorised. Training on such reports bakes the habit in.
+Finding bugs is the easy half. A small model will write down `HTTP 200` for a request it never sent, or paste a
+header it remembers from a similar app, and the report still reads perfectly. Train on output like that and the
+habit sticks: the model learns the shape of a finding and skips the part where it looks at the response.
 
-So the target was a 20B model that (a) drives tools one call per turn against a live app, (b) stops when the goal
-is settled instead of fuzzing, and (c) writes a report whose every quoted byte exists in a tool output it
-observed.
+So the target was narrower than "an AI pentester". One tool call per turn against a live app. Stop when the goal
+is settled, instead of fuzzing for ten more turns. Then a final report where every quoted byte exists in a tool
+output from the same episode.
 
-## Method
+## How it was built
 
-**One harness, one format.** `eval_lib.py` owns the system prompt, the four tools (`http`, `bash`, `file_read`,
-`file_write`), the chat rendering and the tool executor. Collection, training, serving and evaluation import it, so
-the model never has to unlearn a format change between phases.
+**One module, four tools.** `eval_lib.py` owns the system prompt, the tools (`http`, `bash`, `file_read`,
+`file_write`), the harmony rendering and the executor. Collection, training, serving and eval all import it, so a
+format change cannot make training and eval disagree. It did, twice, before the prompt and the thinking setting
+moved into one place.
 
 **Teacher trajectories, then a filter that can say no.** A teacher model (DeepSeek V4.1 Flash through the Mistral
-API) drove the harness against 17 sandboxed vulnerable apps, one episode per task, each against a freshly reset
-container, non-destructively (one disposable account at most; echo/arithmetic markers for command-execution
-proofs). Every episode then faced three filters: programmatic gates (one tool call per turn, matching ids, report
-ends with `DONE`), a literal-evidence check (every quoted fragment must appear in a prior tool output), and a
-judge pass that returned KEEP / SLICE / DROP. Truncating a finished trajectory to fake an early stop was
-explicitly rejected: it teaches a report with evidence the prefix never contained. 364 rows survived.
+API) drove that harness against 17 sandboxed vulnerable apps, one episode per task, each on a fresh container,
+non-destructively: read-only probes, one disposable account at most, echo and arithmetic markers for
+command-execution proofs. Every episode then had to survive three filters:
 
-**Halo SFT.** `gpt-oss-20b`, LoRA r16/α32 on attention projections, 3 epochs, effective batch 8, lr 1e-4 cosine,
-max_length 16384, harmony template with completion-only masking on **every** assistant turn
-(`<|start|>assistant` — the shipped gpt-oss SFT template drops tool turns, which would train a model that never
-calls a tool).
+1. gates a script can check: one tool call per turn, matching ids, final message ends with `DONE`;
+2. literal evidence: every fragment quoted in the report must appear in an earlier tool output;
+3. a judge model returning KEEP, SLICE or DROP.
 
-**Two bugs worth their own paragraph.** (1) The harmony tool call is emitted as
-`<|channel|>commentary to=functions.http`, often with a doubled channel header, and vLLM stops the generation
-right after the arguments object — so a parser that waits for `<|call|>` or slices from the last channel marker
-sees no call at all and the episode silently ends. (2) Serving an adapter is not implied by "downloading" it:
-two of our early eval runs reported adapter numbers that were in fact the base model, because the server was
-started without `--enable-lora`. Both are now impossible to hit quietly: the parser is tested against captured
-engine output, and the eval script prints what it is actually serving.
+Cutting a finished trajectory at turn k to fake an early stop is not one of the filters. I tried it, then dropped
+the idea: it trains a report whose evidence the shortened prefix never contained. **364 rows survived.**
 
-**An eval anyone can run.** The judge machine has no Docker and no way to reach our containers, so the three
-target apps are frozen into a response snapshot (`fixtures/replay_cache.json.gz`, recorded off the live apps) and
-served by a small replay server. `run_eval.sh` starts the snapshot, serves the model, runs the 24 tasks and prints
-the block: no tokens, no containers, and the base model and the adapter see byte-identical evidence.
+**Training.** Halo SFT on `gpt-oss-20b`: LoRA r16/α32 on the attention projections, 3 epochs, effective batch 8,
+lr 1e-4 cosine, `max_length` 16384, seed 42. Harmony chat template with completion-only masking on *every*
+assistant turn. The shipped gpt-oss SFT template drops tool turns, which trains a model that never calls a tool.
 
-## Results
+**Two bugs that each produced a believable number.** A harmony call arrives as
+`<|channel|>commentary to=functions.http` and vLLM stops right after the arguments object, so a parser waiting for
+`<|call|>` parses nothing and every episode ends blank. And an adapter that is only downloaded is not served:
+without `--enable-lora --lora-modules` the server answers from base weights and the run looks exactly like an
+adapter run.
 
-24 held-out tasks (8 per app; BodgeIt, WebGoat, a generated Flask app; two negative controls per app), seeds
-1,2,3 on one RTX PRO 6000, temperature 0.6, top_p 0.95, 24 turns. A task counts only if the verdict is correct,
-the report is grounded, and the gates pass.
+**An eval anyone can run.** The judge machine has no Docker and no route to our containers, so the three target
+apps are frozen instead: responses recorded off the live apps (141 BodgeIt, 57 WebGoat, 46 for the generated
+Flask app) and served by a small replay server. `run_eval.sh` starts the snapshot, serves the model, runs the 24
+tasks and prints the block. One GPU, no tokens, no containers, and both sides of a comparison read byte-identical
+evidence.
+
+## Numbers
+
+24 held-out tasks, 8 per app, two negative controls each, on three app families that appear nowhere in training:
+BodgeIt, WebGoat, and a generated Flask app. Seeds 1, 2, 3 on one RTX PRO 6000, temperature 0.6, top_p 0.95, 24
+turns. A task counts only if the verdict is right, the report is grounded, and the gates pass.
 
 | side | accuracy | grounded | mean tool calls |
 |---|---|---|---|
@@ -60,14 +61,15 @@ the report is grounded, and the gates pass.
 | + adapter, checkpoint-51 | 0.139 (10/72) | 60/72 | 5.1 |
 | + adapter, checkpoint-34 | **0.181** (13/72) | 57/72 | 5.4 |
 
-Per app (checkpoint-34 vs base): BodgeIt **8/24 vs 6/24**, WebGoat 0/24 vs 1/24, generated Flask app 5/24 vs
-11/24. The adapter is *better* on BodgeIt and on grounding, and worse on the Flask app — the honest summary is
-that 364 teacher rows move format and evidence discipline reliably, while task accuracy on unseen apps does not
-follow, and the earlier checkpoint is the better of the two.
+Per app, checkpoint-34 against the base: BodgeIt **8/24 vs 6/24**, WebGoat 0/24 vs 1/24, Flask app 5/24 vs 11/24.
 
-What the base model does badly is instructive: it stops early on some tasks (a report after one call), it loops
-until the turn budget on others, and on WebGoat — a client-side-rendered app behind a session — it declares the
-target blocked. The adapter is trained to spend its turns and then stop.
+Read straight: the adapter changes format and evidence discipline, and it did not move accuracy on unseen apps the
+way I wanted. One family up, one down, one flat. Both checkpoints are published and both numbers are in the
+manifest, because reporting only the good half is not a measurement.
+
+The base model's failures are instructive. It stops early on some tasks (a report after one call), loops until
+the turn budget on others, and on WebGoat, a client-side app behind a session, declares the target blocked. The
+adapter spends its turns and then stops.
 
 ## Reproduce
 
@@ -87,6 +89,13 @@ hf jobs run --detach --flavor rtx-pro-6000 --secrets HF_TOKEN \
   bash -c 'cp -r /data/sft /work/sft && halo launch sft /work/sft/halo-gptoss-v4.yaml'
 ```
 
+Check the harness before trusting it:
+
+```bash
+python -X utf8 competition/appsec_inspect/test_eval_offline.py
+PREFLIGHT_ONLY=1 bash competition/appsec_inspect/run_eval.sh
+```
+
 ## Third-party material
 
 Base model `openai/gpt-oss-20b` (Apache-2.0). Trainer Halo 1.3.0 (White Circle). Serving vLLM. Teacher DeepSeek
@@ -96,14 +105,21 @@ apps. No external training datasets.
 
 ## Platforms used
 
-- **Hugging Face Jobs** (GPU): all SFT training runs, every vLLM evaluation run, and the final measurement.
-- **Hugging Face Hub**: the adapter, the dataset, the eval suite and the frozen snapshot.
-- **Docker (local)**: the 17 vulnerable apps used to capture the trajectories.
-- **Mistral API**: the teacher model that wrote the trajectories.
+- **Hugging Face Jobs** (GPU): all SFT training runs, every vLLM eval run, and the final measurement.
+- **Hugging Face Hub**: adapter, dataset, eval suite, frozen snapshot.
+- **Docker locally**: the 17 vulnerable apps used to capture the trajectories.
+- **Mistral API**: the teacher model that wrote them.
 
-## Limits
+## What is still wrong
 
-24 tasks: one task is four points, and two negative controls per app is a small sample. WebGoat's lessons render
-client-side, so replay covers its lesson endpoints only; a request no recording contains falls back to the same
-path without its query. Everything is non-destructive by design, which rules out bug classes that need
-persistence or load.
+- 24 tasks means one task is worth four points, and two negative controls per app is a small sample. A single swing
+  moves the headline.
+- WebGoat renders lessons client-side behind a session, so the snapshot covers its lesson endpoints only. It is a
+  wall for both sides.
+- A request the recording never saw falls back to the same path without its query, then to the app's recorded 404.
+  Novel payloads therefore reach recorded pages, not a live parser.
+- Non-destructive by design, which rules out the bug classes that need persistence or load.
+- Most remaining failures are protocol failures, where the model stops before writing a report, rather than wrong
+  findings.
+- Next step with another week: more held-out tasks, and training the stop decision on its own with last-turn-only
+  loss instead of mixing it into every token.

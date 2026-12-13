@@ -1,5 +1,5 @@
 ---
-title: Teaching a 20B model to audit a web app
+title: A 20B model that audits a web app
 emoji: 🛡️
 colorFrom: indigo
 colorTo: gray
@@ -8,7 +8,7 @@ pinned: false
 license: apache-2.0
 ---
 
-# Teaching a 20B model to audit a web app, and to prove what it saw
+# A 20B model that audits a web app, and has to prove what it saw
 
 Public writeup for the `ft-gpt-oss` submission to the **White Circle Halo Competition**.
 

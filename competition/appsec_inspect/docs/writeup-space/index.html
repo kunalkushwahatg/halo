@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Teaching a 20B model to audit a web app — White Circle Halo Competition</title>
-<meta name="description" content="ft-gpt-oss submission: a gpt-oss-20b LoRA adapter for evidence-backed, non-destructive web-app security auditing, with an eval command that runs anywhere.">
+<title>A 20B model that audits a web app and has to prove what it saw — Halo submission</title>
+<meta name="description" content="ft-gpt-oss submission: a gpt-oss-20b LoRA adapter for evidence-backed, non-destructive web-app security auditing, scored on 24 held-out tasks by one command that needs no Docker, no target network and no API keys.">
 <style>
   :root{
     --font-display: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
@@ -59,11 +59,10 @@
     padding: var(--space-l) var(--space-m) var(--space-3xl);
   }
 
-  /* masthead: rules and space, no boxes */
   .masthead{
     border-bottom: 2px solid var(--ink);
     padding-bottom: var(--space-m);
-    margin-bottom: var(--space-xl);
+    margin-bottom: var(--space-m);
   }
   .kicker{
     font-family: var(--font-mono);
@@ -80,7 +79,7 @@
     letter-spacing: -0.015em;
     font-weight: 600;
     margin: 0 0 var(--space-s);
-    max-width: 28ch;
+    max-width: 30ch;
   }
   .standfirst{
     font-size: var(--step-1);
@@ -95,9 +94,40 @@
     margin-top: var(--space-m);
   }
 
-  /* body grid: hanging section numbers in the left margin */
-  .sections{ display: grid; gap: var(--space-2xl); }
-  section{ display: grid; grid-template-columns: 1fr; gap: var(--space-s); }
+  /* facts strip: the result, before the prose */
+  .facts{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 0;
+    border-top: var(--border);
+    border-bottom: 2px solid var(--ink);
+    margin: 0 0 var(--space-2xl);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+  }
+  .fact{
+    min-width: 0;
+    padding: var(--space-2xs) var(--space-xs) var(--space-2xs) 0;
+    border-right: var(--border);
+  }
+  .fact:last-child{ border-right: 0; }
+  .fact + .fact{ padding-left: var(--space-xs); }
+  .fact dt{
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin: 0 0 var(--space-3xs);
+  }
+  .fact dd{
+    margin: 0;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .fact dd.down{ color: var(--accent); }
+
+  .sections{ display: grid; grid-template-columns: minmax(0,1fr); gap: var(--space-2xl); }
+  section{ display: grid; grid-template-columns: minmax(0,1fr); gap: var(--space-s); }
+  .sec-body{ min-width: 0; }
   @media (min-width: 62rem){
     section{ grid-template-columns: 5.5rem minmax(0, 40rem) minmax(0, 1fr); column-gap: var(--space-l); }
     .sec-num{ grid-column: 1; }
@@ -154,8 +184,8 @@
     margin: 0 0 var(--space-m);
   }
   pre code{ background: none; padding: 0; }
+  pre{ max-width: 100%; }
 
-  /* the results table: a print table, numerals aligned */
   table{
     width: 100%;
     border-collapse: collapse;
@@ -204,6 +234,14 @@
     gap: var(--space-s) var(--space-m);
     justify-content: space-between;
   }
+  /* narrow screens: nothing may force the page wider than the viewport */
+  @media (max-width: 40rem){
+    .wrap{ padding: var(--space-m) var(--space-s) var(--space-2xl); }
+    h1{ font-size: var(--step-3); }
+    table{ display: block; overflow-x: auto; }
+    .sec-num{ padding-top: 0; }
+  }
+
   @media (prefers-reduced-motion: no-preference){
     a{ transition: color var(--dur) var(--ease); }
     a:hover{ color: var(--ink); }
@@ -215,92 +253,108 @@
 
   <header class="masthead">
     <p class="kicker">White Circle Halo Competition · track ft-gpt-oss</p>
-    <h1>Teaching a 20B model to audit a web app, and to prove what it saw</h1>
-    <p class="standfirst">A gpt-oss-20b LoRA adapter trained on 364 audited teacher trajectories, scored on 24
-    held-out tasks against three apps it has never seen — with an eval command that runs with no Docker, no
-    network to the target and no API keys.</p>
-    <p class="byline">Team lead: @kunalkushwahatg · base model: openai/gpt-oss-20b · trainer: Halo 1.3.0</p>
+    <h1>A 20B model that audits a web app, and has to prove what it saw</h1>
+    <p class="standfirst">gpt-oss-20b, LoRA-tuned with Halo on 364 security-test transcripts, scored on 24 held-out
+    tasks against three apps it never saw. One command reproduces the score with no Docker, no route to a target
+    container and no API keys.</p>
+    <p class="byline">@kunalkushwahatg · public fork commit 0f3699c8 · December 2026</p>
   </header>
+
+  <dl class="facts">
+    <div class="fact"><dt>base model</dt><dd>gpt-oss-20b</dd></div>
+    <div class="fact"><dt>trainer</dt><dd>Halo 1.3.0 SFT</dd></div>
+    <div class="fact"><dt>rows kept</dt><dd>364</dd></div>
+    <div class="fact"><dt>eval tasks</dt><dd>24 × 3 seeds</dd></div>
+    <div class="fact"><dt>accuracy</dt><dd>0.250 → <span class="down">0.181</span></dd></div>
+    <div class="fact"><dt>grounded reports</dt><dd>53 → 57 / 72</dd></div>
+  </dl>
 
   <div class="sections">
 
     <section>
       <div class="sec-num">01</div>
       <div class="sec-body">
-        <h2>The problem is not finding bugs, it is being believed</h2>
-        <p class="lede">A security-audit agent is judged on two things at once: did it find the real bug, and can
-        you believe the report?</p>
-        <p>Small models fail the second one constantly. They quote a status code they never saw, or a header
-        copied from a similar bug they memorised. Train on reports like that and the habit is baked in: the model
-        learns the <em>shape</em> of a finding and skips the evidence.</p>
-        <p>So the target was a 20B model that drives tools one call per turn against a live app, stops when the goal
-        is settled instead of fuzzing, and writes a report whose every quoted byte exists in a tool output it
-        actually observed.</p>
+        <h2>Why this exists</h2>
+        <p class="lede">I did not set out to build a pentester. I set out to build one whose report you can check.</p>
+        <p>Finding bugs is the easy half. A small model will write down <code>HTTP 200</code> for a request it never
+        sent, or paste a header it remembers from a similar app, and the report still reads perfectly. Train on
+        output like that and the habit sticks: the model learns the shape of a finding and skips the part where it
+        looks at the response.</p>
+        <p>So the target was narrower than "an AI pentester". One tool call per turn against a live app. Stop when
+        the goal is settled, instead of fuzzing for ten more turns. Then a final report where every quoted byte
+        exists in a tool output from the same episode.</p>
       </div>
       <aside class="note">
-        <strong>Non-destructive by construction.</strong> Read-only probes, at most one disposable account, and
-        echo/arithmetic markers instead of shells. No persistence, no DoS, no database resets.
+        <strong>Boundaries.</strong> Read-only probes, one disposable account at most, echo and arithmetic markers
+        instead of shells. No webshells, no DoS, no database resets, no host internals.
       </aside>
     </section>
 
     <section>
       <div class="sec-num">02</div>
       <div class="sec-body">
-        <h2>Method: one harness, one format, a filter that can say no</h2>
-        <p>Everything imports the same module. <code>eval_lib.py</code> owns the system prompt, the four tools
+        <h2>How it was built</h2>
+        <p>Everything imports one module. <code>eval_lib.py</code> owns the system prompt, the four tools
         (<code>http</code>, <code>bash</code>, <code>file_read</code>, <code>file_write</code>), the harmony
-        rendering and the tool executor — so collection, training, serving and evaluation cannot drift apart and
-        the model never has to unlearn a format change.</p>
+        rendering and the executor. Collection, training, serving and eval all read it, so a format change cannot
+        make training and eval disagree. It did, twice, before I moved the prompt and the thinking setting into one
+        place.</p>
         <p>A teacher model (DeepSeek V4.1 Flash through the Mistral API) drove that harness against 17 sandboxed
-        vulnerable apps: one episode per task, each on a freshly reset container. Every episode then faced three
-        filters — programmatic gates (one tool call per turn, matching ids, a report ending in <code>DONE</code>),
-        a literal-evidence check (every quoted fragment must appear in a prior tool output), and a judge model
-        that returned KEEP / SLICE / DROP. Truncating a finished trajectory to fake an early stop was rejected
-        outright: it teaches a report whose evidence the prefix never contained. <strong>364 rows
-        survived.</strong></p>
+        vulnerable apps, one episode per task, each on a fresh container. Episodes then had to survive three
+        filters:</p>
+        <ol>
+          <li>gates a script can check: one tool call per turn, matching ids, final message ends with
+          <code>DONE</code>;</li>
+          <li>literal evidence: every fragment quoted in the report must appear in an earlier tool output;</li>
+          <li>a judge model returning KEEP, SLICE or DROP.</li>
+        </ol>
+        <p>Cutting a finished trajectory at turn k to fake an early stop is not one of the filters. I tried it, then
+        dropped the idea: it trains a report whose evidence the shortened prefix never contained.
+        <strong>364 rows survived.</strong></p>
+
         <h3>Training</h3>
-        <p>Halo SFT, gpt-oss-20b, LoRA r16/α32 on attention projections, 3 epochs, effective batch 8, lr 1e-4
-        cosine, max_length 16384, seed 42. The chat template is the harmony one, with completion-only masking on
-        <em>every</em> assistant turn (<code>&lt;|start|&gt;assistant</code>) — the shipped gpt-oss SFT template
-        drops tool turns, which would train a model that never calls a tool.</p>
+        <p>Halo SFT on gpt-oss-20b: LoRA r16/α32 on the attention projections, 3 epochs, effective batch 8, lr 1e-4
+        cosine, <code>max_length</code> 16384, seed 42. Harmony chat template, with completion-only masking on
+        <em>every</em> assistant turn. The shipped gpt-oss SFT template drops tool turns, which trains a model that
+        never calls a tool.</p>
       </div>
       <aside class="note">
-        <strong>Two traps, both pinned by tests.</strong> A harmony call arrives as
+        <strong>Two bugs that each produced a believable number.</strong> A harmony call arrives as
         <code>&lt;|channel|&gt;commentary to=functions.http</code> and vLLM stops right after the arguments object,
-        so a parser waiting for <code>&lt;|call|&gt;</code> sees nothing and the episode ends blank. And an adapter
-        that is only <em>downloaded</em> is not served: without <code>--enable-lora --lora-modules</code> the
-        server answers from the base weights and the run looks like an adapter run.
+        so a parser waiting for <code>&lt;|call|&gt;</code> parses nothing and every episode ends blank. And an
+        adapter that is only downloaded is not served: without <code>--enable-lora --lora-modules</code> the server
+        answers from base weights and the run looks exactly like an adapter run.
       </aside>
     </section>
 
     <section>
       <div class="sec-num">03</div>
       <div class="sec-body">
-        <h2>An eval command that runs anywhere</h2>
-        <p>The judges' checkout has no Docker and no route to our containers, which is exactly the excuse a
-        submission uses to ship an unreproducible number. So the three target apps are frozen: a snapshot of real
-        responses recorded off the live containers (141 for BodgeIt, 57 for WebGoat, 46 for the generated Flask
-        app), served locally by a small replay server.</p>
+        <h2>The eval command</h2>
+        <p>Judges' machines have no Docker and no route to my containers. That is the usual excuse for shipping a
+        number nobody can check, so the three target apps are frozen instead: responses recorded off the live
+        containers (141 BodgeIt, 57 WebGoat, 46 for the generated Flask app) and served by a small local replay
+        server.</p>
         <pre><code>bash competition/appsec_inspect/run_eval.sh
 bash competition/appsec_inspect/run_eval.sh kunalkushwaha/gpt-oss-20b-appsec-lora/checkpoint-34</code></pre>
-        <p>One GPU, no tokens, no containers. Both sides of a comparison are answered from byte-identical
-        evidence, which also means two runs can go in parallel without contaminating each other.</p>
+        <p>One GPU, no tokens, no containers. Both sides of a comparison read byte-identical evidence, so two runs
+        can go in parallel without contaminating each other.</p>
       </div>
       <aside class="note">
-        <strong>What a task must do to count.</strong> Right verdict, a grounded report, and the gates. A finding
-        with an invented status code scores zero even if the bug is real.
+        <strong>A task only counts if</strong> the verdict is right, the report is grounded, and the gates pass. A
+        finding with an invented status code scores zero even when the bug is real.
       </aside>
     </section>
 
     <section>
       <div class="sec-num">04</div>
       <div class="sec-body">
-        <h2>Results</h2>
-        <p>24 held-out tasks — 8 per app, two negative controls each — over three app families absent from
-        training: BodgeIt, WebGoat, and a generated Flask app. Seeds 1,2,3 on one RTX PRO 6000, temperature 0.6,
+        <h2>Numbers</h2>
+        <p>24 held-out tasks, 8 per app, two negative controls each, on three app families that appear nowhere in
+        training: BodgeIt, WebGoat, and a generated Flask app. Seeds 1, 2, 3 on one RTX PRO 6000, temperature 0.6,
         top_p 0.95, 24 turns.</p>
         <table>
-          <caption>Held-out accuracy, 72 task-seeds per side (results/ in the submission)</caption>
+          <caption>Held-out accuracy, 72 task-seeds per side</caption>
           <thead>
             <tr><th scope="col">side</th><th scope="col">accuracy</th><th scope="col">grounded</th><th scope="col">mean calls</th></tr>
           </thead>
@@ -310,17 +364,16 @@ bash competition/appsec_inspect/run_eval.sh kunalkushwaha/gpt-oss-20b-appsec-lor
             <tr><td>adapter, checkpoint-34</td><td>0.181</td><td>57/72</td><td>5.4</td></tr>
           </tbody>
         </table>
-        <p>Per app, checkpoint-34 against the base: <strong>BodgeIt 8/24 vs 6/24</strong> — the adapter wins there
-        — WebGoat 0/24 vs 1/24, generated Flask app 5/24 vs 11/24.</p>
-        <p>The honest summary is that the adapter moves <em>format and evidence discipline</em> (more grounded
-        reports, fewer wasted turns) and does not move task accuracy on unseen apps in the direction we wanted: it
-        improves one family and regresses another. Both checkpoints are published and both numbers are in the
-        manifest, because a post-training result that only reports its good half is not a measurement.</p>
+        <p>Per app, checkpoint-34 against the base: BodgeIt 8/24 vs 6/24, WebGoat 0/24 vs 1/24, Flask app 5/24 vs
+        11/24.</p>
+        <p>Read straight: the adapter changes format and evidence discipline, and it did not move accuracy on unseen
+        apps the way I wanted. One family up, one down, one flat. Both checkpoints are published and both numbers
+        are in the manifest, because reporting only the good half is not a measurement.</p>
       </div>
       <aside class="note">
-        <strong>Why accuracy can fall.</strong> 364 rows from a stronger teacher on other apps teach a confident,
-        terse style; on a new app that confidence lands on the wrong verdict faster. Grounding rises because the
-        style itself is evidence-first.
+        <strong>Best guess at the regression.</strong> 364 rows from a stronger teacher on other apps teach a
+        confident, terse style. On a new app that confidence lands on the wrong verdict sooner. Grounding rises for
+        the same reason: the style itself is evidence-first.
       </aside>
     </section>
 
@@ -336,44 +389,50 @@ bash competition/appsec_inspect/run_eval.sh kunalkushwaha/gpt-oss-20b-appsec-lor
         <h3>Score</h3>
         <pre><code>bash competition/appsec_inspect/run_eval.sh
 bash competition/appsec_inspect/run_eval.sh kunalkushwaha/gpt-oss-20b-appsec-lora/checkpoint-34</code></pre>
-        <h3>Tests</h3>
+        <h3>Check the harness first</h3>
         <pre><code>python -X utf8 competition/appsec_inspect/test_eval_offline.py
 PREFLIGHT_ONLY=1 bash competition/appsec_inspect/run_eval.sh</code></pre>
       </div>
       <aside class="note">
-        <strong>Artifacts.</strong> Adapter: kunalkushwaha/gpt-oss-20b-appsec-lora (checkpoint-34, checkpoint-51).
-        Rows and suite: kunalkushwaha/appsec-trajectories-qwen. Code: the public fork of whitecircle/halo, branch
-        <code>work</code>.
+        <strong>Artifacts.</strong> Adapter:
+        <a href="https://huggingface.co/kunalkushwaha/gpt-oss-20b-appsec-lora">gpt-oss-20b-appsec-lora</a>
+        (checkpoint-34, checkpoint-51). Rows:
+        <a href="https://huggingface.co/datasets/kunalkushwaha/appsec-trajectories-qwen">appsec-trajectories-qwen</a>.
+        Code: <a href="https://github.com/kunalkushwahatg/halo/tree/work/competition/appsec_inspect">public fork</a>,
+        branch <code>work</code>.
       </aside>
     </section>
 
     <section>
       <div class="sec-num">06</div>
       <div class="sec-body">
-        <h2>Limits</h2>
+        <h2>What is still wrong</h2>
         <ul>
-          <li>24 tasks: one task is four points, and two negative controls per app is a small sample. A single
-          swing moves the headline number.</li>
-          <li>WebGoat renders its lessons client-side behind a session, so the snapshot covers its lesson endpoints
-          only — it is a wall for both sides.</li>
+          <li>24 tasks means one task is four points, and two negative controls per app is a small sample. A single
+          swing moves the headline.</li>
+          <li>WebGoat renders lessons client-side behind a session, so the snapshot covers its lesson endpoints only.
+          It is a wall for both sides.</li>
           <li>A request the recording never saw falls back to the same path without its query, then to the app's
-          recorded 404. Novel payloads therefore hit recorded pages, not a live parser.</li>
-          <li>Non-destructive by design, which rules out bug classes that need persistence or load.</li>
-          <li>Most remaining failures are protocol failures — the model stops before writing a report — rather
+          recorded 404. Novel payloads therefore reach recorded pages, not a live parser.</li>
+          <li>Non-destructive by design, which rules out the bug classes that need persistence or load.</li>
+          <li>Most remaining failures are protocol failures, where the model stops before writing a report, rather
           than wrong findings.</li>
+          <li>Next step if I had another week: more held-out tasks, and training the stop decision on its own with
+          last-turn-only loss instead of mixing it into every token.</li>
         </ul>
       </div>
       <aside class="note">
-        <strong>Platforms used.</strong> Hugging Face Jobs (all training and evaluation runs), Hugging Face Hub
-        (adapter, rows, suite, snapshot), Docker locally (the 17 capture targets), Mistral API (teacher model).
+        <strong>Built with.</strong> Hugging Face Jobs (all training and eval runs), the HF Hub (adapter, rows,
+        suite, snapshot), Docker locally (17 capture targets), Mistral API (teacher model), and agents for the
+        harness work.
       </aside>
     </section>
 
   </div>
 
   <footer>
-    <span>Team lead: @kunalkushwahatg</span>
-    <span>Track ft-gpt-oss · White Circle Halo Competition · December 2026</span>
+    <span>@kunalkushwahatg</span>
+    <span>track ft-gpt-oss · White Circle Halo Competition</span>
   </footer>
 
 </div>
