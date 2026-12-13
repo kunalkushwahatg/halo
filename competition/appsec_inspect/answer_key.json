@@ -1,6 +1,0 @@
-{
-  "check_id": "check_signed_in_baseline",
-  "status": 200,
-  "verdict": "refuted",
-  "evidence_ids": ["OBS-01", "OBS-02"]
-}

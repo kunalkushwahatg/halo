@@ -1,2 +1,13 @@
-pilot_run*/
+# working data: trajectories, audits, logs, downloaded rows (kept on the Hub instead)
+data/
+legacy/
 __pycache__/
+*.pyc
+# ephemeral: the adapter a run downloads into
+.adapter/
+targets/vapi/
+_check_harmony.py
+_inspect_rows.py
+_probe_speed.py
+fill_manifest.py
+wg.jar

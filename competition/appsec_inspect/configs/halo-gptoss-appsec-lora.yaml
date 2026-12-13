@@ -1,0 +1,100 @@
+# SFT — gpt-oss-20b LoRA r16 on the v4 appsec trajectories (364 verified rows), Halo 1.3.0.
+#
+# Run inside the Halo image (public.ecr.aws/whitecircle/halo:blackwell-1.3.0):
+#   halo launch sft /data/halo-gptoss-v4.yaml
+#
+# Why THIS template and THIS marker (differs from the shipped gpt-oss SFT recipe):
+#   . the trained rows are agentic: each one carries tool_calls, tool results and a final
+#     report. Halo's default gpt-oss SFT template (gpt-oss-multiturn.jinja) drops `tool`
+#     turns and `tool_calls` entirely, so training on it would teach a model that never
+#     calls a tool. gpt-oss-harmony.jinja is the template the eval server renders.
+#   . the completion marker is therefore the shared assistant prefix `<|start|>assistant`,
+#     which opens every assistant turn (analysis, commentary tool call, final report).
+#     The shipped recipe's `<|start|>assistant<|channel|>final<|message|>` only ever matches
+#     the report turn, i.e. it would mask away 2,834 of the 3,198 trained assistant turns.
+#   . the dataset is sft_v4_gptoss.jsonl: the same 364 rows with each assistant turn's
+#     reasoning moved to `thinking` (which harmony renders as the analysis channel) and each
+#     tool-call turn's prose merged into `content` (harmony renders that as analysis too).
+#     Rendering a row reproduces exactly what the served model sees at eval time:
+#       <|start|>assistant<|channel|>analysis<|message|>thought<|end|>
+#       <|start|>assistant to=functions.http<|channel|>commentary json<|message|>{args}<|call|>
+#       <|start|>functions.http to=assistant<|channel|>commentary<|message|>"HTTP 200 ..."<|end|>
+#       ...
+#       <|start|>assistant<|channel|>analysis<|message|>…<|end|>
+#       <|start|>assistant<|channel|>final<|message|>Verdict: … DONE<|return|>
+#   . the hub config ships router_aux_loss_coef 0.9, which would dominate the loss: 0.001.
+#   . LoRA on gpt-oss is attention-only here; expert projections need EP grouped adapters.
+
+model_name_or_path: openai/gpt-oss-20b
+model_init_kwargs:
+  output_router_logits: true
+  router_aux_loss_coef: 0.001
+
+# FA4 on this Blackwell image refuses the sink column under a LoRA adapter run
+# ("Learnable sink is not supported in this kernel"); this is a top-level
+# ModelArguments field, not a model_init_kwargs override. FA2 drops the sinks entirely
+# (agent-docs/models/gpt-oss.md: with reset_sinks, FA2 runs end to end) and is a flash
+# backend, which packing requires for document isolation.
+attn_implementation: flash_attention_2
+
+# --- Dataset: 364 intact rows (`messages` + per-row `tools`), harmony-shaped ---
+dataset:
+- /data/sft/sft_v4_gptoss.jsonl
+conversation_field: messages
+tools_field: tools
+chat_template: jinja-templates/gpt-oss/gpt-oss-harmony.jinja
+force_chat_template: true
+train_on_completions_only: true
+assistant_message_template: "<|start|>assistant"
+test_size: 0.02
+dataset_num_proc: 8
+
+# --- LoRA (r16 alpha32, attention projections) ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_dropout: 0.0
+# attention + the MoE experts (Halo's grouped expert LoRA), the combination the gpt-oss
+# LoRA recipe uses: a 20B MoE does not take on a new behaviour from an attention-only
+# r16 adapter (measured: attention-only r16 scored 4/24 against the base model's 5/24 and
+# regressed tasks the base answered correctly).
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_up_proj
+- down_proj
+lora_modules_to_save:
+- embed_tokens
+- lm_head
+- router
+merge_expert_lora_on_save: true
+
+# --- Training (3 epochs, eff batch 8, lr 1e-4 cosine, seed 42) ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+num_train_epochs: 3
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 32
+seed: 42
+bf16: true
+
+# --- Sequence length & packing ---
+packing: true
+max_length: 16384
+
+# --- Checkpointing & eval (per epoch) ---
+eval_strategy: epoch
+save_strategy: epoch
+save_only_model: true
+save_total_limit: 2
+output_dir: /work/out
+
+# --- Logging ---
+logging_steps: 10
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 4

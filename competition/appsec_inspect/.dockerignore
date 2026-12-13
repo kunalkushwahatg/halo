@@ -1,2 +1,4 @@
 *
 !Dockerfile*
+!targets
+!targets/env_check.sh

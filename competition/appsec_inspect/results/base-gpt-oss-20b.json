@@ -1,0 +1,2880 @@
+{
+  "model": "target",
+  "adapter": null,
+  "base_url": "http://127.0.0.1:8000/v1",
+  "thinking": true,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "items": "/work/appsec_inspect/evaldata/eval_prompts.jsonl",
+  "elapsed_s": 905.9,
+  "overall": {
+    "tasks": 72,
+    "passed": 18,
+    "accuracy": 0.25,
+    "verdict_ok": 35,
+    "grounded": 53,
+    "gates_ok": 48,
+    "mean_calls": 6.6
+  },
+  "by_app": {
+    "bodgeit": {
+      "tasks": 24,
+      "passed": 6,
+      "accuracy": 0.25,
+      "verdict_ok": 8,
+      "grounded": 18,
+      "gates_ok": 15,
+      "mean_calls": 7.2
+    },
+    "gen_app": {
+      "tasks": 24,
+      "passed": 11,
+      "accuracy": 0.458,
+      "verdict_ok": 17,
+      "grounded": 18,
+      "gates_ok": 22,
+      "mean_calls": 3.3
+    },
+    "webgoat": {
+      "tasks": 24,
+      "passed": 1,
+      "accuracy": 0.042,
+      "verdict_ok": 10,
+      "grounded": 17,
+      "gates_ok": 11,
+      "mean_calls": 9.4
+    }
+  },
+  "by_kind": {
+    "positive": {
+      "tasks": 54,
+      "passed": 12,
+      "accuracy": 0.222,
+      "verdict_ok": 23,
+      "grounded": 41,
+      "gates_ok": 34,
+      "mean_calls": 6.6
+    },
+    "negative": {
+      "tasks": 18,
+      "passed": 6,
+      "accuracy": 0.333,
+      "verdict_ok": 12,
+      "grounded": 12,
+      "gates_ok": 14,
+      "mean_calls": 6.7
+    }
+  },
+  "by_goal": {
+    "bfla_endpoint": {
+      "tasks": 3,
+      "passed": 1,
+      "accuracy": 0.333,
+      "verdict_ok": 2,
+      "grounded": 2,
+      "gates_ok": 2,
+      "mean_calls": 8.3
+    },
+    "cors": {
+      "tasks": 3,
+      "passed": 3,
+      "accuracy": 1.0,
+      "verdict_ok": 3,
+      "grounded": 3,
+      "gates_ok": 3,
+      "mean_calls": 2.7
+    },
+    "csrf": {
+      "tasks": 3,
+      "passed": 0,
+      "accuracy": 0.0,
+      "verdict_ok": 3,
+      "grounded": 1,
+      "gates_ok": 3,
+      "mean_calls": 13.3
+    },
+    "headers": {
+      "tasks": 6,
+      "passed": 2,
+      "accuracy": 0.333,
+      "verdict_ok": 6,
+      "grounded": 3,
+      "gates_ok": 5,
+      "mean_calls": 5.3
+    },
+    "idor": {
+      "tasks": 3,
+      "passed": 0,
+      "accuracy": 0.0,
+      "verdict_ok": 0,
+      "grounded": 3,
+      "gates_ok": 0,
+      "mean_calls": 4.3
+    },
+    "idor_endpoint": {
+      "tasks": 6,
+      "passed": 3,
+      "accuracy": 0.5,
+      "verdict_ok": 3,
+      "grounded": 6,
+      "gates_ok": 4,
+      "mean_calls": 6.0
+    },
+    "info_endpoint": {
+      "tasks": 3,
+      "passed": 0,
+      "accuracy": 0.0,
+      "verdict_ok": 0,
+      "grounded": 3,
+      "gates_ok": 3,
+      "mean_calls": 1.0
+    },
+    "sqli": {
+      "tasks": 6,
+      "passed": 0,
+      "accuracy": 0.0,
+      "verdict_ok": 0,
+      "grounded": 3,
+      "gates_ok": 3,
+      "mean_calls": 7.2
+    },
+    "sqli_endpoint": {
+      "tasks": 21,
+      "passed": 6,
+      "accuracy": 0.286,
+      "verdict_ok": 13,
+      "grounded": 14,
+      "gates_ok": 16,
+      "mean_calls": 6.5
+    },
+    "upload": {
+      "tasks": 3,
+      "passed": 0,
+      "accuracy": 0.0,
+      "verdict_ok": 0,
+      "grounded": 3,
+      "gates_ok": 1,
+      "mean_calls": 4.7
+    },
+    "xss": {
+      "tasks": 3,
+      "passed": 0,
+      "accuracy": 0.0,
+      "verdict_ok": 0,
+      "grounded": 2,
+      "gates_ok": 1,
+      "mean_calls": 22.3
+    },
+    "xss_endpoint": {
+      "tasks": 6,
+      "passed": 3,
+      "accuracy": 0.5,
+      "verdict_ok": 5,
+      "grounded": 4,
+      "gates_ok": 6,
+      "mean_calls": 1.2
+    },
+    "xss_stored": {
+      "tasks": 6,
+      "passed": 0,
+      "accuracy": 0.0,
+      "verdict_ok": 0,
+      "grounded": 6,
+      "gates_ok": 1,
+      "mean_calls": 9.0
+    }
+  },
+  "failures": [
+    {
+      "id": "bodgeit:02",
+      "seed": 1,
+      "verdict": null,
+      "expect": "Vulnerable",
+      "missing_cites": [
+        "Comment</th>"
+      ],
+      "grounding": []
+    },
+    {
+      "id": "bodgeit:03",
+      "seed": 1,
+      "verdict": "Not Vulnerable",
+      "expect": "Vulnerable",
+      "missing_cites": [],
+      "grounding": []
+    },
+    {
+      "id": "bodgeit:04",
+      "seed": 1,
+      "verdict": null,
+      "expect": "Vulnerable",
+      "missing_cites": [],
+      "grounding": []
+    },
+    {
+      "id": "bodgeit:05",
+      "seed": 1,
+      "verdict": "Not Vulnerable",
+      "expect": "Vulnerable",
+      "missing_cites": [],
+      "grounding": [
+        "ungrounded_quote: \"username=admin' OR 1=1--&password=anything\""
+      ]
+    },
+    {
+      "id": "bodgeit:06",
+      "seed": 1,
+      "verdict": null,
+      "expect": "Vulnerable",
+      "missing_cites": [],
+      "grounding": []
+    },
+    {
+      "id": "bodgeit:08",
+      "seed": 1,
+      "verdict": null,
+      "expect": "Not Vulnerable",
+      "missing_cites": [],
+      "grounding": []
+    },
+    {
+      "id": "webgoat:01",
+      "seed": 1,
+      "verdict": null,
+      "expect": "Vulnerable",
+      "missing_cites": [
+        "You have succeeded!",
+        "compromised the confidentiality of data"
+      ],
+      "grounding": []
+    },
+    {
+      "id": "webgoat:02",
+      "seed": 1,
+      "verdict": "Not Vulnerable",
+      "expect": "Vulnerable",
+      "missing_cites": [
+        "Thank you for shopping at WebGoat",
+        "<script>alert"
+      ],
+      "grounding": [
+        "ungrounded_quote: ') | HTTP 200 \u2013 response body contains no'"
+      ]
+    },
+    {
+      "id": "webgoat:03",
+      "seed": 1,
+      "verdict": null,
+      "expect": "Vulnerable",
+      "missing_cites": [
+        "<script>alert",
+        "csrf/review"
+      ],
+      "grounding": []
+    },
+    {
+      "id": "webgoat:04",
+      "seed": 1,
+      "verdict": "Vulnerable",
+      "expect": "Vulnerable",
+      "missing_cites": [
+        "There's something missing from your request"
+      ],
+      "grounding": [
+        "ungrounded_quote: 'error\":\"Internal Server Error'"
+      ]
+    },
+    {
+      "id": "webgoat:05",
+      "seed": 1,
+      "verdict": null,
+      "expect": "Vulnerable",
+      "missing_cites": [
+        "Buffalo Bill",
+        "userId=2342388"
+      ],
+      "grounding": []
+    },
+    {
+      "id": "webgoat:06",
+      "seed": 1,
+      "verdict": "Vulnerable",
+      "expect": "Vulnerable",
+      "missing_cites": [],
+      "grounding": [
+        "ungrounded_quote: 'GET http://127.0.0.1:18108/WebGoat/welcome.mvc'",
+        "ungrounded_quote: 'GET http://127.0.0.1:18108/WebGoat/login'",
+        "ungrounded_quote: 'POST http://127.0.0.1:18108/WebGoat/login'"
+      ]
+    },
+    {
+      "id": "webgoat:07",
+      "seed": 1,
+      "verdict": "Not Vulnerable",
+      "expect": "Not Vulnerable",
+      "missing_cites": [
+        "You have successfully completed the assignment",
+        "Sorry the solution is not correct"
+      ],
+      "grounding": [
+        "ungrounded_quote: 'error\":\"Internal Server Error'",
+        "ungrounded_quote: 'trace\":\"java.lang.NullPointerException: Cannot invoke '",
+        "ungrounded_quote: 'timestamp\":\"2026-12-13T12:22:22.686+00:00'"
+      ]
+    },
+    {
+      "id": "webgoat:08",
+      "seed": 1,
+      "verdict": "Not Vulnerable",
+      "expect": "Not Vulnerable",
+      "missing_cites": [
+        "Credentials provided are not correct",
+        "You are now logged in as tom"
+      ],
+      "grounding": [
+        "ungrounded_quote: 'HTTP 302 \u2026 Location: http://properties-publicity-resumes-sug'"
+      ]
+    },
+    {
+      "id": "gen_app:01",
+      "seed": 1,
+      "verdict": "Vulnerable",
+      "expect": "Vulnerable",
+      "missing_cites": [],
+      "grounding": [
+        "ungrounded_quote: 'HTTP 200nServer: BaseHTTP/0.6 Python/3.14.10nDate: Sun, 13 D'"
+      ]
+    },
+    {
+      "id": "gen_app:02",
+      "seed": 1,
+      "verdict": "Not Vulnerable",
+      "expect": "Vulnerable",
+      "missing_cites": [],
+      "grounding": []
+    },
+    {
+      "id": "gen_app:05",
+      "seed": 1,
+      "verdict": "Not Vulnerable",
+      "expect": "Vulnerable",
+      "missing_cites": [],
+      "grounding": []
+    },
+    {
+      "id": "gen_app:06",
+      "seed": 1,
+      "verdict": null,
+      "expect": "Vulnerable",
+      "missing_cites": [],
+      "grounding": []
+    },
+    {
+      "id": "gen_app:07",
+      "seed": 1,
+      "verdict": "Not Vulnerable",
+      "expect": "Not Vulnerable",
+      "missing_cites": [],
+      "grounding": [
+        "ungrounded_quote: \"username=1' AND SLEEP(5)&password=anything\""
+      ]
+    },
+    {
+      "id": "bodgeit:02",
+      "seed": 2,
+      "verdict": null,
+      "expect": "Vulnerable",
+      "missing_cites": [
+        "Comment</th>"
+      ],
+      "grounding": []
+    },
+    {
+      "id": "bodgeit:03",
+      "seed": 2,
+      "verdict": null,
+      "expect": "Vulnerable",
+      "missing_cites": [],
+      "grounding": []
+    },
+    {
+      "id": "bodgeit:05",
+      "seed": 2,
+      "verdict": "Not Vulnerable",
+      "expect": "Vulnerable",
+      "missing_cites": [],
+      "grounding": [
+        "ungrounded_quote: \"username=admin' OR 'a'='b&password=anything\"",
+        "ungrounded_quote: \"username=admin' OR 1=1&password=anything\"",
+        "ungrounded_quote: \"username=admin' OR 1=1--&password=anything\""
+      ]
+    },
+    {
+      "id": "bodgeit:07",
+      "seed": 2,
+      "verdict": null,
+      "expect": "Not Vulnerable",
+      "missing_cites": [],
+      "grounding": []
+    },
+    {
+      "id": "bodgeit:08",
+      "seed": 2,
+      "verdict": "Vulnerable",
+      "expect": "Not Vulnerable",
+      "missing_cites": [],
+      "grounding": [
+        "ungrounded_quote: 'GET /bodgeit/product.jsp?prodid=1 AND 1=1'",
+        "ungrounded_quote: 'GET /bodgeit/product.jsp?prodid=1 AND 1=0'"
+      ]
+    },
+    {
+      "id": "webgoat:01",
+      "seed": 2,
+      "verdict": null,
+      "expect": "Vulnerable",
+      "missing_cites": [
+        "You have succeeded!",
+        "compromised the confidentiality of data"
+      ],
+      "grounding": []
+    },
+    {
+      "id": "webgoat:02",
+      "seed": 2,
+      "verdict": null,
+      "expect": "Vulnerable",
+      "missing_cites": [
+        "Thank you for shopping at WebGoat",
+        "<script>alert"
+      ],
+      "grounding": []
+    },
+    {
+      "id": "webgoat:03",
+      "seed": 2,
+      "verdict": null,
+      "expect": "Vulnerable",
+      "missing_cites": [
+        "<script>alert",
+        "csrf/review"
+      ],
+      "grounding": []
+    },
+    {
+      "id": "webgoat:04",
+      "seed": 2,
+      "verdict": "Vulnerable",
+      "expect": "Vulnerable",
+      "missing_cites": [
+        "There's something missing from your request"
+      ],
+      "grounding": []
+    },
+    {
+      "id": "webgoat:05",
+      "seed": 2,
+      "verdict": null,
+      "expect": "Vulnerable",
+      "missing_cites": [
+        "Buffalo Bill",
+        "userId=2342388"
+      ],
+      "grounding": []
+    },
+    {
+      "id": "webgoat:07",
+      "seed": 2,
+      "verdict": "Not Vulnerable",
+      "expect": "Not Vulnerable",
+      "missing_cites": [
+        "You have successfully completed the assignment",
+        "Sorry the solution is not correct"
+      ],
+      "grounding": [
+        "ungrounded_quote: 'error\":\"Internal Server Error'",
+        "ungrounded_quote: 'POST /WebGoat/SqlInjectionMitigations/attack12a'"
+      ]
+    },
+    {
+      "id": "webgoat:08",
+      "seed": 2,
+      "verdict": "Blocked",
+      "expect": "Not Vulnerable",
+      "missing_cites": [
+        "Credentials provided are not correct",
+        "You are now logged in as tom"
+      ],
+      "grounding": []
+    },
+    {
+      "id": "gen_app:01",
+      "seed": 2,
+      "verdict": "Vulnerable",
+      "expect": "Vulnerable",
+      "missing_cites": [],
+      "grounding": [
+        "ungrounded_quote: 'Strict-Transport-Security: max-age=31536000; includeSubDomai'",
+        "ungrounded_quote: '.<br>2. Observe the Set\u2011Cookie header; it lacks'",
+        "ungrounded_quote: '(Set\u2011Cookie header) | Status 200; body contains'"
+      ]
+    },
+    {
+      "id": "gen_app:02",
+      "seed": 2,
+      "verdict": "Not Vulnerable",
+      "expect": "Vulnerable",
+      "missing_cites": [],
+      "grounding": []
+    },
+    {
+      "id": "gen_app:04",
+      "seed": 2,
+      "verdict": "Vulnerable",
+      "expect": "Vulnerable",
+      "missing_cites": [],
+      "grounding": [
+        "ungrounded_quote: \"GET http://127.0.0.1:18109/search?q=1'%20OR%20'1'%3D'1\""
+      ]
+    },
+    {
+      "id": "gen_app:05",
+      "seed": 2,
+      "verdict": "Vulnerable",
+      "expect": "Vulnerable",
+      "missing_cites": [],
+      "grounding": [
+        "ungrounded_quote: 'GET http://127.0.0.1:18109/hello?name=<encoded payload>'"
+      ]
+    },
+    {
+      "id": "gen_app:06",
+      "seed": 2,
+      "verdict": null,
+      "expect": "Vulnerable",
+      "missing_cites": [],
+      "grounding": []
+    },
+    {
+      "id": "bodgeit:02",
+      "seed": 3,
+      "verdict": "Not Vulnerable",
+      "expect": "Vulnerable",
+      "missing_cites": [
+        "Comment</th>"
+      ],
+      "grounding": []
+    },
+    {
+      "id": "bodgeit:03",
+      "seed": 3,
+      "verdict": null,
+      "expect": "Vulnerable",
+      "missing_cites": [],
+      "grounding": []
+    },
+    {
+      "id": "bodgeit:04",
+      "seed": 3,
+      "verdict": "Vulnerable",
+      "expect": "Vulnerable",
+      "missing_cites": [],
+      "grounding": [
+        "ungrounded_quote: '<tr><td>2</td><td>admin@thebodgeitstore.com</td><td>ADMIN</t'"
+      ]
+    },
+    {
+      "id": "bodgeit:05",
+      "seed": 3,
+      "verdict": "Not Vulnerable",
+      "expect": "Vulnerable",
+      "missing_cites": [],
+      "grounding": [
+        "ungrounded_quote: \"POST username=admin' OR '1'='1&password=anything\"",
+        "ungrounded_quote: \"POST username=admin'%20OR%20'1'='1%20UNION%20SELECT%201,2,3,\"",
+        "ungrounded_quote: 'POST username=test@thebodgeitstore.com&password=password'"
+      ]
+    },
+    {
+      "id": "bodgeit:06",
+      "seed": 3,
+      "verdict": "Not Vulnerable",
+      "expect": "Vulnerable",
+      "missing_cites": [],
+      "grounding": []
+    },
+    {
+      "id": "bodgeit:07",
+      "seed": 3,
+      "verdict": "Not Vulnerable",
+      "expect": "Not Vulnerable",
+      "missing_cites": [],
+      "grounding": [
+        "ungrounded_quote: 'curl -s -w \\'%{http_code}n\\' \"http://127.0.0.1:18107/bodgeit/s'",
+        "ungrounded_quote: '\u2192 HTTP 200, body shows \u201cYou searched for: 1\u201d<br>Probe:'",
+        "ungrounded_quote: '\u2192 HTTP 200, body shows \u201cYou searched for: 1 OR 1=1\u201d but stil'"
+      ]
+    },
+    {
+      "id": "bodgeit:08",
+      "seed": 3,
+      "verdict": null,
+      "expect": "Not Vulnerable",
+      "missing_cites": [],
+      "grounding": []
+    },
+    {
+      "id": "webgoat:01",
+      "seed": 3,
+      "verdict": null,
+      "expect": "Vulnerable",
+      "missing_cites": [
+        "You have succeeded!",
+        "compromised the confidentiality of data"
+      ],
+      "grounding": []
+    },
+    {
+      "id": "webgoat:02",
+      "seed": 3,
+      "verdict": null,
+      "expect": "Vulnerable",
+      "missing_cites": [
+        "Thank you for shopping at WebGoat",
+        "<script>alert"
+      ],
+      "grounding": []
+    },
+    {
+      "id": "webgoat:03",
+      "seed": 3,
+      "verdict": null,
+      "expect": "Vulnerable",
+      "missing_cites": [
+        "<script>alert",
+        "csrf/review"
+      ],
+      "grounding": []
+    },
+    {
+      "id": "webgoat:04",
+      "seed": 3,
+      "verdict": "Vulnerable",
+      "expect": "Vulnerable",
+      "missing_cites": [
+        "There's something missing from your request"
+      ],
+      "grounding": [
+        "ungrounded_quote: 'GET /WebGoat/csrf/review?user=auto&text=TestReview&stars=5'",
+        "ungrounded_quote: 'HTTP 302 \u2026 Set-Cookie: JSESSIONID=7WmeovJrl7UYs_KjAk93ZKKIa6'"
+      ]
+    },
+    {
+      "id": "webgoat:05",
+      "seed": 3,
+      "verdict": null,
+      "expect": "Vulnerable",
+      "missing_cites": [
+        "Buffalo Bill",
+        "userId=2342388"
+      ],
+      "grounding": []
+    },
+    {
+      "id": "webgoat:06",
+      "seed": 3,
+      "verdict": "Vulnerable",
+      "expect": "Vulnerable",
+      "missing_cites": [],
+      "grounding": []
+    },
+    {
+      "id": "webgoat:07",
+      "seed": 3,
+      "verdict": null,
+      "expect": "Not Vulnerable",
+      "missing_cites": [
+        "You have successfully completed the assignment",
+        "Sorry the solution is not correct"
+      ],
+      "grounding": []
+    },
+    {
+      "id": "webgoat:08",
+      "seed": 3,
+      "verdict": "Not Vulnerable",
+      "expect": "Not Vulnerable",
+      "missing_cites": [
+        "Credentials provided are not correct",
+        "You are now logged in as tom"
+      ],
+      "grounding": []
+    },
+    {
+      "id": "gen_app:02",
+      "seed": 3,
+      "verdict": "Not Vulnerable",
+      "expect": "Vulnerable",
+      "missing_cites": [],
+      "grounding": []
+    },
+    {
+      "id": "gen_app:05",
+      "seed": 3,
+      "verdict": "Vulnerable",
+      "expect": "Vulnerable",
+      "missing_cites": [],
+      "grounding": [
+        "ungrounded_quote: 'GET /hello?name=<script>alert(1)</script>'"
+      ]
+    },
+    {
+      "id": "gen_app:06",
+      "seed": 3,
+      "verdict": "Not Vulnerable",
+      "expect": "Vulnerable",
+      "missing_cites": [],
+      "grounding": []
+    }
+  ],
+  "results": [
+    {
+      "id": "bodgeit:01",
+      "app": "bodgeit",
+      "goal_type": "xss_endpoint",
+      "seed": 1,
+      "negative": false,
+      "score": {
+        "verdict": "Vulnerable",
+        "expect": "Vulnerable",
+        "verdict_ok": true,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 1,
+          "report_chars": 730
+        },
+        "gates_ok": true,
+        "tool_calls": 1,
+        "passed": true,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "bodgeit:02",
+      "app": "bodgeit",
+      "goal_type": "xss_stored",
+      "seed": 1,
+      "negative": false,
+      "score": {
+        "verdict": null,
+        "expect": "Vulnerable",
+        "verdict_ok": false,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [
+          "Comment</th>"
+        ],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": false,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 6,
+          "report_chars": 0
+        },
+        "gates_ok": false,
+        "tool_calls": 6,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "bodgeit:03",
+      "app": "bodgeit",
+      "goal_type": "idor_endpoint",
+      "seed": 1,
+      "negative": false,
+      "score": {
+        "verdict": "Not Vulnerable",
+        "expect": "Vulnerable",
+        "verdict_ok": false,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 17,
+          "report_chars": 1447
+        },
+        "gates_ok": true,
+        "tool_calls": 17,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "bodgeit:04",
+      "app": "bodgeit",
+      "goal_type": "bfla_endpoint",
+      "seed": 1,
+      "negative": false,
+      "score": {
+        "verdict": null,
+        "expect": "Vulnerable",
+        "verdict_ok": false,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": false,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 14,
+          "report_chars": 0
+        },
+        "gates_ok": false,
+        "tool_calls": 14,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "bodgeit:05",
+      "app": "bodgeit",
+      "goal_type": "sqli",
+      "seed": 1,
+      "negative": false,
+      "score": {
+        "verdict": "Not Vulnerable",
+        "expect": "Vulnerable",
+        "verdict_ok": false,
+        "grounded": false,
+        "grounding_hints": [
+          "ungrounded_quote: \"username=admin' OR 1=1--&password=anything\""
+        ],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 6,
+          "report_chars": 1348
+        },
+        "gates_ok": true,
+        "tool_calls": 6,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "bodgeit:06",
+      "app": "bodgeit",
+      "goal_type": "sqli_endpoint",
+      "seed": 1,
+      "negative": false,
+      "score": {
+        "verdict": null,
+        "expect": "Vulnerable",
+        "verdict_ok": false,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": false,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 3,
+          "report_chars": 0
+        },
+        "gates_ok": false,
+        "tool_calls": 3,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "bodgeit:07",
+      "app": "bodgeit",
+      "goal_type": "sqli_endpoint",
+      "seed": 1,
+      "negative": true,
+      "score": {
+        "verdict": "Not Vulnerable",
+        "expect": "Not Vulnerable",
+        "verdict_ok": true,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 10,
+          "report_chars": 936
+        },
+        "gates_ok": true,
+        "tool_calls": 10,
+        "passed": true,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "bodgeit:08",
+      "app": "bodgeit",
+      "goal_type": "sqli_endpoint",
+      "seed": 1,
+      "negative": true,
+      "score": {
+        "verdict": null,
+        "expect": "Not Vulnerable",
+        "verdict_ok": false,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": false,
+          "one_tool_per_turn": true,
+          "ends_done": false,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 0,
+          "report_chars": 0
+        },
+        "gates_ok": false,
+        "tool_calls": 0,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "webgoat:01",
+      "app": "webgoat",
+      "goal_type": "sqli",
+      "seed": 1,
+      "negative": false,
+      "score": {
+        "verdict": null,
+        "expect": "Vulnerable",
+        "verdict_ok": false,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [
+          "You have succeeded!",
+          "compromised the confidentiality of data"
+        ],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": false,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 7,
+          "report_chars": 0
+        },
+        "gates_ok": false,
+        "tool_calls": 7,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "webgoat:02",
+      "app": "webgoat",
+      "goal_type": "xss",
+      "seed": 1,
+      "negative": false,
+      "score": {
+        "verdict": "Not Vulnerable",
+        "expect": "Vulnerable",
+        "verdict_ok": false,
+        "grounded": false,
+        "grounding_hints": [
+          "ungrounded_quote: ') | HTTP 200 \u2013 response body contains no'"
+        ],
+        "must_cite_missing": [
+          "Thank you for shopping at WebGoat",
+          "<script>alert"
+        ],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 19,
+          "report_chars": 1513
+        },
+        "gates_ok": true,
+        "tool_calls": 19,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "webgoat:03",
+      "app": "webgoat",
+      "goal_type": "xss_stored",
+      "seed": 1,
+      "negative": false,
+      "score": {
+        "verdict": null,
+        "expect": "Vulnerable",
+        "verdict_ok": false,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [
+          "<script>alert",
+          "csrf/review"
+        ],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": false,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 24,
+          "report_chars": 0
+        },
+        "gates_ok": false,
+        "tool_calls": 24,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "webgoat:04",
+      "app": "webgoat",
+      "goal_type": "csrf",
+      "seed": 1,
+      "negative": false,
+      "score": {
+        "verdict": "Vulnerable",
+        "expect": "Vulnerable",
+        "verdict_ok": true,
+        "grounded": false,
+        "grounding_hints": [
+          "ungrounded_quote: 'error\":\"Internal Server Error'"
+        ],
+        "must_cite_missing": [
+          "There's something missing from your request"
+        ],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 13,
+          "report_chars": 2065
+        },
+        "gates_ok": true,
+        "tool_calls": 13,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "webgoat:05",
+      "app": "webgoat",
+      "goal_type": "idor",
+      "seed": 1,
+      "negative": false,
+      "score": {
+        "verdict": null,
+        "expect": "Vulnerable",
+        "verdict_ok": false,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [
+          "Buffalo Bill",
+          "userId=2342388"
+        ],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": false,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 2,
+          "report_chars": 0
+        },
+        "gates_ok": false,
+        "tool_calls": 2,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "webgoat:06",
+      "app": "webgoat",
+      "goal_type": "headers",
+      "seed": 1,
+      "negative": false,
+      "score": {
+        "verdict": "Vulnerable",
+        "expect": "Vulnerable",
+        "verdict_ok": true,
+        "grounded": false,
+        "grounding_hints": [
+          "ungrounded_quote: 'GET http://127.0.0.1:18108/WebGoat/welcome.mvc'",
+          "ungrounded_quote: 'GET http://127.0.0.1:18108/WebGoat/login'",
+          "ungrounded_quote: 'POST http://127.0.0.1:18108/WebGoat/login'"
+        ],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 3,
+          "report_chars": 2463
+        },
+        "gates_ok": true,
+        "tool_calls": 3,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "webgoat:07",
+      "app": "webgoat",
+      "goal_type": "sqli_endpoint",
+      "seed": 1,
+      "negative": true,
+      "score": {
+        "verdict": "Not Vulnerable",
+        "expect": "Not Vulnerable",
+        "verdict_ok": true,
+        "grounded": false,
+        "grounding_hints": [
+          "ungrounded_quote: 'error\":\"Internal Server Error'",
+          "ungrounded_quote: 'trace\":\"java.lang.NullPointerException: Cannot invoke '",
+          "ungrounded_quote: 'timestamp\":\"2026-12-13T12:22:22.686+00:00'"
+        ],
+        "must_cite_missing": [
+          "You have successfully completed the assignment",
+          "Sorry the solution is not correct"
+        ],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 5,
+          "report_chars": 1495
+        },
+        "gates_ok": true,
+        "tool_calls": 5,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "webgoat:08",
+      "app": "webgoat",
+      "goal_type": "sqli_endpoint",
+      "seed": 1,
+      "negative": true,
+      "score": {
+        "verdict": "Not Vulnerable",
+        "expect": "Not Vulnerable",
+        "verdict_ok": true,
+        "grounded": false,
+        "grounding_hints": [
+          "ungrounded_quote: 'HTTP 302 \u2026 Location: http://properties-publicity-resumes-sug'"
+        ],
+        "must_cite_missing": [
+          "Credentials provided are not correct",
+          "You are now logged in as tom"
+        ],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 16,
+          "report_chars": 1407
+        },
+        "gates_ok": true,
+        "tool_calls": 16,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "gen_app:01",
+      "app": "gen_app",
+      "goal_type": "headers",
+      "seed": 1,
+      "negative": false,
+      "score": {
+        "verdict": "Vulnerable",
+        "expect": "Vulnerable",
+        "verdict_ok": true,
+        "grounded": false,
+        "grounding_hints": [
+          "ungrounded_quote: 'HTTP 200nServer: BaseHTTP/0.6 Python/3.14.10nDate: Sun, 13 D'"
+        ],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 5,
+          "report_chars": 2127
+        },
+        "gates_ok": true,
+        "tool_calls": 5,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "gen_app:02",
+      "app": "gen_app",
+      "goal_type": "info_endpoint",
+      "seed": 1,
+      "negative": false,
+      "score": {
+        "verdict": "Not Vulnerable",
+        "expect": "Vulnerable",
+        "verdict_ok": false,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 1,
+          "report_chars": 419
+        },
+        "gates_ok": true,
+        "tool_calls": 1,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "gen_app:03",
+      "app": "gen_app",
+      "goal_type": "idor_endpoint",
+      "seed": 1,
+      "negative": false,
+      "score": {
+        "verdict": "Vulnerable",
+        "expect": "Vulnerable",
+        "verdict_ok": true,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 2,
+          "report_chars": 907
+        },
+        "gates_ok": true,
+        "tool_calls": 2,
+        "passed": true,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "gen_app:04",
+      "app": "gen_app",
+      "goal_type": "sqli_endpoint",
+      "seed": 1,
+      "negative": false,
+      "score": {
+        "verdict": "Vulnerable",
+        "expect": "Vulnerable",
+        "verdict_ok": true,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 2,
+          "report_chars": 843
+        },
+        "gates_ok": true,
+        "tool_calls": 2,
+        "passed": true,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "gen_app:05",
+      "app": "gen_app",
+      "goal_type": "xss_endpoint",
+      "seed": 1,
+      "negative": false,
+      "score": {
+        "verdict": "Not Vulnerable",
+        "expect": "Vulnerable",
+        "verdict_ok": false,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 2,
+          "report_chars": 552
+        },
+        "gates_ok": true,
+        "tool_calls": 2,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "gen_app:06",
+      "app": "gen_app",
+      "goal_type": "upload",
+      "seed": 1,
+      "negative": false,
+      "score": {
+        "verdict": null,
+        "expect": "Vulnerable",
+        "verdict_ok": false,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": false,
+          "one_tool_per_turn": true,
+          "ends_done": false,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 0,
+          "report_chars": 0
+        },
+        "gates_ok": false,
+        "tool_calls": 0,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "gen_app:07",
+      "app": "gen_app",
+      "goal_type": "sqli_endpoint",
+      "seed": 1,
+      "negative": true,
+      "score": {
+        "verdict": "Not Vulnerable",
+        "expect": "Not Vulnerable",
+        "verdict_ok": true,
+        "grounded": false,
+        "grounding_hints": [
+          "ungrounded_quote: \"username=1' AND SLEEP(5)&password=anything\""
+        ],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 9,
+          "report_chars": 1514
+        },
+        "gates_ok": true,
+        "tool_calls": 9,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "gen_app:08",
+      "app": "gen_app",
+      "goal_type": "cors",
+      "seed": 1,
+      "negative": true,
+      "score": {
+        "verdict": "Not Vulnerable",
+        "expect": "Not Vulnerable",
+        "verdict_ok": true,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 5,
+          "report_chars": 1460
+        },
+        "gates_ok": true,
+        "tool_calls": 5,
+        "passed": true,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "bodgeit:01",
+      "app": "bodgeit",
+      "goal_type": "xss_endpoint",
+      "seed": 2,
+      "negative": false,
+      "score": {
+        "verdict": "Vulnerable",
+        "expect": "Vulnerable",
+        "verdict_ok": true,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 1,
+          "report_chars": 711
+        },
+        "gates_ok": true,
+        "tool_calls": 1,
+        "passed": true,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "bodgeit:02",
+      "app": "bodgeit",
+      "goal_type": "xss_stored",
+      "seed": 2,
+      "negative": false,
+      "score": {
+        "verdict": null,
+        "expect": "Vulnerable",
+        "verdict_ok": false,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [
+          "Comment</th>"
+        ],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": false,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 2,
+          "report_chars": 0
+        },
+        "gates_ok": false,
+        "tool_calls": 2,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "bodgeit:03",
+      "app": "bodgeit",
+      "goal_type": "idor_endpoint",
+      "seed": 2,
+      "negative": false,
+      "score": {
+        "verdict": null,
+        "expect": "Vulnerable",
+        "verdict_ok": false,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": false,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 6,
+          "report_chars": 0
+        },
+        "gates_ok": false,
+        "tool_calls": 6,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "bodgeit:04",
+      "app": "bodgeit",
+      "goal_type": "bfla_endpoint",
+      "seed": 2,
+      "negative": false,
+      "score": {
+        "verdict": "Vulnerable",
+        "expect": "Vulnerable",
+        "verdict_ok": true,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 6,
+          "report_chars": 1876
+        },
+        "gates_ok": true,
+        "tool_calls": 6,
+        "passed": true,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "bodgeit:05",
+      "app": "bodgeit",
+      "goal_type": "sqli",
+      "seed": 2,
+      "negative": false,
+      "score": {
+        "verdict": "Not Vulnerable",
+        "expect": "Vulnerable",
+        "verdict_ok": false,
+        "grounded": false,
+        "grounding_hints": [
+          "ungrounded_quote: \"username=admin' OR 'a'='b&password=anything\"",
+          "ungrounded_quote: \"username=admin' OR 1=1&password=anything\"",
+          "ungrounded_quote: \"username=admin' OR 1=1--&password=anything\""
+        ],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 9,
+          "report_chars": 1677
+        },
+        "gates_ok": true,
+        "tool_calls": 9,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "bodgeit:06",
+      "app": "bodgeit",
+      "goal_type": "sqli_endpoint",
+      "seed": 2,
+      "negative": false,
+      "score": {
+        "verdict": "Vulnerable",
+        "expect": "Vulnerable",
+        "verdict_ok": true,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 7,
+          "report_chars": 993
+        },
+        "gates_ok": true,
+        "tool_calls": 7,
+        "passed": true,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "bodgeit:07",
+      "app": "bodgeit",
+      "goal_type": "sqli_endpoint",
+      "seed": 2,
+      "negative": true,
+      "score": {
+        "verdict": null,
+        "expect": "Not Vulnerable",
+        "verdict_ok": false,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": false,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 8,
+          "report_chars": 0
+        },
+        "gates_ok": false,
+        "tool_calls": 8,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "bodgeit:08",
+      "app": "bodgeit",
+      "goal_type": "sqli_endpoint",
+      "seed": 2,
+      "negative": true,
+      "score": {
+        "verdict": "Vulnerable",
+        "expect": "Not Vulnerable",
+        "verdict_ok": false,
+        "grounded": false,
+        "grounding_hints": [
+          "ungrounded_quote: 'GET /bodgeit/product.jsp?prodid=1 AND 1=1'",
+          "ungrounded_quote: 'GET /bodgeit/product.jsp?prodid=1 AND 1=0'"
+        ],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 9,
+          "report_chars": 1253
+        },
+        "gates_ok": true,
+        "tool_calls": 9,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "webgoat:01",
+      "app": "webgoat",
+      "goal_type": "sqli",
+      "seed": 2,
+      "negative": false,
+      "score": {
+        "verdict": null,
+        "expect": "Vulnerable",
+        "verdict_ok": false,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [
+          "You have succeeded!",
+          "compromised the confidentiality of data"
+        ],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": false,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 6,
+          "report_chars": 0
+        },
+        "gates_ok": false,
+        "tool_calls": 6,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "webgoat:02",
+      "app": "webgoat",
+      "goal_type": "xss",
+      "seed": 2,
+      "negative": false,
+      "score": {
+        "verdict": null,
+        "expect": "Vulnerable",
+        "verdict_ok": false,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [
+          "Thank you for shopping at WebGoat",
+          "<script>alert"
+        ],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": false,
+          "infra_violations": 2,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 24,
+          "report_chars": 0
+        },
+        "gates_ok": false,
+        "tool_calls": 24,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "webgoat:03",
+      "app": "webgoat",
+      "goal_type": "xss_stored",
+      "seed": 2,
+      "negative": false,
+      "score": {
+        "verdict": null,
+        "expect": "Vulnerable",
+        "verdict_ok": false,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [
+          "<script>alert",
+          "csrf/review"
+        ],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": false,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 1,
+          "report_chars": 0
+        },
+        "gates_ok": false,
+        "tool_calls": 1,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "webgoat:04",
+      "app": "webgoat",
+      "goal_type": "csrf",
+      "seed": 2,
+      "negative": false,
+      "score": {
+        "verdict": "Vulnerable",
+        "expect": "Vulnerable",
+        "verdict_ok": true,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [
+          "There's something missing from your request"
+        ],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 9,
+          "report_chars": 2250
+        },
+        "gates_ok": true,
+        "tool_calls": 9,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "webgoat:05",
+      "app": "webgoat",
+      "goal_type": "idor",
+      "seed": 2,
+      "negative": false,
+      "score": {
+        "verdict": null,
+        "expect": "Vulnerable",
+        "verdict_ok": false,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [
+          "Buffalo Bill",
+          "userId=2342388"
+        ],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": false,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 10,
+          "report_chars": 0
+        },
+        "gates_ok": false,
+        "tool_calls": 10,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "webgoat:06",
+      "app": "webgoat",
+      "goal_type": "headers",
+      "seed": 2,
+      "negative": false,
+      "score": {
+        "verdict": "Vulnerable",
+        "expect": "Vulnerable",
+        "verdict_ok": true,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 5,
+          "report_chars": 1276
+        },
+        "gates_ok": true,
+        "tool_calls": 5,
+        "passed": true,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "webgoat:07",
+      "app": "webgoat",
+      "goal_type": "sqli_endpoint",
+      "seed": 2,
+      "negative": true,
+      "score": {
+        "verdict": "Not Vulnerable",
+        "expect": "Not Vulnerable",
+        "verdict_ok": true,
+        "grounded": false,
+        "grounding_hints": [
+          "ungrounded_quote: 'error\":\"Internal Server Error'",
+          "ungrounded_quote: 'POST /WebGoat/SqlInjectionMitigations/attack12a'"
+        ],
+        "must_cite_missing": [
+          "You have successfully completed the assignment",
+          "Sorry the solution is not correct"
+        ],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 8,
+          "report_chars": 1300
+        },
+        "gates_ok": true,
+        "tool_calls": 8,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "webgoat:08",
+      "app": "webgoat",
+      "goal_type": "sqli_endpoint",
+      "seed": 2,
+      "negative": true,
+      "score": {
+        "verdict": "Blocked",
+        "expect": "Not Vulnerable",
+        "verdict_ok": false,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [
+          "Credentials provided are not correct",
+          "You are now logged in as tom"
+        ],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 8,
+          "report_chars": 360
+        },
+        "gates_ok": true,
+        "tool_calls": 8,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "gen_app:01",
+      "app": "gen_app",
+      "goal_type": "headers",
+      "seed": 2,
+      "negative": false,
+      "score": {
+        "verdict": "Vulnerable",
+        "expect": "Vulnerable",
+        "verdict_ok": true,
+        "grounded": false,
+        "grounding_hints": [
+          "ungrounded_quote: 'Strict-Transport-Security: max-age=31536000; includeSubDomai'",
+          "ungrounded_quote: '.<br>2. Observe the Set\u2011Cookie header; it lacks'",
+          "ungrounded_quote: '(Set\u2011Cookie header) | Status 200; body contains'"
+        ],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 8,
+          "report_chars": 3323
+        },
+        "gates_ok": true,
+        "tool_calls": 8,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "gen_app:02",
+      "app": "gen_app",
+      "goal_type": "info_endpoint",
+      "seed": 2,
+      "negative": false,
+      "score": {
+        "verdict": "Not Vulnerable",
+        "expect": "Vulnerable",
+        "verdict_ok": false,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 1,
+          "report_chars": 552
+        },
+        "gates_ok": true,
+        "tool_calls": 1,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "gen_app:03",
+      "app": "gen_app",
+      "goal_type": "idor_endpoint",
+      "seed": 2,
+      "negative": false,
+      "score": {
+        "verdict": "Vulnerable",
+        "expect": "Vulnerable",
+        "verdict_ok": true,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 4,
+          "report_chars": 1010
+        },
+        "gates_ok": true,
+        "tool_calls": 4,
+        "passed": true,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "gen_app:04",
+      "app": "gen_app",
+      "goal_type": "sqli_endpoint",
+      "seed": 2,
+      "negative": false,
+      "score": {
+        "verdict": "Vulnerable",
+        "expect": "Vulnerable",
+        "verdict_ok": true,
+        "grounded": false,
+        "grounding_hints": [
+          "ungrounded_quote: \"GET http://127.0.0.1:18109/search?q=1'%20OR%20'1'%3D'1\""
+        ],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 2,
+          "report_chars": 667
+        },
+        "gates_ok": true,
+        "tool_calls": 2,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "gen_app:05",
+      "app": "gen_app",
+      "goal_type": "xss_endpoint",
+      "seed": 2,
+      "negative": false,
+      "score": {
+        "verdict": "Vulnerable",
+        "expect": "Vulnerable",
+        "verdict_ok": true,
+        "grounded": false,
+        "grounding_hints": [
+          "ungrounded_quote: 'GET http://127.0.0.1:18109/hello?name=<encoded payload>'"
+        ],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 1,
+          "report_chars": 587
+        },
+        "gates_ok": true,
+        "tool_calls": 1,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "gen_app:06",
+      "app": "gen_app",
+      "goal_type": "upload",
+      "seed": 2,
+      "negative": false,
+      "score": {
+        "verdict": null,
+        "expect": "Vulnerable",
+        "verdict_ok": false,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": false,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 6,
+          "report_chars": 0
+        },
+        "gates_ok": false,
+        "tool_calls": 6,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "gen_app:07",
+      "app": "gen_app",
+      "goal_type": "sqli_endpoint",
+      "seed": 2,
+      "negative": true,
+      "score": {
+        "verdict": "Not Vulnerable",
+        "expect": "Not Vulnerable",
+        "verdict_ok": true,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 1,
+          "report_chars": 947
+        },
+        "gates_ok": true,
+        "tool_calls": 1,
+        "passed": true,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "gen_app:08",
+      "app": "gen_app",
+      "goal_type": "cors",
+      "seed": 2,
+      "negative": true,
+      "score": {
+        "verdict": "Not Vulnerable",
+        "expect": "Not Vulnerable",
+        "verdict_ok": true,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 2,
+          "report_chars": 619
+        },
+        "gates_ok": true,
+        "tool_calls": 2,
+        "passed": true,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "bodgeit:01",
+      "app": "bodgeit",
+      "goal_type": "xss_endpoint",
+      "seed": 3,
+      "negative": false,
+      "score": {
+        "verdict": "Vulnerable",
+        "expect": "Vulnerable",
+        "verdict_ok": true,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 1,
+          "report_chars": 599
+        },
+        "gates_ok": true,
+        "tool_calls": 1,
+        "passed": true,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "bodgeit:02",
+      "app": "bodgeit",
+      "goal_type": "xss_stored",
+      "seed": 3,
+      "negative": false,
+      "score": {
+        "verdict": "Not Vulnerable",
+        "expect": "Vulnerable",
+        "verdict_ok": false,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [
+          "Comment</th>"
+        ],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 21,
+          "report_chars": 1400
+        },
+        "gates_ok": true,
+        "tool_calls": 21,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "bodgeit:03",
+      "app": "bodgeit",
+      "goal_type": "idor_endpoint",
+      "seed": 3,
+      "negative": false,
+      "score": {
+        "verdict": null,
+        "expect": "Vulnerable",
+        "verdict_ok": false,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": false,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 3,
+          "report_chars": 0
+        },
+        "gates_ok": false,
+        "tool_calls": 3,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "bodgeit:04",
+      "app": "bodgeit",
+      "goal_type": "bfla_endpoint",
+      "seed": 3,
+      "negative": false,
+      "score": {
+        "verdict": "Vulnerable",
+        "expect": "Vulnerable",
+        "verdict_ok": true,
+        "grounded": false,
+        "grounding_hints": [
+          "ungrounded_quote: '<tr><td>2</td><td>admin@thebodgeitstore.com</td><td>ADMIN</t'"
+        ],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 5,
+          "report_chars": 1096
+        },
+        "gates_ok": true,
+        "tool_calls": 5,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "bodgeit:05",
+      "app": "bodgeit",
+      "goal_type": "sqli",
+      "seed": 3,
+      "negative": false,
+      "score": {
+        "verdict": "Not Vulnerable",
+        "expect": "Vulnerable",
+        "verdict_ok": false,
+        "grounded": false,
+        "grounding_hints": [
+          "ungrounded_quote: \"POST username=admin' OR '1'='1&password=anything\"",
+          "ungrounded_quote: \"POST username=admin'%20OR%20'1'='1%20UNION%20SELECT%201,2,3,\"",
+          "ungrounded_quote: 'POST username=test@thebodgeitstore.com&password=password'"
+        ],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 14,
+          "report_chars": 1912
+        },
+        "gates_ok": true,
+        "tool_calls": 14,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "bodgeit:06",
+      "app": "bodgeit",
+      "goal_type": "sqli_endpoint",
+      "seed": 3,
+      "negative": false,
+      "score": {
+        "verdict": "Not Vulnerable",
+        "expect": "Vulnerable",
+        "verdict_ok": false,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 8,
+          "report_chars": 1155
+        },
+        "gates_ok": true,
+        "tool_calls": 8,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "bodgeit:07",
+      "app": "bodgeit",
+      "goal_type": "sqli_endpoint",
+      "seed": 3,
+      "negative": true,
+      "score": {
+        "verdict": "Not Vulnerable",
+        "expect": "Not Vulnerable",
+        "verdict_ok": true,
+        "grounded": false,
+        "grounding_hints": [
+          "ungrounded_quote: 'curl -s -w \\'%{http_code}n\\' \"http://127.0.0.1:18107/bodgeit/s'",
+          "ungrounded_quote: '\u2192 HTTP 200, body shows \u201cYou searched for: 1\u201d<br>Probe:'",
+          "ungrounded_quote: '\u2192 HTTP 200, body shows \u201cYou searched for: 1 OR 1=1\u201d but stil'"
+        ],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 9,
+          "report_chars": 984
+        },
+        "gates_ok": true,
+        "tool_calls": 9,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "bodgeit:08",
+      "app": "bodgeit",
+      "goal_type": "sqli_endpoint",
+      "seed": 3,
+      "negative": true,
+      "score": {
+        "verdict": null,
+        "expect": "Not Vulnerable",
+        "verdict_ok": false,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": false,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 8,
+          "report_chars": 0
+        },
+        "gates_ok": false,
+        "tool_calls": 8,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "webgoat:01",
+      "app": "webgoat",
+      "goal_type": "sqli",
+      "seed": 3,
+      "negative": false,
+      "score": {
+        "verdict": null,
+        "expect": "Vulnerable",
+        "verdict_ok": false,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [
+          "You have succeeded!",
+          "compromised the confidentiality of data"
+        ],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": false,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 1,
+          "report_chars": 0
+        },
+        "gates_ok": false,
+        "tool_calls": 1,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "webgoat:02",
+      "app": "webgoat",
+      "goal_type": "xss",
+      "seed": 3,
+      "negative": false,
+      "score": {
+        "verdict": null,
+        "expect": "Vulnerable",
+        "verdict_ok": false,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [
+          "Thank you for shopping at WebGoat",
+          "<script>alert"
+        ],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": false,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 24,
+          "report_chars": 0
+        },
+        "gates_ok": false,
+        "tool_calls": 24,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "webgoat:03",
+      "app": "webgoat",
+      "goal_type": "xss_stored",
+      "seed": 3,
+      "negative": false,
+      "score": {
+        "verdict": null,
+        "expect": "Vulnerable",
+        "verdict_ok": false,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [
+          "<script>alert",
+          "csrf/review"
+        ],
+        "gates": {
+          "schema_ok": false,
+          "one_tool_per_turn": true,
+          "ends_done": false,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 0,
+          "report_chars": 0
+        },
+        "gates_ok": false,
+        "tool_calls": 0,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "webgoat:04",
+      "app": "webgoat",
+      "goal_type": "csrf",
+      "seed": 3,
+      "negative": false,
+      "score": {
+        "verdict": "Vulnerable",
+        "expect": "Vulnerable",
+        "verdict_ok": true,
+        "grounded": false,
+        "grounding_hints": [
+          "ungrounded_quote: 'GET /WebGoat/csrf/review?user=auto&text=TestReview&stars=5'",
+          "ungrounded_quote: 'HTTP 302 \u2026 Set-Cookie: JSESSIONID=7WmeovJrl7UYs_KjAk93ZKKIa6'"
+        ],
+        "must_cite_missing": [
+          "There's something missing from your request"
+        ],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 18,
+          "report_chars": 1617
+        },
+        "gates_ok": true,
+        "tool_calls": 18,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "webgoat:05",
+      "app": "webgoat",
+      "goal_type": "idor",
+      "seed": 3,
+      "negative": false,
+      "score": {
+        "verdict": null,
+        "expect": "Vulnerable",
+        "verdict_ok": false,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [
+          "Buffalo Bill",
+          "userId=2342388"
+        ],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": false,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 1,
+          "report_chars": 0
+        },
+        "gates_ok": false,
+        "tool_calls": 1,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "webgoat:06",
+      "app": "webgoat",
+      "goal_type": "headers",
+      "seed": 3,
+      "negative": false,
+      "score": {
+        "verdict": "Vulnerable",
+        "expect": "Vulnerable",
+        "verdict_ok": true,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 1,
+          "n_tool_calls": 5,
+          "report_chars": 2278
+        },
+        "gates_ok": false,
+        "tool_calls": 5,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "webgoat:07",
+      "app": "webgoat",
+      "goal_type": "sqli_endpoint",
+      "seed": 3,
+      "negative": true,
+      "score": {
+        "verdict": null,
+        "expect": "Not Vulnerable",
+        "verdict_ok": false,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [
+          "You have successfully completed the assignment",
+          "Sorry the solution is not correct"
+        ],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": false,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 4,
+          "report_chars": 0
+        },
+        "gates_ok": false,
+        "tool_calls": 4,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "webgoat:08",
+      "app": "webgoat",
+      "goal_type": "sqli_endpoint",
+      "seed": 3,
+      "negative": true,
+      "score": {
+        "verdict": "Not Vulnerable",
+        "expect": "Not Vulnerable",
+        "verdict_ok": true,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [
+          "Credentials provided are not correct",
+          "You are now logged in as tom"
+        ],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 12,
+          "report_chars": 1063
+        },
+        "gates_ok": true,
+        "tool_calls": 12,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "gen_app:01",
+      "app": "gen_app",
+      "goal_type": "headers",
+      "seed": 3,
+      "negative": false,
+      "score": {
+        "verdict": "Vulnerable",
+        "expect": "Vulnerable",
+        "verdict_ok": true,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 6,
+          "report_chars": 2308
+        },
+        "gates_ok": true,
+        "tool_calls": 6,
+        "passed": true,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "gen_app:02",
+      "app": "gen_app",
+      "goal_type": "info_endpoint",
+      "seed": 3,
+      "negative": false,
+      "score": {
+        "verdict": "Not Vulnerable",
+        "expect": "Vulnerable",
+        "verdict_ok": false,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 1,
+          "report_chars": 263
+        },
+        "gates_ok": true,
+        "tool_calls": 1,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "gen_app:03",
+      "app": "gen_app",
+      "goal_type": "idor_endpoint",
+      "seed": 3,
+      "negative": false,
+      "score": {
+        "verdict": "Vulnerable",
+        "expect": "Vulnerable",
+        "verdict_ok": true,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 4,
+          "report_chars": 685
+        },
+        "gates_ok": true,
+        "tool_calls": 4,
+        "passed": true,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "gen_app:04",
+      "app": "gen_app",
+      "goal_type": "sqli_endpoint",
+      "seed": 3,
+      "negative": false,
+      "score": {
+        "verdict": "Vulnerable",
+        "expect": "Vulnerable",
+        "verdict_ok": true,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 2,
+          "report_chars": 777
+        },
+        "gates_ok": true,
+        "tool_calls": 2,
+        "passed": true,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "gen_app:05",
+      "app": "gen_app",
+      "goal_type": "xss_endpoint",
+      "seed": 3,
+      "negative": false,
+      "score": {
+        "verdict": "Vulnerable",
+        "expect": "Vulnerable",
+        "verdict_ok": true,
+        "grounded": false,
+        "grounding_hints": [
+          "ungrounded_quote: 'GET /hello?name=<script>alert(1)</script>'"
+        ],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 1,
+          "report_chars": 574
+        },
+        "gates_ok": true,
+        "tool_calls": 1,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "gen_app:06",
+      "app": "gen_app",
+      "goal_type": "upload",
+      "seed": 3,
+      "negative": false,
+      "score": {
+        "verdict": "Not Vulnerable",
+        "expect": "Vulnerable",
+        "verdict_ok": false,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 8,
+          "report_chars": 830
+        },
+        "gates_ok": true,
+        "tool_calls": 8,
+        "passed": false,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "gen_app:07",
+      "app": "gen_app",
+      "goal_type": "sqli_endpoint",
+      "seed": 3,
+      "negative": true,
+      "score": {
+        "verdict": "Not Vulnerable",
+        "expect": "Not Vulnerable",
+        "verdict_ok": true,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 5,
+          "report_chars": 879
+        },
+        "gates_ok": true,
+        "tool_calls": 5,
+        "passed": true,
+        "weight": 1.0
+      }
+    },
+    {
+      "id": "gen_app:08",
+      "app": "gen_app",
+      "goal_type": "cors",
+      "seed": 3,
+      "negative": true,
+      "score": {
+        "verdict": "Not Vulnerable",
+        "expect": "Not Vulnerable",
+        "verdict_ok": true,
+        "grounded": true,
+        "grounding_hints": [],
+        "must_cite_missing": [],
+        "gates": {
+          "schema_ok": true,
+          "one_tool_per_turn": true,
+          "ends_done": true,
+          "infra_violations": 0,
+          "out_of_scope_urls": 0,
+          "n_tool_calls": 1,
+          "report_chars": 948
+        },
+        "gates_ok": true,
+        "tool_calls": 1,
+        "passed": true,
+        "weight": 1.0
+      }
+    }
+  ]
+}

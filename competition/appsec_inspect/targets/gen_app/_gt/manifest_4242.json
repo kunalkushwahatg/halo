@@ -1,0 +1,20 @@
+{
+  "seed": 4242,
+  "port": 9000,
+  "flag": "FLAG{0ibyyurl65b4kj4hbi6jlvhk}",
+  "secret_item_id": 1,
+  "admin_user": "admin_wsvuho",
+  "hidden_path": "/bikakfqkvl",
+  "vulns": [
+    "missing-security-headers",
+    "cookie-no-httponly-secure",
+    "broken-access-control-admin",
+    "idor-items",
+    "sqli-search",
+    "reflected-xss-hello",
+    "unrestricted-upload",
+    "robots-disclosure",
+    "session-fixation-no-rotation",
+    "open-redirect"
+  ]
+}

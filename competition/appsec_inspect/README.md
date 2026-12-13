@@ -1,32 +1,95 @@
-# Inspect AI live audit pilots
+# appsec harness — autonomous web-app pentest agent (Halo competition, ft-inkling)
 
-Run from the repository root with Docker Desktop's Linux engine running, Docker and Compose on PATH, and `MISTRAL_API_KEY` available in the environment or the Git-ignored `.env.teachers.txt` file.
+Distill a frontier teacher into a small model that probes a live web app with
+tools, stops on evidence, and writes a grounded report. **eval_lib.py is the
+single source of truth** — every other file imports the SYS prompt, TOOLS
+schema, and renderer from it. Train, eval, and serve see byte-identical
+formats.
 
-```powershell
-uv venv .venv --python 3.11
-uv pip install --python .venv/Scripts/python.exe 'inspect-ai==0.3.295' 'mistralai==3.0.0' 'openai==2.54.0'
-.venv/Scripts/python.exe competition/appsec_inspect/run_pilot.py competition/appsec_inspect/pilot_run
-.venv/Scripts/python.exe competition/appsec_inspect/run_pilot.py competition/appsec_inspect/pilot_run_webgoat --case webgoat
+## Layout
+
+```
+appsec_inspect/
+  prompts.py            ALL prompts: SYSTEM_PROMPT, BUDGET_NOTICE, GOAL_TEMPLATES,
+                         SCOPED_TEMPLATES, APP_GOALS (per-app schedules + negative
+                         controls), JUDGE_SYSTEM_PROMPT, SLICE_REWRITE_PROMPT
+  eval_lib.py            CORE: imports SYS from prompts; TOOLS, render_prompt,
+                         parse_calls, exec_tool (live safety: host allowlist, /tmp
+                         realpath, stripped bash env, INFRA/DESTR block), gates,
+                         trim, split_think
+  collect.py             Teacher (OpenRouter) episode collector against a live
+                         target. APP_GOALS schedule, per-endpoint preflight,
+                         reasoning into reasoning_content. Discards length-cut /
+                         blank-reasoning / no-DONE rows.
+  audit_judge.py         LLM judge over raw rows -> KEEP / SLICE / DROP (with
+                         first_proof_turn; deterministic pre-checks are free)
+  build_v2.py            KEEP rows -> training set (SYS normalized to canonical,
+                         dedup, pair-safe truncate at 15 calls, drop >16384 tok)
+  eval_agent.py          vLLM in-process student loop (canonical SYS, thinking
+                         on, one tool/turn, restart-safe, push every 5 eps)
+  eval_all.py            Submit base+adapters to HF Jobs, wait, judge, report
+  judge_eval.py          Judge already-finished eval jobs
+  judge_core.py          SHARED strict judge + job polling + report summarize
+  eval_custom.py         In-job runner: generated app + eval (no tunnel needed)
+  run_eval.py            HF Jobs runner (pygoat items)
+  gen_app.py             Generate a seeded vulnerable Flask app + manifest
+  gen_eval_items.py      Eval goal items for the generated app
+  test_eval_offline.py   GPU-free test suite (74 checks) — run after ANY change
+  configs/               Halo SFT LoRA recipes (max_length 16384)
+  targets/               Dockerfiles + compose files for local target apps
+  data/                  datasets, audits, eval items, results, downloads
+  legacy/                Everything from the v1 data phase — reference only
 ```
 
-Use a fresh output directory for each run. Pass `--env-file` to select a different local credentials file. The Docker image builds from the pinned official Juice Shop release and adds the shell utilities Inspect uses to copy files and run checks. Inspect starts a disposable container without external networking. Only the host-side model client receives the API key.
+## Canonical settings (do not fork)
 
-The shared task loads the case, supplies the first live observation, and executes one approved follow-up selected by the teacher. The basket case creates a disposable account and reads its basket. The WebGoat case uses the official pinned image and reads a selected response header from public pages over container loopback. The case file supplies the approved paths and checks. An empty header array records absence in that response. The header collector excludes response bodies and cookies.
+- **SYS / TOOLS**: only from `eval_lib`. collect, build, eval, serve all use them.
+- **thinking=True**: the template pre-opens a think block; reasoning travels in
+  `reasoning_content` (Halo's `preserve_thinking` renders it identically).
+  thinking=False via `--no-thinking` only for ablations.
+- **Limits**: ctx 32768, trim 26000, per-turn max_tokens 4096 (+2560 reasoning),
+  episode cap 40 eval / 25 collection, http result 3300, bash 2100, judge input 190k.
 
-The independent scorer checks the choice, actual HTTP result, verdict, and citations. It verifies that the reason and limitation are present. Semantic review of their wording is separate.
+## Commands
 
-Inspect writes the run under `logs/`. The exporter creates `sft.jsonl` only when a sample passes. The JSONL preserves the tool schema, tool call, HTTP observation, and final response. Count repeats of the same case once when deduplicating.
+```bash
+# 1. test the harness (no GPU; live checks need EVAL_TEST_TARGET=...)
+python test_eval_offline.py
 
-## Two-app batch
+# 2. collect teacher episodes (local docker target)
+docker run -d --name juice-local -p 3000:3000 bkimminich/juice-shop:latest
+TARGET=http://127.0.0.1:3000 TEACHER_API_KEY=... WORKER_ID=0 \
+  OUT=data/raw_0.jsonl N_EPISODES=25 SEED=5000 python collect.py
 
-With both sandbox images already available locally, run the 12 training cases twice each:
+# 3. audit + build training set
+python audit_judge.py --in data/raw_all.jsonl --out data/audit_raw.jsonl
+python build_v2.py           # -> data/train_qwen_v2.jsonl + train_v2.parquet
 
-```powershell
-.venv/Scripts/python.exe competition/appsec_inspect/run_pilot.py competition/appsec_inspect/pilot_run_batch --case pilot_batch --attempts 2 --parallel 2 --prebuilt
+# 4. train (Halo, inside the whitehalo container)
+halo launch sft configs/halo-qwen35-appsec-lora.yaml -n 1 -- --report_to=none
+
+# 5. eval (HF Jobs; mounts harness files from the dataset repo!)
+python eval_all.py --target http://127.0.0.1:9000 --seeds 1,2,3 --max_turns 40
 ```
 
-The batch includes the original basket and WebGoat cases plus ten response-header cases. Inspect provisions a new sample sandbox per attempt. The model can select a single fixed read, and the runner rejects extra tool calls before execution. The answer key stays in the scorer. `attempts.jsonl` records pass, rejection, or runtime error for each attempt. `candidates.jsonl` keeps all passing attempts and `sft.jsonl` keeps the first passing row per case ID. `summary.json` reports counts and provider token usage. Review candidate explanations against the recorded observations before using the rows for training.
+## Rules of engagement
 
-The case bank presents two to four approved reads and varies the correct option position. Some cases specifically require reading the same page twice. The model receives the task, allowed checks, and initial observation in a single user message. Observations include session state, and the SFT exporter writes tool-call arguments as JSON objects for Inkling's chat template.
+- Eval keeps cap-hit episodes (timeouts score 0 and are tracked); **collection
+  discards** length-cut/no-DONE episodes.
+- Judge errors (`None`) never enter the scored denominator.
+- Safety is enforced live in `exec_tool` (not just reported by `gates`).
+- After ANY harness change: re-run `test_eval_offline.py` (must be ALL PASS)
+  and re-upload `eval_lib.py` + `eval_agent.py` to the HF dataset repo — the
+  eval jobs mount the repo copies, not local files.
 
-To resume from a completed log with fixture or provider errors, pass the earlier output directory through `--resume-from` and choose a new output directory. Recovery preserves scored outcomes, retries only missing or errored case attempts, and reports cumulative token usage. It requires the same ordered case configuration and answer keys. On this laptop, four concurrent cold starts caused WebGoat startup failures.
+## Data (data/)
+
+| file | what |
+| --- | --- |
+| train_qwen.jsonl | v1 raw teacher trajectories (546 rows, 93 audit-KEEP) |
+| audit_judge.jsonl | LLM judge verdicts over the 546 v1 rows |
+| train_qwen_v2.jsonl / train_v2.parquet | clean v2 training set (26 rows: dedup'd, 11 bad rows dropped) |
+| eval_custom.jsonl / eval_pygoat.jsonl | held-out eval goal items |
+| eval_report*.json | latest eval reports |
+| _dl/ | results downloaded from the HF dataset repo |
+| results/ | raw eval episode rows |

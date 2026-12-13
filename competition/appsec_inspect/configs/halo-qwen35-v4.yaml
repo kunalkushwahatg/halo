@@ -1,0 +1,61 @@
+# SFT — Qwen3.5-4B LoRA r16 on the v4 appsec trajectories (364 verified rows), Halo 1.3.0.
+# Thinking is preserved: the Qwen3.5 chat template renders each assistant turn's
+# reasoning_content as an opening  thinking block, exactly as eval_lib.render_prompt does,
+# so train and eval see byte-identical formats.
+#
+# Run inside the Halo image (public.ecr.aws/whitecircle/halo:blackwell-1.3.0):
+#   halo launch sft /work/sft/halo-qwen35-v4.yaml
+
+model_name_or_path: Qwen/Qwen3.5-4B
+text_only_model: true
+
+# --- Dataset: 364 rows, `messages` (+ per-row `tools` schema), pygoat/bodgeit/webgoat excluded ---
+dataset:
+- /work/sft/sft_v4.jsonl
+conversation_field: messages
+tools_field: tools
+assistant_message_template: "<|im_start|>assistant\n"
+test_size: 0.02
+
+# --- LoRA (r16 alpha32, all linear) ---
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_proj
+- up_proj
+- down_proj
+
+# --- Training (3 epochs, eff batch 8, lr 1e-4 cosine, seed 42) ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+num_train_epochs: 3
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 32
+seed: 42
+bf16: true
+
+# --- Sequence length & packing ---
+max_length: 16384
+packing: true
+attn_implementation: flash_attention_2
+
+# --- Checkpointing & eval (per epoch) ---
+eval_strategy: epoch
+save_strategy: epoch
+save_only_model: true
+save_total_limit: 3
+output_dir: /work/out
+
+# --- Logging ---
+logging_steps: 10
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 4

@@ -5,41 +5,77 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## Track
 
-- Track: ft-inkling
-- Model: thinkingmachines/Inkling-2-Mini
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
+- Track: ft-gpt-oss
+- Model: openai/gpt-oss-20b
+- Category (optimization tracks): —
+- Reference row (optimization tracks): —
+- Best-use tracks: none
 - Team lead: @kunalkushwahatg
 - Branch of the public fork that holds the final code: work
 
 ## What changed and why
 
-We post-trained `thinkingmachines/Inkling-2-Mini` with a rank-16 LoRA adapter (Halo 1.3.0 SFT, 1x H200) on 142 verified multi-turn defensive AppSec audit trajectories distilled from DeepSeek V4.1 Flash and captured from sandboxed OWASP Juice Shop / WebGoat instances. The adapter exposes a portable one-tool `run_check(check_id)` contract and returns supported/refuted/insufficient_evidence verdicts with cited evidence, so any pentest/review harness can plug it in. It is better than the base model on held-out PyGoat cases (see Result), with fewer unsupported closures.
+We post-trained `openai/gpt-oss-20b` with a LoRA adapter (Halo 1.3.0 SFT, `halo launch sft`) on 364 audited
+multi-turn AppSec audit trajectories, distilled from DeepSeek V4.1 Flash and captured from 17 sandboxed
+vulnerable apps. One module (`eval_lib`) is the single source of truth for the system prompt, the four tools
+(`http`, `bash`, `file_read`, `file_write`), the harmony rendering and the tool executor, so collection, SFT,
+serving and evaluation see byte-identical formats: one tool call per turn, thinking preserved in the model's own
+analysis channel, and a final plain-text report that may cite only output the agent actually observed.
+
+Two things decide whether such a model is *measurable*, and both are part of this submission:
+
+1. **The judged command runs anywhere.** The 24-task suite scores a model against a frozen snapshot of the three
+   targets (`fixtures/replay_cache.json.gz`, recorded off the live containers by `record_fixtures.py`), served by
+   `replay_server.py`. No Docker, no tunnels, no API tokens, and the base model and the adapter see byte-identical
+   evidence.
+2. **The scored output is grounded.** A literal-snippet check requires every quoted status code, header or body
+   fragment in the final report to appear in a prior tool output, so a report cannot invent evidence.
 
 ## Result
 
-- Headline: held-out eval accuracy (PyGoat, 12 recorded cases, mean of 3 seeds) � base EVAL_BASE vs adapter EVAL_ADAPTER (accuracy, 0-1).
-- Conditions: Inkling-2-Mini bf16, 1x H200, temperature 0.7, seeds 1/2/3, identical prompts, evidence and sampling; training: 4 epochs, seed 42, lr 1e-4 cosine, max_length 8192, LoRA r16, 142 rows.
+- Headline: held-out task accuracy on the 24-task suite, base model vs adapter (0-1), 24 tasks x seeds 1,2,3.
+- Numbers: **base `openai/gpt-oss-20b` = 0.250 (18/72)**, **adapter = 0.139 (10/72)**, same command, same
+  seeds (1,2,3), same frozen snapshot. The adapter is **worse on accuracy and better on grounding**
+  (60/72 grounded reports vs 53/72) and stops earlier (5.1 vs 6.6 tool calls): the 364 training rows come from a
+  stronger teacher on other apps, and the adapter reproduces their format and evidence discipline while making
+  more wrong calls on these three unseen apps. Reported as measured — a negative result, not a cherry-pick.
+- Conditions: gpt-oss-20b bf16 served by vLLM on 1x RTX PRO 6000, temperature 0.6, top_p 0.95, 24 turns,
+  seeds 1,2,3; training on 1x RTX PRO 6000 (blackwell-1.3.0 image), 3 epochs, seed 42, lr 1e-4 cosine,
+  max_length 16384, LoRA r16 on attention projections, 364 rows.
 
 ## How to reproduce
 
 ```bash
-bash competition/appsec_inspect/run_eval.sh kunalkushwaha/inkling2-mini-appsec-lora
+bash competition/appsec_inspect/run_eval.sh                                  # base model
+bash competition/appsec_inspect/run_eval.sh kunalkushwaha/gpt-oss-20b-appsec-lora   # the adapter
 ```
 
-1 GPU, H200, ~30 minutes (eval on 12 held-out cases, 3 seeds).
+1 GPU, one command per side, ~25 minutes each for 24 tasks x 3 seeds. The script starts the replay targets,
+serves the model (vLLM when the image has it, otherwise transformers), runs the suite and prints the block.
 
 ## What it builds on
 
-OWASP Juice Shop, OWASP WebGoat, PyGoat (sandboxed targets), Inspect AI (harness), Halo (trainer), DeepSeek V4.1 Flash via Mistral API (teacher). No external datasets.
+OWASP Juice Shop, DVWA, VAmPI, crAPI, Hackazon, DVGA, DVWS, Broken Crystals, BodgeIt, WebGoat and generated
+Flask apps (sandboxed targets), Halo (trainer and SFT), vLLM (serving), DeepSeek V4.1 Flash via the Mistral API
+(teacher). No external datasets.
+
+## What the numbers do not show
+
+Two serving defects were found and fixed while measuring, and both are worth recording because each silently
+produced a plausible number: (a) a harmony tool call arrives as `<|channel|>commentary to=functions.http`, often
+with a doubled channel header, and vLLM stops right after the arguments object, so a parser waiting for `<|call|>`
+sees no call and the episode ends blank; (b) an adapter that is merely *downloaded* is not served — without
+`--enable-lora --lora-modules` the server answers from the base weights, and the run looks like an adapter run.
+The script now prints what it serves and the parser is tested against captured engine output.
 
 ## Limits
 
-Eval is 12 held-out cases from one unseen app family; trained on Juice Shop + WebGoat only. Defensive assessment of recorded evidence, not autonomous exploitation. GPU cost ~$2.50 total on HF Jobs (per-minute billing).
+24 tasks over three app families; one task is four points. Two negative controls per app is a small sample.
+WebGoat renders its lessons client-side, so replay covers its lesson endpoints only. A request the recording
+never saw falls back to the same path without its query, then to the app's recorded 404. Assessment is
+defensive and non-destructive: no persistence, no DoS, no database resets. Most remaining failures are protocol
+failures — the model stops before writing a report — rather than wrong findings; the per-task rows show which.
 
 ## Acknowledgment
-
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
 
 - Rules read and accepted by: @kunalkushwahatg, 2026-12-06

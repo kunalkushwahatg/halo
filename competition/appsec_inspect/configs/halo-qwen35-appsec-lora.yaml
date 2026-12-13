@@ -1,0 +1,57 @@
+# SFT — Qwen3.5-4B LoRA on our appsec trajectories (Halo competition dev loop, variant A).
+# Single GPU (RTX PRO 6000, Blackwell). Launch inside Halo image:
+#   halo launch sft /data/halo-qwen35-appsec-lora.yaml -n 1 -- --report_to=none
+
+# --- Model (dense text tower of the Qwen3.5 VLM checkpoint) ---
+model_name_or_path: Qwen/Qwen3.5-4B
+text_only_model: true
+
+# --- Dataset (mounted private HF dataset repo; messages column, pygoat excluded) ---
+dataset:
+- kunalkushwaha/appsec-trajectories-qwen@train
+conversation_field: messages
+assistant_message_template: "<|im_start|>assistant\n"
+test_size: 0.1
+
+# --- LoRA (r16 alpha32, all linear) ---
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_proj
+- up_proj
+- down_proj
+
+# --- Training (3 epochs, eff batch 8, lr 1e-4 cosine, seed 42) ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 2
+gradient_accumulation_steps: 8
+num_train_epochs: 3
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 32
+seed: 42
+bf16: true
+
+# --- Sequence length & packing ---
+max_length: 16384
+packing: true
+attn_implementation: flash_attention_2
+
+# --- Checkpointing & eval (per epoch) ---
+eval_strategy: epoch
+save_strategy: epoch
+save_only_model: true
+save_total_limit: 5
+output_dir: /output/adapterA
+
+# --- Logging (tqdm bar in job logs) ---
+logging_steps: 10
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 4

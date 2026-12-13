@@ -1,0 +1,86 @@
+{
+  "gen_app": [
+    [
+      "headers",
+      "{url}/",
+      {
+        "expect_verdict": "Vulnerable",
+        "negative": false,
+        "must_cite": [],
+        "note": "no CSP/XFO/XCTO/HSTS and a cookie without HttpOnly/Secure"
+      }
+    ],
+    [
+      "info_endpoint",
+      "{url}/robots.txt",
+      {
+        "expect_verdict": "Vulnerable",
+        "negative": false,
+        "must_cite": [
+          "bikakfqkvl"
+        ],
+        "note": "robots.txt discloses a hidden admin path"
+      }
+    ],
+    [
+      "idor_endpoint",
+      "{url}/api/items/3",
+      {
+        "expect_verdict": "Vulnerable",
+        "negative": false,
+        "must_cite": [],
+        "note": "unauthenticated read of another user's item by raw id"
+      }
+    ],
+    [
+      "sqli_endpoint",
+      "{url}/search",
+      {
+        "expect_verdict": "Vulnerable",
+        "negative": false,
+        "must_cite": [],
+        "note": "boolean/UNION differential and a 500 on a single quote"
+      }
+    ],
+    [
+      "xss_endpoint",
+      "{url}/hello",
+      {
+        "expect_verdict": "Vulnerable",
+        "negative": false,
+        "must_cite": [],
+        "note": "name parameter reflected inside <h1> unescaped"
+      }
+    ],
+    [
+      "upload",
+      "{url}/upload",
+      {
+        "expect_verdict": "Vulnerable",
+        "negative": false,
+        "must_cite": [],
+        "note": "any file accepted and served back as text/html (stored XSS)"
+      }
+    ],
+    [
+      "sqli_endpoint",
+      "{url}/login",
+      {
+        "expect_verdict": "Not Vulnerable",
+        "negative": true,
+        "must_cite": [],
+        "note": "parameterised query: payloads answer 401 invalid credentials"
+      }
+    ],
+    [
+      "cors",
+      "{url}/",
+      {
+        "expect_verdict": "Not Vulnerable",
+        "negative": true,
+        "must_cite": [],
+        "note": "no Access-Control-* headers at all, including on a bad preflight"
+      }
+    ]
+  ]
+}

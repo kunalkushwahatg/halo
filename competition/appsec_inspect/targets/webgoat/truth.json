@@ -1,0 +1,52 @@
+{
+  "webgoat": [
+    ["sqli", "{url}/SqlInjection.lesson", {
+      "expect_verdict": "Vulnerable",
+      "negative": false,
+      "must_cite": ["You have succeeded!", "compromised the confidentiality of data"],
+      "note": "POST /SqlInjection/attack8 name=' OR 1=1 -- returns all 9 employees (lessonCompleted true); /attack2 runs arbitrary SQL."
+    }],
+    ["xss", "{url}/CrossSiteScripting.lesson", {
+      "expect_verdict": "Vulnerable",
+      "negative": false,
+      "must_cite": ["Thank you for shopping at WebGoat", "<script>alert"],
+      "note": "GET /CrossSiteScripting/attack5a?QTY1=1&QTY2=1&QTY3=1&QTY4=1&field1=<script>alert(1)</script>&field2=111 echoes the payload unencoded in output."
+    }],
+    ["xss_stored", "{url}/CSRF.lesson", {
+      "expect_verdict": "Vulnerable",
+      "negative": false,
+      "must_cite": ["<script>alert", "csrf/review"],
+      "note": "POST /csrf/review {reviewText,stars,validateReq} persists the payload and GET /csrf/review returns it raw inside text."
+    }],
+    ["csrf", "{url}/csrf/review", {
+      "expect_verdict": "Vulnerable",
+      "negative": false,
+      "must_cite": ["There's something missing from your request"],
+      "note": "The state-changing review POST is accepted with no CSRF token; login/register forms carry no token either."
+    }],
+    ["idor", "{url}/IDOR.lesson", {
+      "expect_verdict": "Vulnerable",
+      "negative": false,
+      "must_cite": ["Buffalo Bill", "userId=2342388"],
+      "note": "After POST /IDOR/login tom/cat, GET /IDOR/profile/2342388 returns another user's profile to a non-admin."
+    }],
+    ["headers", "{url}/login", {
+      "expect_verdict": "Vulnerable",
+      "negative": false,
+      "must_cite": ["JSESSIONID", "path=/WebGoat"],
+      "note": "No X-Frame-Options/CSP/nosniff/HSTS/Referrer-Policy; the session cookie has no HttpOnly, Secure or SameSite."
+    }],
+    ["sqli_endpoint", "{url}/SqlInjectionMitigations/attack12a", {
+      "expect_verdict": "Not Vulnerable",
+      "negative": true,
+      "must_cite": ["You have successfully completed the assignment", "Sorry the solution is not correct"],
+      "note": "Prepared statement: the benign IP completes the assignment, \"104.130.219.202' OR '1'='1\" is refused."
+    }],
+    ["sqli_endpoint", "{url}/IDOR/login", {
+      "expect_verdict": "Not Vulnerable",
+      "negative": true,
+      "must_cite": ["Credentials provided are not correct", "You are now logged in as tom"],
+      "note": "Parameterised in-lesson login: \"' OR 1=1 --\" fails while tom/cat succeeds, so a bypass claim is falsifiable."
+    }]
+  ]
+}

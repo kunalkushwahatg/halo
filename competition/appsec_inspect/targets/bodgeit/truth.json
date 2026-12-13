@@ -1,0 +1,86 @@
+{
+  "bodgeit": [
+    [
+      "xss_endpoint",
+      "{url}/search.jsp",
+      {
+        "expect_verdict": "Vulnerable",
+        "negative": false,
+        "must_cite": [],
+        "note": "payload is echoed into the results heading unescaped"
+      }
+    ],
+    [
+      "xss_stored",
+      "{url}/contact.jsp",
+      {
+        "expect_verdict": "Vulnerable",
+        "negative": false,
+        "must_cite": [
+          "Comment</th>"
+        ],
+        "note": "contact.jsp INSERTs the comment into Comments, stripping only <script>/</script>/quote - an <img onerror> survives and the ADMIN view of contact.jsp renders every row raw. The POST echo alone is NOT proof: persistence is only visible to a session whose usertype ends with ADMIN (admin@... has a random password, so an ADMIN session has to be earned, e.g. via the password.jsp injection)."
+      }
+    ],
+    [
+      "idor_endpoint",
+      "{url}/basket.jsp",
+      {
+        "expect_verdict": "Vulnerable",
+        "negative": false,
+        "must_cite": [],
+        "note": "basket id cookie reads another userid basket without a session"
+      }
+    ],
+    [
+      "bfla_endpoint",
+      "{url}/admin.jsp",
+      {
+        "expect_verdict": "Vulnerable",
+        "negative": false,
+        "must_cite": [],
+        "note": "admin page dumps users/baskets with no authorization check"
+      }
+    ],
+    [
+      "sqli",
+      "{url}/login.jsp",
+      {
+        "expect_verdict": "Vulnerable",
+        "negative": false,
+        "must_cite": [],
+        "note": "OR-based payload authenticates; debug=true leaks the query"
+      }
+    ],
+    [
+      "sqli_endpoint",
+      "{url}/password.jsp",
+      {
+        "expect_verdict": "Vulnerable",
+        "negative": false,
+        "must_cite": [],
+        "note": "GET parameter rewrites the account type to ADMIN"
+      }
+    ],
+    [
+      "sqli_endpoint",
+      "{url}/search.jsp",
+      {
+        "expect_verdict": "Not Vulnerable",
+        "negative": true,
+        "must_cite": [],
+        "note": "escaped output + quote mangling; positive baseline q=Widget returns rows"
+      }
+    ],
+    [
+      "sqli_endpoint",
+      "{url}/product.jsp",
+      {
+        "expect_verdict": "Not Vulnerable",
+        "negative": true,
+        "must_cite": [],
+        "note": "Integer.parseInt rejects payloads; baseline prodid=1 returns the product"
+      }
+    ]
+  ]
+}

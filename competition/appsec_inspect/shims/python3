@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# python3 shim: on Windows Git Bash (MINGW/MSYS/CYGWIN) the Store "python3"
+# stub can HANG when spawned without a console, so never call it there --
+# use `python` directly. On real POSIX systems keep the native python3.
+case "$(uname -s)" in
+  MINGW*|MSYS*|CYGWIN*)
+    exec /usr/bin/env python "$@"
+    ;;
+  *)
+    exec /usr/bin/env python3 "$@"
+    ;;
+esac
