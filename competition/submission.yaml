@@ -112,7 +112,7 @@ finetune:
   generated_with: ["mistral: deepseek-v4-1-flash-1017"]    # models that generated the data, each as "<service>: <model>"
   eval_command: "bash competition/appsec_inspect/run_eval.sh kunalkushwaha/gpt-oss-20b-appsec-lora/checkpoint-34"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "competition/appsec_inspect/evaldata/eval_prompts.jsonl (24 held-out tasks) + fixtures/replay_cache.json.gz (frozen target snapshot); also mirrored on kunalkushwaha/appsec-trajectories-qwen"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  post: "https://x.com/being_raja_op/status/2132133028915011809"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
