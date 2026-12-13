@@ -43,6 +43,10 @@ Two things decide whether such a model is *measurable*, and both are part of thi
   seeds 1,2,3; training on 1x RTX PRO 6000 (blackwell-1.3.0 image), 3 epochs, seed 42, lr 1e-4 cosine,
   max_length 16384, LoRA r16 on attention projections, 364 rows.
 
+## Writeup
+
+Public, no sign-in: <https://huggingface.co/spaces/kunalkushwaha/halo-appsec-writeup>
+
 ## How to reproduce
 
 ```bash
