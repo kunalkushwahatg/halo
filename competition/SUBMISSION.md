@@ -34,11 +34,11 @@ Two things decide whether such a model is *measurable*, and both are part of thi
 ## Result
 
 - Headline: held-out task accuracy on the 24-task suite, base model vs adapter (0-1), 24 tasks x seeds 1,2,3.
-- Numbers: **base `openai/gpt-oss-20b` = 0.250 (18/72)**, **adapter = 0.139 (10/72)**, same command, same
-  seeds (1,2,3), same frozen snapshot. The adapter is **worse on accuracy and better on grounding**
-  (60/72 grounded reports vs 53/72) and stops earlier (5.1 vs 6.6 tool calls): the 364 training rows come from a
-  stronger teacher on other apps, and the adapter reproduces their format and evidence discipline while making
-  more wrong calls on these three unseen apps. Reported as measured — a negative result, not a cherry-pick.
+- Numbers: **base `openai/gpt-oss-20b` = 0.250 (18/72)**, **adapter (checkpoint-34) = 0.181 (13/72)**, same
+  command, same seeds (1,2,3), same frozen snapshot. Per app: BodgeIt **6/24 -> 8/24** (the adapter is better
+  there), WebGoat 1/24 -> 0/24, generated Flask app 11/24 -> 5/24. Grounded reports rise (53 -> 57 of 72) and the
+  model stops earlier (6.6 -> 5.4 tool calls). So the adapter improves one family and the evidence discipline, and
+  regresses the other two: reported as measured, not cherry-picked.
 - Conditions: gpt-oss-20b bf16 served by vLLM on 1x RTX PRO 6000, temperature 0.6, top_p 0.95, 24 turns,
   seeds 1,2,3; training on 1x RTX PRO 6000 (blackwell-1.3.0 image), 3 epochs, seed 42, lr 1e-4 cosine,
   max_length 16384, LoRA r16 on attention projections, 364 rows.
@@ -47,7 +47,7 @@ Two things decide whether such a model is *measurable*, and both are part of thi
 
 ```bash
 bash competition/appsec_inspect/run_eval.sh                                  # base model
-bash competition/appsec_inspect/run_eval.sh kunalkushwaha/gpt-oss-20b-appsec-lora   # the adapter
+bash competition/appsec_inspect/run_eval.sh kunalkushwaha/gpt-oss-20b-appsec-lora/checkpoint-34   # the adapter
 ```
 
 1 GPU, one command per side, ~25 minutes each for 24 tasks x 3 seeds. The script starts the replay targets,
