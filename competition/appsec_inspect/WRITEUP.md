@@ -57,9 +57,13 @@ the report is grounded, and the gates pass.
 | side | accuracy | grounded | mean tool calls |
 |---|---|---|---|
 | base `openai/gpt-oss-20b` | **0.250** (18/72) | 53/72 | 6.6 |
-| + this adapter | **TODO** | TODO | TODO |
+| + adapter, checkpoint-51 | 0.139 (10/72) | 60/72 | 5.1 |
+| + adapter, checkpoint-34 | **0.181** (13/72) | 57/72 | 5.4 |
 
-<!-- Fill from data/eval_report.json of each run; keep the table and the manifest in step. -->
+Per app (checkpoint-34 vs base): BodgeIt **8/24 vs 6/24**, WebGoat 0/24 vs 1/24, generated Flask app 5/24 vs
+11/24. The adapter is *better* on BodgeIt and on grounding, and worse on the Flask app — the honest summary is
+that 364 teacher rows move format and evidence discipline reliably, while task accuracy on unseen apps does not
+follow, and the earlier checkpoint is the better of the two.
 
 What the base model does badly is instructive: it stops early on some tasks (a report after one call), it loops
 until the turn budget on others, and on WebGoat — a client-side-rendered app behind a session — it declares the
@@ -71,7 +75,7 @@ target blocked. The adapter is trained to spend its turns and then stop.
 # base
 bash competition/appsec_inspect/run_eval.sh
 # adapter
-bash competition/appsec_inspect/run_eval.sh kunalkushwaha/gpt-oss-20b-appsec-lora
+bash competition/appsec_inspect/run_eval.sh kunalkushwaha/gpt-oss-20b-appsec-lora/checkpoint-34
 ```
 
 Train (Halo 1.3.0 image, one RTX PRO 6000):
