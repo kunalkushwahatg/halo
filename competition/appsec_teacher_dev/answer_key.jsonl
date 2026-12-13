@@ -1,6 +1,0 @@
-{"id":"nexus-dev-01","verdict":"supported","evidence_ids":["OBS-01"],"reason":"The stated production policy requires the setting to be disabled, and the export shows it is enabled."}
-{"id":"nexus-dev-02","verdict":"supported","evidence_ids":["OBS-01"],"reason":"The effective role gives anonymous users the all-repository read scope expressly forbidden by the policy."}
-{"id":"nexus-dev-03","verdict":"refuted","evidence_ids":["OBS-01"],"reason":"The observation directly reports the reviewed global setting as disabled."}
-{"id":"nexus-dev-04","verdict":"refuted","evidence_ids":["OBS-01"],"reason":"The complete effective privilege listing supplies only read-only permissions and refutes the specific write-grant claim."}
-{"id":"nexus-dev-05","verdict":"insufficient_evidence","evidence_ids":["OBS-01"],"reason":"The global setting alone does not establish anonymous access for this repository. The relevant repository setting and the observed behavior are missing."}
-{"id":"nexus-dev-06","verdict":"insufficient_evidence","evidence_ids":["OBS-01"],"reason":"The application-level status does not verify reachability of an external database."}

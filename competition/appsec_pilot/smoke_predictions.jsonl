@@ -1,5 +1,0 @@
-{"id":"session-01","verdict":"supported","evidence_ids":["OBS-01"]}
-{"id":"session-02","verdict":"supported","evidence_ids":["OBS-01"]}
-{"id":"session-03","verdict":"refuted","evidence_ids":["OBS-01"]}
-{"id":"session-04","verdict":"supported","evidence_ids":["OBS-01"]}
-{"id":"session-05","verdict":"insufficient_evidence","evidence_ids":["OBS-01"]}

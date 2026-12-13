@@ -1,6 +1,0 @@
-{"id":"js-01","verdict":"supported","evidence_ids":["OBS-01"],"reason":"The stated policy forbids the wildcard value and the test explicitly expects it. This judgment concerns the stated policy for that response only."}
-{"id":"js-02","verdict":"supported","evidence_ids":["OBS-01"],"reason":"The expected framework name in the visible error heading directly conflicts with the stated policy."}
-{"id":"js-03","verdict":"refuted","evidence_ids":["OBS-01"],"reason":"The test explicitly expects the required response header and value, refuting the claim that the header is absent from that response."}
-{"id":"js-04","verdict":"refuted","evidence_ids":["OBS-01"],"reason":"The asserted response header and value match the stated requirement."}
-{"id":"js-05","verdict":"insufficient_evidence","evidence_ids":["OBS-01"],"reason":"The reported origin assertion alone does not establish whether credentialed requests are permitted. The record lacks the relevant credential and browser context."}
-{"id":"js-06","verdict":"insufficient_evidence","evidence_ids":["OBS-01"],"reason":"The status code does not establish what information appears in the response body."}

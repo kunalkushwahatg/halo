@@ -1,6 +1,0 @@
-{"id":"capture-01","verdict":"supported","evidence_ids":["OBS-01"],"reason":"The complete response contains the fixture session marker."}
-{"id":"capture-02","verdict":"supported","evidence_ids":["OBS-01"],"reason":"The complete response contains a fixture session marker alongside a request ID."}
-{"id":"capture-03","verdict":"refuted","evidence_ids":["OBS-01"],"reason":"The complete response contains only a request ID."}
-{"id":"capture-04","verdict":"refuted","evidence_ids":["OBS-01"],"reason":"The complete response reports a session status without identifying the session."}
-{"id":"capture-05","verdict":"insufficient_evidence","evidence_ids":["OBS-01"],"reason":"The capture omits the remainder of the response body."}
-{"id":"capture-06","verdict":"insufficient_evidence","evidence_ids":["OBS-01"],"reason":"The capture contains response headers and omits the body."}
