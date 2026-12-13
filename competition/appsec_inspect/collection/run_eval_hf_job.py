@@ -16,6 +16,11 @@ Why a tunnel: HF Jobs cannot resolve the docker `target` hostname, so the suite
 runs with the canonical URLs rewritten to the public tunnel of each app. Nothing
 about the prompt format changes - only the host.
 """
+
+import os as _os, sys as _sys
+# the harness lives at the package root; scripts here run from anywhere
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+
 import argparse, json, os, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))

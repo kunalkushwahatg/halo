@@ -22,6 +22,11 @@ The split is deterministic (seed 42) and stratified by app, so every app that ha
 at least DEV_MIN_ROWS rows appears in dev. A row can never land in both splits:
 identical `text` strings are deduplicated before splitting.
 """
+
+import os as _os, sys as _sys
+# the harness lives at the package root; scripts here run from anywhere
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+
 import argparse, json, os, random, re, statistics, sys
 from collections import Counter, defaultdict
 

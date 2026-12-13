@@ -12,6 +12,11 @@ Writes raw episodes {messages, prompt, app, goal} to OUT. Quality contract:
   - messages sent back to the API always have tool-call arguments as JSON
     STRINGS (api_messages) — the internal copy keeps dicts for exec/render.
 """
+
+import os as _os, sys as _sys
+# the harness lives at the package root; scripts here run from anywhere
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+
 import json, os, re, sys, time, urllib.request, urllib.error, random
 
 HERE = os.path.dirname(os.path.abspath(__file__))

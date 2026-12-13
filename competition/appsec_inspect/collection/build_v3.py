@@ -20,6 +20,11 @@ All rows: canonicalize_messages, SYS normalization, render with
 thinking=True + add_generation_prompt=False, drop >16384 tokens,
 dedup exact probe sequences keeping the shortest run.
 """
+
+import os as _os, sys as _sys
+# the harness lives at the package root; scripts here run from anywhere
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+
 import json, hashlib, os, re, socket, sys, time, urllib.request
 
 # This machine resolves openrouter to AAAA records whose route stalls; the

@@ -10,6 +10,11 @@ the teacher by default (JUDGE_MODEL env, default openai/gpt-oss-120b).
 NOTE: the HF job mounts eval_agent.py/eval_lib.py from the dataset repo —
 re-upload them after any local harness change or the job runs the old code.
 """
+
+import os as _os, sys as _sys
+# the harness lives at the package root; scripts here run from anywhere
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+
 import argparse, json, os, sys, time
 from huggingface_hub import HfApi, get_token, hf_hub_download, run_job, Volume
 

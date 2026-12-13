@@ -19,6 +19,11 @@ original final report, which may cite turns that were cut. The audit judge
 marks such rows SLICE with first_proof_turn; the v3 builder rewrites sliced
 reports from the surviving turns. Here we only flag `truncated: true`.
 """
+
+import os as _os, sys as _sys
+# the harness lives at the package root; scripts here run from anywhere
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+
 import json, hashlib, os, sys
 from collections import Counter
 

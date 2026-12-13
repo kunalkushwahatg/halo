@@ -9,6 +9,11 @@ may cite only what those turns actually show.
   python rewrite_report.py --in data/raw_dvga_b1.jsonl --out data/raw_dvga_b1_fixed.jsonl \
       --rows 5,6 --note "severity policy: RCE=Critical, unauth never below authed"
 """
+
+import os as _os, sys as _sys
+# the harness lives at the package root; scripts here run from anywhere
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+
 import argparse, json, os, sys, time, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))

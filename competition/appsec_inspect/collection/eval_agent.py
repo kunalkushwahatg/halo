@@ -13,6 +13,11 @@ collection and training. Results append to --out (skipping (seed, goal) pairs
 already saved, so a restart never duplicates rows) and are pushed to the
 dataset repo every 5 episodes plus once at the end.
 """
+
+import os as _os, sys as _sys
+# the harness lives at the package root; scripts here run from anywhere
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+
 import argparse, json, os, sys, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

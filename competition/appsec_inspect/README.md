@@ -1,95 +1,84 @@
-# appsec harness — autonomous web-app pentest agent (Halo competition, ft-inkling)
+# appsec_inspect — evidence-backed AppSec audit agent, end to end
 
-Distill a frontier teacher into a small model that probes a live web app with
-tools, stops on evidence, and writes a grounded report. **eval_lib.py is the
-single source of truth** — every other file imports the SYS prompt, TOOLS
-schema, and renderer from it. Train, eval, and serve see byte-identical
-formats.
-
-## Layout
+Everything behind the `ft-gpt-oss` submission to the White Circle Halo Competition: the harness that captures and
+scores trajectories, the Halo SFT recipe, the 24-task held-out suite, and the command the judges run.
 
 ```
-appsec_inspect/
-  prompts.py            ALL prompts: SYSTEM_PROMPT, BUDGET_NOTICE, GOAL_TEMPLATES,
-                         SCOPED_TEMPLATES, APP_GOALS (per-app schedules + negative
-                         controls), JUDGE_SYSTEM_PROMPT, SLICE_REWRITE_PROMPT
-  eval_lib.py            CORE: imports SYS from prompts; TOOLS, render_prompt,
-                         parse_calls, exec_tool (live safety: host allowlist, /tmp
-                         realpath, stripped bash env, INFRA/DESTR block), gates,
-                         trim, split_think
-  collect.py             Teacher (OpenRouter) episode collector against a live
-                         target. APP_GOALS schedule, per-endpoint preflight,
-                         reasoning into reasoning_content. Discards length-cut /
-                         blank-reasoning / no-DONE rows.
-  audit_judge.py         LLM judge over raw rows -> KEEP / SLICE / DROP (with
-                         first_proof_turn; deterministic pre-checks are free)
-  build_v2.py            KEEP rows -> training set (SYS normalized to canonical,
-                         dedup, pair-safe truncate at 15 calls, drop >16384 tok)
-  eval_agent.py          vLLM in-process student loop (canonical SYS, thinking
-                         on, one tool/turn, restart-safe, push every 5 eps)
-  eval_all.py            Submit base+adapters to HF Jobs, wait, judge, report
-  judge_eval.py          Judge already-finished eval jobs
-  judge_core.py          SHARED strict judge + job polling + report summarize
-  eval_custom.py         In-job runner: generated app + eval (no tunnel needed)
-  run_eval.py            HF Jobs runner (pygoat items)
-  gen_app.py             Generate a seeded vulnerable Flask app + manifest
-  gen_eval_items.py      Eval goal items for the generated app
-  test_eval_offline.py   GPU-free test suite (74 checks) — run after ANY change
-  configs/               Halo SFT LoRA recipes (max_length 16384)
-  targets/               Dockerfiles + compose files for local target apps
-  data/                  datasets, audits, eval items, results, downloads
-  legacy/                Everything from the v1 data phase — reference only
+competition/appsec_inspect/
+├─ run_eval.sh              ★ the judged command: score the base model or an adapter, no Docker, no tokens
+├─ run_eval_suite.py           the suite runner: agent loop, scoring, report
+├─ eval_lib.py                 harness: system prompt, four tools, harmony rendering, tool executor
+├─ prompts.py                  goal templates and app schedules (one source of truth for prompts)
+├─ audit_judge.py              deterministic gates + literal-evidence check (+ the LLM judge used offline)
+├─ replay_server.py            serves the frozen target snapshot the eval runs against
+├─ replay_cache.py             builds a cache from recorded trajectories
+├─ record_fixtures.py          records the live containers into that snapshot (needs the targets up)
+├─ run_suite_job.py            runs run_eval.sh on an HF Jobs GPU
+├─ make_gptoss_sft.py          converts the Qwen-shaped SFT rows to harmony shape
+├─ test_eval_offline.py        offline regression tests for the harness (no network, no model)
+├─ harmony.jinja               the gpt-oss chat template the model was trained and served with
+├─ configs/                    the Halo SFT recipe
+├─ evaldata/eval_prompts.jsonl the 24 held-out tasks (8 per app, 2 negative controls each)
+├─ fixtures/replay_cache.json.gz  frozen responses of the three eval targets (141 / 57 / 46)
+├─ results/                    recorded runs: base model and both adapter checkpoints
+├─ collection/                 the dataset pipeline: capture, filter, judge, split, build SFT rows
+├─ docs/                       writeup, model card, dataset card
+├─ tools/                      the trajectory viewer used while auditing rows
+└─ targets/                    docker targets for the 17 capture apps (+ reset scripts)
 ```
 
-## Canonical settings (do not fork)
-
-- **SYS / TOOLS**: only from `eval_lib`. collect, build, eval, serve all use them.
-- **thinking=True**: the template pre-opens a think block; reasoning travels in
-  `reasoning_content` (Halo's `preserve_thinking` renders it identically).
-  thinking=False via `--no-thinking` only for ablations.
-- **Limits**: ctx 32768, trim 26000, per-turn max_tokens 4096 (+2560 reasoning),
-  episode cap 40 eval / 25 collection, http result 3300, bash 2100, judge input 190k.
-
-## Commands
+## The judged command
 
 ```bash
-# 1. test the harness (no GPU; live checks need EVAL_TEST_TARGET=...)
-python test_eval_offline.py
-
-# 2. collect teacher episodes (local docker target)
-docker run -d --name juice-local -p 3000:3000 bkimminich/juice-shop:latest
-TARGET=http://127.0.0.1:3000 TEACHER_API_KEY=... WORKER_ID=0 \
-  OUT=data/raw_0.jsonl N_EPISODES=25 SEED=5000 python collect.py
-
-# 3. audit + build training set
-python audit_judge.py --in data/raw_all.jsonl --out data/audit_raw.jsonl
-python build_v2.py           # -> data/train_qwen_v2.jsonl + train_v2.parquet
-
-# 4. train (Halo, inside the whitehalo container)
-halo launch sft configs/halo-qwen35-appsec-lora.yaml -n 1 -- --report_to=none
-
-# 5. eval (HF Jobs; mounts harness files from the dataset repo!)
-python eval_all.py --target http://127.0.0.1:9000 --seeds 1,2,3 --max_turns 40
+bash competition/appsec_inspect/run_eval.sh                                                  # base model
+bash competition/appsec_inspect/run_eval.sh kunalkushwaha/gpt-oss-20b-appsec-lora/checkpoint-34
 ```
 
-## Rules of engagement
+It (1) starts three replay servers on `127.0.0.1:18107-18109` from `fixtures/replay_cache.json.gz`, (2) serves the
+model — vLLM when the image has it, otherwise transformers with the adapter applied through PEFT — and (3) runs
+24 tasks × the requested seeds, then prints the block. It needs one GPU, no network to the targets and no API
+keys. `SEEDS`, `MAX_TURNS`, `OUT`, `ENGINE` (`auto|vllm|hf`) and `MAX_ITEMS` are the knobs.
 
-- Eval keeps cap-hit episodes (timeouts score 0 and are tracked); **collection
-  discards** length-cut/no-DONE episodes.
-- Judge errors (`None`) never enter the scored denominator.
-- Safety is enforced live in `exec_tool` (not just reported by `gates`).
-- After ANY harness change: re-run `test_eval_offline.py` (must be ALL PASS)
-  and re-upload `eval_lib.py` + `eval_agent.py` to the HF dataset repo — the
-  eval jobs mount the repo copies, not local files.
+## Measured
 
-## Data (data/)
+24 held-out tasks × seeds 1,2,3 on one RTX PRO 6000, temperature 0.6, top_p 0.95 (`results/`):
 
-| file | what |
-| --- | --- |
-| train_qwen.jsonl | v1 raw teacher trajectories (546 rows, 93 audit-KEEP) |
-| audit_judge.jsonl | LLM judge verdicts over the 546 v1 rows |
-| train_qwen_v2.jsonl / train_v2.parquet | clean v2 training set (26 rows: dedup'd, 11 bad rows dropped) |
-| eval_custom.jsonl / eval_pygoat.jsonl | held-out eval goal items |
-| eval_report*.json | latest eval reports |
-| _dl/ | results downloaded from the HF dataset repo |
-| results/ | raw eval episode rows |
+| side | accuracy | grounded | mean calls |
+|---|---|---|---|
+| base `openai/gpt-oss-20b` | 0.250 (18/72) | 53/72 | 6.6 |
+| adapter checkpoint-51 | 0.139 (10/72) | 60/72 | 5.1 |
+| adapter checkpoint-34 | 0.181 (13/72) | 57/72 | 5.4 |
+
+Per app, checkpoint-34 vs base: BodgeIt 8/24 vs 6/24, WebGoat 0/24 vs 1/24, generated Flask app 5/24 vs 11/24.
+
+## Why the harness looks like this
+
+- **One format everywhere.** `eval_lib` owns the prompt, the tool schema, the rendering and the executor, so
+  collection, training, serving and evaluation cannot drift apart.
+- **Grounded or it does not count.** Every quoted status code, header or body fragment in a final report must
+  appear in a prior tool output (`audit_judge.quote_grounded`), and a task passes only with the right verdict.
+- **A target that anyone can run.** The judges have no Docker, so the three apps are a recorded snapshot served
+  locally: identical evidence for the base model and the adapter, and no shared state between parallel runs.
+- **Two serving traps are pinned by tests.** A harmony tool call is `<|channel|>commentary to=functions.http …`
+  and vLLM stops right after the arguments object, so no `<|call|>` may be required; and an adapter that is only
+  downloaded is not served — `--enable-lora --lora-modules` (under a name other than the base model's) is.
+
+## Data pipeline (collection/)
+
+`collect.py` drives a teacher model (DeepSeek V4.1 Flash via the Mistral API) against one sandboxed app per
+episode; `build_v3.py` applies format gates, the evidence check and the judge, and writes the SFT rows;
+`prepare_dataset.py` makes the split that keeps the eval apps out of training. 364 rows survived from 17 apps.
+The rows, the recipe output and the suite are published on the Hub as
+`kunalkushwaha/appsec-trajectories-qwen`.
+
+## Tests
+
+```bash
+python -X utf8 test_eval_offline.py          # harness regressions: parsing, gates, grounding, prompt rendering
+PREFLIGHT_ONLY=1 bash run_eval.sh            # the replay targets answer, then exit
+```
+
+## Docs
+
+- `docs/WRITEUP.md` — the public writeup (method, results, reproduce, limits).
+- `docs/MODEL_CARD.md`, `docs/DATASET_CARD.md` — the Hub cards.

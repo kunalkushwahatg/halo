@@ -23,6 +23,11 @@ Each item also carries the ground truth the scorer needs:
 It fails loudly if a target app has no schedule, if a schedule entry references a
 goal template that does not exist, or if the item count is not 24.
 """
+
+import os as _os, sys as _sys
+# the harness lives at the package root; scripts here run from anywhere
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+
 import argparse, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))

@@ -1,12 +1,5 @@
 #!/usr/bin/env bash
-# python3 shim: on Windows Git Bash (MINGW/MSYS/CYGWIN) the Store "python3"
-# stub can HANG when spawned without a console, so never call it there --
-# use `python` directly. On real POSIX systems keep the native python3.
-case "$(uname -s)" in
-  MINGW*|MSYS*|CYGWIN*)
-    exec /usr/bin/env python "$@"
-    ;;
-  *)
-    exec /usr/bin/env python3 "$@"
-    ;;
-esac
+# The agent's bash tool resolves `python3` here on Windows only (see eval_lib._safe_env):
+# Git Bash has no python3 on PATH, and a bare `env python3` here would recurse into this
+# very shim. On Linux the shim directory is not on PATH at all.
+exec py -3 "$@" 2>/dev/null || exec python "$@"

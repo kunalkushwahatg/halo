@@ -19,6 +19,11 @@ Scoring reuses run_eval_suite.verdict_of / score(), so the teacher is measured
 exactly like the student (verdict + quote-grounding + required citation + gates).
 The report lands in data/eval_truth_audit.json and DISAGREEMENTS are printed last.
 """
+
+import os as _os, sys as _sys
+# the harness lives at the package root; scripts here run from anywhere
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+
 import argparse, json, os, sys, time, urllib.error, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
